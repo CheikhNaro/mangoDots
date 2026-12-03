@@ -1,0 +1,99 @@
+/*
+ * wlogout — pilule centrée, boutons carrés 150x150.
+ *
+ * wlogout ancre sa surface layer-shell sur tout l'écran et ne connaît aucune
+ * option d'« anchor ». Le seul levier est donc la taille de la grille :
+ *   largeur pilule = 5*S + 4*C + 2*P   (S=150 côté, C=espacement colonne=16, P=padding=28) = 870
+ *   hauteur pilule = S + 2*P                                                              = 206
+ *   margin-left = margin-right = (screenW - 870) / 2   -> 525 pour 1920
+ *   margin-top  = margin-bottom = (screenH - 206) / 2  -> 437 pour 1080
+ * Ces 4 valeurs supposent un écran 1920x1080 (eDP-1 comme HDMI-A-1).
+ * Le lancement doit passer « -m 0 » : la marge interne par défaut de wlogout
+ * (230 px) décalerait sinon toute la géométrie.
+ */
+
+* {
+  background-image: none;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+/* Transparent : seul le pilule du grid est opaque, le reste de l'écran
+   n'est plus teinté ni flouté. */
+window {
+  background-color: transparent;
+}
+
+grid {
+  margin-top: 437px;
+  margin-bottom: 437px;
+  margin-left: 525px;
+  margin-right: 525px;
+  padding: 28px;
+  /* Fond sombre du theme (surface_container_high) a 85 % d'opacite : pilule
+     toujours foncee quelle que soit la palette, donc les icones blanches de
+     /usr/share/wlogout/assets restent lisibles. Ne pas utiliser
+     primary_container : il est clair dans beaucoup de palettes.
+     NB : le filtre blend ne fonce pas une couleur, il la derive en teinte. */
+  background-color: {{ colors.surface_container_high.default.rgba | set_alpha 0.85 }};
+  border-radius: 40px;
+  border: 3px solid {{ colors.outline.default.hex }};
+}
+
+button {
+  /* min-width == min-height => carrés identiques au hover */
+  min-width: 150px;
+  min-height: 150px;
+  margin: 0px;
+  padding: 0px;
+  border: none;
+  outline: none;
+  border-radius: 24px;
+  color: {{ colors.on_surface.default.hex }};
+  font-size: 18px;
+  font-weight: bold;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  /* Position en px et non en % : le haut de l'icone reste a 26 px quel que
+     soit son taille -> le bloc icone+libelle reste centre dans le carre.
+     Bloc au repos : icone 26-75,5 + espace 24 + libelle 99,5-123,5
+     => centre 74,75 = centre du bouton (150/2). */
+  background-position: 50% 26px;
+  background-size: 33%;
+  transition: background-color 0.2s ease;
+}
+
+/* wlogout aligne le libelle en bas du bouton : sans marge il colle au bord
+   et le bloc parait bas. La marge le remonte sans changer la taille
+   naturelle (24 px de texte + 34 px < min-height 150 px). */
+button label {
+  margin-bottom: 26px;
+}
+
+button:active,
+button:hover {
+  /* Primaire Noctalia a 25 % : carre teinte, pas trop opaque, les icones
+     blanches restent lisibles. set_alpha exige `.rgba` (no-op sur `.hex`). */
+  background-color: {{ colors.primary.default.rgba | set_alpha 0.45 }};
+}
+
+#lock {
+  background-image: url("/usr/share/wlogout/assets/lock.png");
+}
+
+#logout {
+  background-image: url("/usr/share/wlogout/assets/logout.png");
+}
+
+#reboot {
+  background-image: url("/usr/share/wlogout/assets/reboot.png");
+}
+
+#shutdown {
+  background-image: url("/usr/share/wlogout/assets/shutdown.png");
+}
+
+#suspend {
+  background-image: url("/usr/share/wlogout/assets/suspend.png");
+}

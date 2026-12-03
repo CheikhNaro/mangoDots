@@ -1,0 +1,12 @@
+[shell]
+font_family = "Ubuntu Light"
+settings_window_translucent = true
+
+[shell.screenshot]
+save_to_file = true
+directory = "~/Images/Screenshots"
+filename_pattern = "screenshot_%Y%m%d_%H%M%S"
+freeze_screen = true
+
+[widget.workspaces]
+hide_when_empty = false

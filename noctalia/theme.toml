@@ -1,0 +1,81 @@
+[theme]
+builtin = "Ayu"
+community_palette = "Oxocarbon"
+mode = "dark"
+source = "wallpaper"
+wallpaper_scheme = "m3-tonal-spot"
+
+[theme.templates]
+enable_builtin_templates = true
+enable_community_templates = true
+enable_user_templates = true
+builtin_ids = [ "btop", "cava", "foot", "gtk3", "gtk4", "hyprland", "kcolorscheme", "kitty", "qt", "starship", "wezterm" ]
+community_ids = [ "spicetify", "vscode", "zed", "rofi", "antigravity", "telegram", "yazi", "discord" ]
+
+[theme.templates.user.adwaita-icon-theme]
+enabled = false
+input_path  = "$HOME/.config/noctalia/templates/adwaita-icon-color"
+output_path = "$HOME/.cache/noctalia/adwaita-icon-color"
+post_hook   = "$HOME/.local/bin/adwaita-icon-sync"
+hook_async  = false
+
+[theme.templates.user.rofi-colors]
+enabled = true
+input_path  = "$HOME/.config/noctalia/templates/rofi-colors.rasi"
+output_path = "$HOME/.config/rofi/colors.rasi"
+post_hook   = "bash $HOME/.config/rofi/scripts/rofi-side-image.sh \"{{ image }}\""
+hook_async  = true
+
+# Template de couleurs pour le Spectrum Visualizer (quickSoundWave)
+[theme.templates.user.quickSoundWave-colors]
+enabled     = true
+input_path  = "$HOME/.config/noctalia/templates/quickSoundWave-colors.js"
+output_path = "$HOME/.cache/noctalia/quickSoundWave-colors.js"
+
+# Template de style Waybar (Tray Widget synchronisé avec le wallpaper)
+[theme.templates.user.waybar-style]
+enabled     = true
+input_path  = "$HOME/.config/noctalia/templates/waybar-style.css"
+output_path = "$HOME/.config/waybar/style.css"
+post_hook   = "killall -SIGUSR2 waybar"
+hook_async  = true
+
+# Template pour snappy-switcher (Alt+Tab)
+[theme.templates.user.snappy-switcher]
+enabled     = true
+input_path  = "$HOME/.config/noctalia/templates/snappy-switcher.ini"
+output_path = "$HOME/.config/snappy-switcher/themes/noctalia.ini"
+post_hook   = "snappy-switcher --reload-config"
+hook_async  = true
+
+[theme.templates.user.sddm-pixie]
+enabled = true
+input_path = "$HOME/.config/noctalia/templates/sddm-pixie.conf"
+output_path = "$HOME/.cache/noctalia/sddm-pixie.conf"
+post_hook = "if ! cmp -s -- \"{{ image }}\" /usr/share/sddm/themes/pixie/assets/current-wallpaper; then cp -- \"{{ image }}\" /usr/share/sddm/themes/pixie/assets/current-wallpaper || exit; fi; cp -- $HOME/.cache/noctalia/sddm-pixie.conf /usr/share/sddm/themes/pixie/theme.conf"
+hook_async = true
+
+#[theme.templates.user.wlogout-style]
+#enabled = false
+#input_path  = "$HOME/.config/noctalia/templates/wlogout-style.css"
+#output_path = "$HOME/.config/wlogout/style.css"
+
+[theme.templates.user.mango-border]
+enabled = true
+input_path = "$HOME/.config/noctalia/templates/mango-border.conf"
+output_path = "$HOME/.cache/noctalia/mango-border.conf"
+
+# Couleurs de l'overlay quickScreenShot, alignées sur la palette Noctalia
+[theme.templates.user.quickscreenshot-colors]
+enabled     = true
+input_path  = "$HOME/.config/noctalia/templates/quickscreenshot-colors.json"
+output_path = "$HOME/.cache/noctalia/quickscreenshot-colors.json"
+post_hook   = "python3 $HOME/.config/quickshell/quickScreenShot/scripts/sync_theme.py"
+hook_async  = true
+
+[hooks]
+# colors_changed : déclenché après chaque résolution de palette
+# (changement de fond d'écran, changement manuel de schéma, toggle dark/light)
+colors_changed = [
+  "sh -c '~/.local/bin/gtk-theme-reload >/dev/null 2>&1 </dev/null &'",
+]

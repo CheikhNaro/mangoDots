@@ -2,7 +2,9 @@
 
 Modular configuration for **[MangoWM](https://github.com/CheikhNaro/mangoWM)** — a fast, feature-rich Wayland compositor.
 
-> **Important:** This configuration relies on features from my patched fork of MangoWM: **[CheikhNaro/mangoWM](https://github.com/CheikhNaro/mangoWM)** (branch `main` / `perso-0.19.9`). Install the patched compositor first so all animations, bindings, and IPC commands work as intended.
+> **Important:**
+> 1. This configuration relies on features from my patched fork of MangoWM: **[CheikhNaro/mangoWM](https://github.com/CheikhNaro/mangoWM)** (branch `main` / `perso-0.19.9`).
+> 2. MangoWM is used here together with **[Noctalia](https://github.com/noctalia-dev/noctalia-shell)** (desktop shell, control center, notifications, wallpaper daemon, and live color/template generator). **Install both `mangoWM` and `noctalia` beforehand** so autostart, keybindings, and dynamic theming work out of the box.
 
 ---
 
@@ -71,6 +73,11 @@ mango/
     ├── toggle-monitor.sh    # Toggle monitor output state
     ├── ws.sh                # Workspace / tag helper
     └── xft-dpi.sh           # Sync Xft DPI for XWayland apps
+
+noctalia/
+├── shell.toml               # Noctalia shell layout and widget configuration
+├── theme.toml               # Noctalia template hooks and output paths
+└── templates/               # Color templates (mango-border, rofi, quickWidgets, waybar, etc.)
 ```
 
 ---
@@ -86,14 +93,18 @@ chmod +x install.sh
 ./install.sh
 ```
 
-The script backs up any existing `$HOME/.config/mango` directory (to `$HOME/.config/mango.bak.<timestamp>`) and copies the configuration into `$HOME/.config/mango`, making all scripts in `$HOME/.config/mango/scripts/` executable.
+The script backs up any existing `$HOME/.config/mango` directory (to `$HOME/.config/mango.bak.<timestamp>`), copies the MangoWM configuration into `$HOME/.config/mango`, makes all scripts in `$HOME/.config/mango/scripts/` executable, and installs the Noctalia `shell.toml`, `theme.toml` (expanding `$HOME`), and `templates/` into `$HOME/.config/noctalia/`.
 
 ### Manual Install
 
 ```bash
-mkdir -p "$HOME/.config"
+mkdir -p "$HOME/.config/noctalia"
 cp -a mango "$HOME/.config/mango"
 chmod +x "$HOME/.config/mango/scripts/"*.sh "$HOME/.config/mango/scripts/"*.py
+
+cp -a noctalia/templates "$HOME/.config/noctalia/"
+cp noctalia/shell.toml "$HOME/.config/noctalia/shell.toml"
+sed "s|\$HOME|$HOME|g" noctalia/theme.toml > "$HOME/.config/noctalia/theme.toml"
 ```
 
 ---
