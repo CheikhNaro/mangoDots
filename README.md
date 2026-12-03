@@ -98,8 +98,85 @@ chmod +x "$HOME/.config/mango/scripts/"*.sh "$HOME/.config/mango/scripts/"*.py
 
 ---
 
-## Ecosystem & Integrations
+## Essential Keybindings
 
-- **[quickWidgets](https://github.com/CheikhNaro/quickWidgets)** — Quickshell widgets (`quickScreenShot`, `quickPaper`, `quickSoundWave`) bound in `binds.conf` and `autostart.conf`.
-- **[rofiDots](https://github.com/CheikhNaro/rofiDots)** — Rofi launcher, power menu, and emoji picker bound in `binds.conf`.
-- **[Noctalia](https://github.com/noctalia-dev/noctalia-shell)** — `config.conf` optionally sources `$HOME/.cache/noctalia/mango-border.conf` for live theme border color updates via MangoWM's config watcher.
+All bindings are defined in [`mango/modules/binds.conf`](mango/modules/binds.conf).
+
+### Applications & Tools
+| Keybind | Action |
+|---|---|
+| `Super + Return` | Open `foot` terminal |
+| `Super + K` | Open floating `foot` terminal (`860x530`) |
+| `Super + E` | Open `luciole` file manager |
+| `Super + Shift + E` | Open `yazi` in floating `kitty` |
+| `Super + 2` | Open Zen Browser |
+| `Super + C` | Open GNOME Calculator |
+| `Super + B` | Open Junction |
+| `Super + S` | Open Spotify |
+| `Super + T` | Open Telegram |
+| `Super + D` | Open Discord (Wayland) |
+
+### Launchers, Menus & Widgets
+| Keybind | Action |
+|---|---|
+| `Alt + Space` | Toggle `rofiLauncher` ([rofiDots](https://github.com/CheikhNaro/rofiDots)) |
+| `Super + Alt + Space` | Toggle Rofi transparency + blur (`rofi-style-toggle.sh`) |
+| `Super + L` | Toggle `rofiPowerMenu` ([rofiDots](https://github.com/CheikhNaro/rofiDots)) |
+| `Super + .` | Toggle `rofiMojiPicker` ([rofiDots](https://github.com/CheikhNaro/rofiDots)) |
+| `Super + W` | Toggle `quickPaper` wallpaper carousel ([quickPaper](https://github.com/CheikhNaro/quickPaper)) |
+| `Print` | Toggle `quickScreenShot` overlay ([quickScreenShot](https://github.com/CheikhNaro/quickScreenShot)) |
+| `Super + V` | Toggle Noctalia clipboard history |
+
+### Window Management & Navigation
+| Keybind | Action |
+|---|---|
+| `Super + Q` / `Ctrl + Q` | Close focused window (`killclient`) |
+| `Super + F` | Toggle floating mode |
+| `Super + Shift + F` | Cycle active layout (`dwindle`, `tile`, etc.) |
+| `Super + Up` / `Super + Down` | Toggle maximize |
+| `Alt + Tab` | Window switcher (`snappy-switcher`) |
+| `Alt + Arrows` | Focus window directionally |
+| `Super + Alt + Arrows` | Move window directionally (cross-monitor) |
+| `Super + Shift + Arrows` | Resize focused window (`±50px`) |
+| `Super + Left Click` | Move window with mouse |
+| `Super + Right Click` | Resize window with mouse |
+
+### Tags, Scratchpad & Overview
+| Keybind | Action |
+|---|---|
+| `Super + 1..0` | Switch to tag `1..10` (`ws.sh` — `1–5` primary, `6–10` secondary) |
+| `Super + Shift + 1..0` | Move focused window to tag `1..10` |
+| `Super + H` | Toggle scratchpad (`toggle_special_tag`) |
+| `Super + Shift + H` | Send window to scratchpad (`tag_special_tag`) |
+| `Super + Tab` | Cycle overview (`overcircle,prev` — patched MangoWM) |
+| `Super` (tap) | Toggle workspace overview (`toggleworkspaceoverview,all`) |
+| `Super + PageUp` / `PageDown` | Switch to previous/next tag (`+ Alt` moves window) |
+| `Super + Scroll Up/Down` | Switch to previous/next tag |
+| `3-finger Swipe Up/Down` | Switch to next/previous tag |
+| `4-finger Swipe Up/Down` | Enter/leave overview |
+
+### System, Monitors & Noctalia
+| Keybind | Action |
+|---|---|
+| `Super + Space` | Toggle Noctalia Control Center |
+| `Super + N` | Toggle Noctalia Notifications |
+| `Super + I` | Open Noctalia Settings |
+| `Super + M` | Open monitor layout GUI (`mangomon_gui.py`) |
+| `Super + P` | Toggle monitor output (`toggle-monitor.sh`) |
+| `Super + Z` / `Super + G` | Noctalia Screen Toolkit OCR / toggle |
+| `Super + X` / `Super + Shift + X` | Noctalia Color Picker pick / panel |
+| `Super + Shift + R` | Hot-reload MangoWM config |
+
+---
+
+## Ecosystem & Related Repositories
+
+| Project | Repository | Role in this setup |
+|---|---|---|
+| **mangoWM** | [CheikhNaro/mangoWM](https://github.com/CheikhNaro/mangoWM) | Patched MangoWM Wayland compositor (`grow` animations, `overcircle`, scratchpad animations, live border IPC) |
+| **rofiDots** | [CheikhNaro/rofiDots](https://github.com/CheikhNaro/rofiDots) | Rofi Wayland suite: `rofiLauncher`, `rofiPowerMenu`, and `rofiMojiPicker` |
+| **quickWidgets** | [CheikhNaro/quickWidgets](https://github.com/CheikhNaro/quickWidgets) | Hub repository for all Quickshell widgets below |
+| **quickScreenShot** | [CheikhNaro/quickScreenShot](https://github.com/CheikhNaro/quickScreenShot) | Wayland screenshot & screen-capture overlay bound to `Print` |
+| **quickPaper** | [CheikhNaro/quickPaper](https://github.com/CheikhNaro/quickPaper) | Slanted wallpaper carousel bound to `Super + W` |
+| **quickSoundWave** | [CheikhNaro/quickSoundWave](https://github.com/CheikhNaro/quickSoundWave) | Audio-reactive bottom wave visualizer launched in `autostart.conf` |
+| **Noctalia** | [noctalia-dev/noctalia-shell](https://github.com/noctalia-dev/noctalia-shell) | Desktop shell, control center, and live palette source (`$HOME/.cache/noctalia/mango-border.conf`) |
