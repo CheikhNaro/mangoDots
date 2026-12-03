@@ -78,7 +78,28 @@ noctalia/
 ├── shell.toml               # Noctalia shell layout and widget configuration
 ├── theme.toml               # Noctalia template hooks and output paths
 └── templates/               # Color templates (mango-border, rofi, quickWidgets, waybar, etc.)
+
+# Installed separately from their own repositories (required by binds.conf & autostart.conf):
+quickshell/                  # From https://github.com/CheikhNaro/quickWidgets
+├── quickScreenShot/         # Wayland screenshot & capture overlay (Print)
+├── quickPaper/              # Slanted wallpaper carousel (Super + W)
+└── quickSoundWave/          # Audio-reactive bottom wave visualizer (autostart)
+
+rofi/                        # From https://github.com/CheikhNaro/rofiDots
+├── config.rasi              # Main Rofi config (rofiLauncher)
+├── colors.rasi              # Noctalia-generated color palette
+├── noctalia.rasi            # Noctalia theme overrides
+├── modules/                 # Modular themes (mainbox, powermenu, emoji, etc.)
+├── assets/                  # Side/powermenu artwork & emoji category lists
+└── scripts/
+    ├── rofi-launcher.sh     # rofiLauncher (Alt + Space)
+    ├── rofi-style-toggle.sh # Transparency + blur toggle (Super + Alt + Space)
+    ├── rofi-powermenu.sh    # rofiPowerMenu (Super + L)
+    ├── rofi-emoji.sh        # rofiMojiPicker (Super + .)
+    └── rofi-side-image.sh   # Syncs side.jpg & powermenu.jpg with wallpaper
 ```
+
+> **Required Companion Repositories:** `quickshell/` and `rofi/` are not bundled directly in `mangoDots` — you **must install** **[CheikhNaro/quickWidgets](https://github.com/CheikhNaro/quickWidgets)** (into `$HOME/.config/quickshell/`) and **[CheikhNaro/rofiDots](https://github.com/CheikhNaro/rofiDots)** (into `$HOME/.config/rofi/`) so the launcher, power menu, emoji picker, wallpaper carousel, screenshot overlay, and sound wave visualizer work.
 
 ---
 
@@ -105,6 +126,22 @@ chmod +x "$HOME/.config/mango/scripts/"*.sh "$HOME/.config/mango/scripts/"*.py
 cp -a noctalia/templates "$HOME/.config/noctalia/"
 cp noctalia/shell.toml "$HOME/.config/noctalia/shell.toml"
 sed "s|\$HOME|$HOME|g" noctalia/theme.toml > "$HOME/.config/noctalia/theme.toml"
+```
+
+### Companion Widgets & Rofi (Required)
+
+Install **[quickWidgets](https://github.com/CheikhNaro/quickWidgets)** and **[rofiDots](https://github.com/CheikhNaro/rofiDots)** so all keybindings and autostart services work:
+
+```bash
+# 1. Install Quickshell widgets -> $HOME/.config/quickshell/
+git clone https://github.com/CheikhNaro/quickWidgets.git /tmp/quickWidgets
+/tmp/quickWidgets/install.sh
+rm -rf /tmp/quickWidgets
+
+# 2. Install Rofi suite -> $HOME/.config/rofi/
+git clone https://github.com/CheikhNaro/rofiDots.git /tmp/rofiDots
+/tmp/rofiDots/install.sh
+rm -rf /tmp/rofiDots
 ```
 
 ---
