@@ -16,9 +16,9 @@ Modular configuration for **[MangoWM](https://github.com/CheikhNaro/mangoWM)** â
 | ![3](showcase/images/3.png) | ![4](showcase/images/4.png) |
 | ![5](showcase/images/5.png) | ![6](showcase/images/6.png) |
 
-<video src="showcase/videos/video.mp4" controls poster="showcase/images/1.png" width="100%"></video>
+<video src="showcase/video.mp4" controls poster="showcase/images/1.png" width="100%"></video>
 
-[Watch the demo video](showcase/videos/video.mp4)
+[Watch the demo video](showcase/video.mp4)
 
 ---
 
