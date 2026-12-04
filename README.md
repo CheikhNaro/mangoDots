@@ -12,9 +12,13 @@ Modular configuration for **[MangoWM](https://github.com/CheikhNaro/mangoWM)** â
 
 | | |
 |:---:|:---:|
-| ![showcase_1](showcases/showcase_1.png) | ![showcase_2](showcases/showcase_2.png) |
-| ![showcase_3](showcases/showcase_3.png) | ![showcase_4](showcases/showcase_4.png) |
-| ![showcase_5](showcases/showcase_5.png) | ![showcase_6](showcases/showcase_6.png) |
+| ![showcase_1](showcase/images/showcase_1.png) | ![showcase_2](showcase/images/showcase_2.png) |
+| ![showcase_3](showcase/images/showcase_3.png) | ![showcase_4](showcase/images/showcase_4.png) |
+| ![showcase_5](showcase/images/showcase_5.png) | ![showcase_6](showcase/images/showcase_6.png) |
+
+<video src="showcase/videos/demo.mp4" controls poster="showcase/images/showcase_1.png" width="100%"></video>
+
+[Watch the demo video](showcase/videos/demo.mp4)
 
 ---
 
