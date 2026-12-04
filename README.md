@@ -8,7 +8,17 @@ Modular configuration for **[MangoWM](https://github.com/CheikhNaro/mangoWM)** â
 
 ---
 
-## Patched MangoWM (`CheikhNaro/mangoWM`)
+## Showcase
+
+| | |
+|:---:|:---:|
+| ![showcase_1](showcases/showcase_1.png) | ![showcase_2](showcases/showcase_2.png) |
+| ![showcase_3](showcases/showcase_3.png) | ![showcase_4](showcases/showcase_4.png) |
+| ![showcase_5](showcases/showcase_5.png) | ![showcase_6](showcases/showcase_6.png) |
+
+---
+
+## Patched MangoWM
 
 The patched fork extends upstream MangoWM with:
 - **`grow` window open/close animations** (`animation_type_open`, `animation_type_close`, `animation_duration_grow`, `animation_curve_grow`)
