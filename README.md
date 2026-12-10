@@ -19,7 +19,7 @@ Modular configuration for **[MangoWM](https://github.com/CheikhNaro/mangoWM)** â
 
 <video src="showcase/video.mp4" controls poster="showcase/images/1.png" width="100%"></video>
 
-[Watch the demo video](showcase/video.mp4)
+[Watch the demo video](https://mangowm.github.io/showcase/CheikhNaro-video-555e07a225.mp4)
 
 ---
 
