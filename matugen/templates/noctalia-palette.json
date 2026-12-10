@@ -1,0 +1,96 @@
+{
+  "version": 2,
+  "base": "Matugen",
+  "dark": {
+    "primary": "{{ colors.primary.dark.hex }}",
+    "on_primary": "{{ colors.on_primary.dark.hex }}",
+    "secondary": "{{ colors.secondary.dark.hex }}",
+    "on_secondary": "{{ colors.on_secondary.dark.hex }}",
+    "tertiary": "{{ colors.tertiary.dark.hex }}",
+    "on_tertiary": "{{ colors.on_tertiary.dark.hex }}",
+    "error": "{{ colors.error.dark.hex }}",
+    "on_error": "{{ colors.on_error.dark.hex }}",
+    "surface": "{{ colors.surface.dark.hex }}",
+    "on_surface": "{{ colors.on_surface.dark.hex }}",
+    "surface_container": "{{ colors.surface_container.dark.hex }}",
+    "on_surface_variant": "{{ colors.on_surface_variant.dark.hex }}",
+    "outline_variant": "{{ colors.outline_variant.dark.hex }}",
+    "shadow": "{{ colors.shadow.dark.hex }}",
+    "hover": "{{ colors.tertiary.dark.hex }}",
+    "on_hover": "{{ colors.on_tertiary.dark.hex }}",
+    "terminal": {
+      "normal": {
+        "black": "{{ colors.outline_variant.dark.hex }}",
+        "red": "{{ colors.error.dark.hex }}",
+        "green": "{{ colors.tertiary.dark.hex }}",
+        "yellow": "{{ colors.secondary.dark.hex }}",
+        "blue": "{{ colors.primary.dark.hex }}",
+        "magenta": "{{ colors.tertiary_fixed_dim.dark.hex }}",
+        "cyan": "{{ colors.secondary_fixed_dim.dark.hex }}",
+        "white": "{{ colors.on_surface_variant.dark.hex }}"
+      },
+      "bright": {
+        "black": "{{ colors.outline.dark.hex }}",
+        "red": "{{ colors.error_container.dark.hex }}",
+        "green": "{{ colors.tertiary_container.dark.hex }}",
+        "yellow": "{{ colors.secondary_container.dark.hex }}",
+        "blue": "{{ colors.primary_container.dark.hex }}",
+        "magenta": "{{ colors.on_secondary_fixed_variant.dark.hex }}",
+        "cyan": "{{ colors.on_tertiary_fixed_variant.dark.hex }}",
+        "white": "{{ colors.on_surface.dark.hex }}"
+      },
+      "foreground": "{{ colors.on_surface.dark.hex }}",
+      "background": "{{ colors.surface.dark.hex }}",
+      "cursor": "{{ colors.on_surface.dark.hex }}",
+      "cursor_text": "{{ colors.surface.dark.hex }}",
+      "selection_fg": "{{ colors.on_surface_variant.dark.hex }}",
+      "selection_bg": "{{ colors.outline_variant.dark.hex }}"
+    }
+  },
+  "light": {
+    "primary": "{{ colors.primary.light.hex }}",
+    "on_primary": "{{ colors.on_primary.light.hex }}",
+    "secondary": "{{ colors.secondary.light.hex }}",
+    "on_secondary": "{{ colors.on_secondary.light.hex }}",
+    "tertiary": "{{ colors.tertiary.light.hex }}",
+    "on_tertiary": "{{ colors.on_tertiary.light.hex }}",
+    "error": "{{ colors.error.light.hex }}",
+    "on_error": "{{ colors.on_error.light.hex }}",
+    "surface": "{{ colors.surface.light.hex }}",
+    "on_surface": "{{ colors.on_surface.light.hex }}",
+    "surface_container": "{{ colors.surface_container.light.hex }}",
+    "on_surface_variant": "{{ colors.on_surface_variant.light.hex }}",
+    "outline_variant": "{{ colors.outline_variant.light.hex }}",
+    "shadow": "{{ colors.shadow.light.hex }}",
+    "hover": "{{ colors.tertiary.light.hex }}",
+    "on_hover": "{{ colors.on_tertiary.light.hex }}",
+    "terminal": {
+      "normal": {
+        "black": "{{ colors.outline_variant.light.hex }}",
+        "red": "{{ colors.error.light.hex }}",
+        "green": "{{ colors.tertiary.light.hex }}",
+        "yellow": "{{ colors.secondary.light.hex }}",
+        "blue": "{{ colors.primary.light.hex }}",
+        "magenta": "{{ colors.tertiary_fixed_dim.light.hex }}",
+        "cyan": "{{ colors.secondary_fixed_dim.light.hex }}",
+        "white": "{{ colors.on_surface_variant.light.hex }}"
+      },
+      "bright": {
+        "black": "{{ colors.outline.light.hex }}",
+        "red": "{{ colors.error_container.light.hex }}",
+        "green": "{{ colors.tertiary_container.light.hex }}",
+        "yellow": "{{ colors.secondary_container.light.hex }}",
+        "blue": "{{ colors.primary_container.light.hex }}",
+        "magenta": "{{ colors.on_secondary_fixed_variant.light.hex }}",
+        "cyan": "{{ colors.on_tertiary_fixed_variant.light.hex }}",
+        "white": "{{ colors.on_surface.light.hex }}"
+      },
+      "foreground": "{{ colors.on_surface.light.hex }}",
+      "background": "{{ colors.surface.light.hex }}",
+      "cursor": "{{ colors.on_surface.light.hex }}",
+      "cursor_text": "{{ colors.surface.light.hex }}",
+      "selection_fg": "{{ colors.on_surface_variant.light.hex }}",
+      "selection_bg": "{{ colors.outline_variant.light.hex }}"
+    }
+  }
+}

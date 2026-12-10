@@ -4,6 +4,7 @@ set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 mango_target="$HOME/.config/mango"
 noctalia_target="$HOME/.config/noctalia"
+matugen_target="$HOME/.config/matugen"
 
 mkdir -p "$HOME/.config" "$noctalia_target"
 
@@ -16,10 +17,24 @@ fi
 cp -a "$here/mango" "$mango_target"
 chmod +x "$mango_target/scripts/"*.sh "$mango_target/scripts/"*.py 2>/dev/null || true
 
-# Install Noctalia templates, shell.toml, and theme.toml
+# Install matugen config (themes generated from the wallpaper: templates, scripts, config)
+if [ -e "$matugen_target" ]; then
+    backup="${matugen_target}.bak.$(date +%Y%m%d-%H%M%S)"
+    echo "Backing up existing matugen config to $backup"
+    mv "$matugen_target" "$backup"
+fi
+mkdir -p "$matugen_target"
+cp -a "$here/matugen/templates" "$here/matugen/scripts" "$matugen_target/"
+sed "s|\$HOME|$HOME|g" "$here/matugen/config.toml" > "$matugen_target/config.toml"
+chmod +x "$matugen_target/scripts/"*.sh 2>/dev/null || true
+
+# Install Noctalia shell layout (templates are disabled: theming is handled by matugen)
 cp -a "$here/noctalia/templates" "$noctalia_target/"
 cp "$here/noctalia/shell.toml" "$noctalia_target/shell.toml"
 sed "s|\$HOME|$HOME|g" "$here/noctalia/theme.toml" > "$noctalia_target/theme.toml"
 
-echo "Installed mangoDots to $mango_target and Noctalia config to $noctalia_target"
-echo "Make sure patched MangoWM (https://github.com/CheikhNaro/mangoWM) and Noctalia (https://github.com/noctalia-dev/noctalia-shell) are installed."
+echo "Installed mangoDots to $mango_target"
+echo "Installed matugen config to $matugen_target"
+echo "Installed Noctalia shell config to $noctalia_target"
+echo "Requirements: patched MangoWM (https://github.com/CheikhNaro/mangoWM),"
+echo "  Noctalia shell, matugen (themes) and awww (wallpaper daemon)."

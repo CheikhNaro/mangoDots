@@ -1,0 +1,3 @@
+{{ colors.primary.default.hex }}
+{{ colors.primary_container.default.hex }}
+{{ colors.surface.default.hex }}
