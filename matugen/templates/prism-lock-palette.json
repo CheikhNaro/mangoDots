@@ -1,0 +1,8 @@
+{
+  "on_primary_container": "{{ colors.on_primary_container.default.hex }}",
+  "primary": "{{ colors.primary.default.hex }}",
+  "error": "{{ colors.error.default.hex }}",
+  "outline_variant": "{{ colors.outline_variant.default.hex }}",
+  "background": "{{ colors.background.default.hex }}",
+  "primary_container": "{{ colors.primary_container.default.hex }}"
+}

@@ -87,6 +87,23 @@ matugen image /path/to/wallpaper -t scheme-smart -m dark
 awww img /path/to/wallpaper --transition-type any --transition-duration 1.5
 ```
 
+### Lockscreen and Spotify
+
+- **prism-lock** — `templates/prism-lock-palette.json` is rendered to
+  `~/.cache/quickpaper/prism-lock-palette.json`. Point prism-lock at it in
+  `~/.config/prism-lock/config.toml`:
+
+  ```toml
+  [colors]
+  palette = "/home/you/.cache/quickpaper/prism-lock-palette.json"
+  ```
+
+- **Spotify / spicetify** — `templates/spicetify.ini` writes the `Matugen`
+  spicetify theme (`~/.config/spicetify/Themes/Matugen/color.ini`), while
+  `templates/spicetify-live.json` is copied into Spotify's `xpui` folder by
+  `scripts/spotify-live-apply.sh` (native and Flatpak installs). The theme
+  reloads that palette live, so colours change without restarting Spotify.
+
 ---
 
 ## Configuration Structure
@@ -120,8 +137,8 @@ mango/
 
 matugen/
 ├── config.toml              # matugen hooks (template input/output paths, post-hooks)
-├── templates/               # Color templates (rofi, kitty, GTK, waybar, quickSoundWave, ...)
-└── scripts/                 # Post-hook helpers (sddm-pixie-sync, fastfetch, gtk-theme-reload, ...)
+├── templates/               # Color templates (rofi, kitty, GTK, waybar, quickSoundWave, prism-lock, spicetify, ...)
+└── scripts/                 # Post-hook helpers (sddm-pixie-sync, fastfetch, gtk-theme-reload, spotify-live-apply, ...)
 
 noctalia/
 ├── shell.toml               # Noctalia shell layout and widget configuration

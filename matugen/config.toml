@@ -65,8 +65,13 @@ output_path = '~/.config/telegram-desktop/themes/matugen.tdesktop-theme'
 
 [templates.spicetify]
 input_path = '~/.config/matugen/templates/spicetify.ini'
-output_path = '~/.config/spicetify/Themes/Comfy/color.ini'
+output_path = '~/.config/spicetify/Themes/Matugen/color.ini'
 post_hook = '~/.config/matugen/scripts/spicetify-deferred-apply.sh'
+
+[templates.spicetify_live]
+input_path = '~/.config/matugen/templates/spicetify-live.json'
+output_path = '~/.cache/matugen/spicetify-live.json'
+post_hook = '~/.config/matugen/scripts/spotify-live-apply.sh'
 
 [templates.codium]
 input_path = '~/.config/matugen/templates/vscode-colors'
@@ -137,3 +142,7 @@ post_hook = 'cp -- ~/.cache/matugen/sddm-pixie.conf /usr/share/sddm/themes/pixie
 input_path = '~/.config/matugen/templates/snappy-switcher.ini'
 output_path = '~/.config/snappy-switcher/themes/noctalia.ini'
 post_hook = 'snappy-switcher --reload-config >/dev/null 2>&1 || true'
+
+[templates.prism-lock-palette]
+input_path = '~/.config/matugen/templates/prism-lock-palette.json'
+output_path = '~/.cache/quickpaper/prism-lock-palette.json'
