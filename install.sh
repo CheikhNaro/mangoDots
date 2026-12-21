@@ -28,13 +28,13 @@ cp -a "$here/matugen/templates" "$here/matugen/scripts" "$matugen_target/"
 sed "s|\$HOME|$HOME|g" "$here/matugen/config.toml" > "$matugen_target/config.toml"
 chmod +x "$matugen_target/scripts/"*.sh 2>/dev/null || true
 
-# Install Noctalia shell layout (templates are disabled: theming is handled by matugen)
+# Install bundled shell layout/templates (theming is handled by matugen)
 cp -a "$here/noctalia/templates" "$noctalia_target/"
 cp "$here/noctalia/shell.toml" "$noctalia_target/shell.toml"
 sed "s|\$HOME|$HOME|g" "$here/noctalia/theme.toml" > "$noctalia_target/theme.toml"
 
 echo "Installed mangoDots to $mango_target"
 echo "Installed matugen config to $matugen_target"
-echo "Installed Noctalia shell config to $noctalia_target"
+echo "Installed shell config to $noctalia_target"
 echo "Requirements: patched MangoWM (https://github.com/CheikhNaro/mangoWM),"
-echo "  Noctalia shell, matugen (themes) and awww (wallpaper daemon)."
+echo "  matugen (themes) and awww (wallpaper daemon)."

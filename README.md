@@ -4,8 +4,8 @@ Modular configuration for **[MangoWM](https://github.com/cheikhNaro/mangoWM)** �
 
 > **Important:**
 > 1. This configuration relies on features from my patched fork of MangoWM: **[CheikhNaro/mangoWM](https://github.com/cheikhNaro/mangoWM)** (branch `main` / `perso-0.19.9`).
-> 2. **Theming is handled by [matugen](https://github.com/InioX/matugen)** (colors generated from the wallpaper) and the **wallpaper by [awww](https://codeberg.org/LGFae/awww)** (`awww-daemon`). Noctalia is no longer the theme/wallpaper engine — it is only used as the desktop shell (panels, notifications, control center).
-> 3. **Install the requirements beforehand:** `mangoWM` (patched), `noctalia`, `matugen` and `awww` (`awww-daemon`). See [Theming & Wallpaper](#theming--wallpaper-matugen--awww).
+> 2. **Theming is handled by [matugen](https://github.com/InioX/matugen)** (colors generated from the wallpaper) and the **wallpaper by [awww](https://codeberg.org/LGFae/awww)** (`awww-daemon`).
+> 3. **Install the requirements beforehand:** `mangoWM` (patched), `matugen` and `awww` (`awww-daemon`). See [Theming & Wallpaper](#theming--wallpaper-matugen--awww).
 
 ---
 
@@ -63,12 +63,8 @@ The raw patch file is also tracked in [`mango/patches/mangowm.patch`](mango/patc
 
 ## Theming & Wallpaper (`matugen` + `awww`)
 
-Earlier versions of this setup used Noctalia as the theme generator **and** wallpaper daemon. That is no longer the case:
-
 - **[matugen](https://github.com/InioX/matugen)** generates all color files from the current wallpaper, using `matugen/config.toml`, `matugen/templates/` and the post-hooks in `matugen/scripts/`.
 - **[awww](https://codeberg.org/LGFae/awww)** is the Wayland wallpaper daemon (`awww-daemon`), started from `mango/modules/autostart.conf` via `mango/scripts/awww-autostart.sh` (it fades the wallpaper in instead of restoring it instantly from cache).
-
-Noctalia still runs as the desktop shell (panels, notifications, control center), but its own theming and wallpaper engine are disabled: `noctalia/theme.toml` sets every `enable_*_templates = false`, and `noctalia/shell.toml` keeps `[wallpaper] enabled = false`.
 
 ### Installing the dependencies
 
@@ -114,7 +110,7 @@ mango/
 ├── modules/
 │   ├── animations.conf      # Window, tag, layer, overview, and grow animations
 │   ├── appearance.conf      # Borders, gaps, blur, shadows, corner radius
-│   ├── autostart.conf       # Session services (awww, Noctalia, waybar, quickSoundWave, etc.)
+│   ├── autostart.conf       # Session services (awww, waybar, swayosd, quickSoundWave, etc.)
 │   ├── binds.conf           # Keybindings and mouse bindings
 │   ├── env.conf             # Wayland / toolkit environment variables
 │   ├── input.conf           # Keyboard, touchpad, and pointer settings
@@ -142,11 +138,6 @@ matugen/
 ├── config.toml              # matugen hooks (template input/output paths, post-hooks)
 ├── templates/               # Color templates (rofi, kitty, GTK, waybar, swaync, swayosd, quickSoundWave, prism-lock, spicetify, ...)
 └── scripts/                 # Post-hook helpers (restart-swayosd, gruvbox-plus-icons-apply, sddm-pixie-sync)
-
-noctalia/
-├── shell.toml               # Noctalia shell layout and widget configuration
-├── theme.toml               # Noctalia theming disabled (matugen handles colors)
-└── templates/               # Legacy Noctalia templates (no longer used)
 
 # Installed separately from their own repositories (required by binds.conf & autostart.conf):
 quickshell/                  # From https://github.com/CheikhNaro/quickWidgets
@@ -186,12 +177,12 @@ chmod +x install.sh
 ./install.sh
 ```
 
-The script backs up any existing `$HOME/.config/mango` and `$HOME/.config/matugen` directories (to `*.bak.<timestamp>`), copies the MangoWM configuration into `$HOME/.config/mango`, installs the matugen `config.toml` (expanding `$HOME`), `templates/` and `scripts/`, makes all scripts executable, and installs the Noctalia `shell.toml` and `theme.toml` into `$HOME/.config/noctalia/` (Noctalia theming stays disabled; colors come from matugen).
+The script backs up any existing `$HOME/.config/mango` and `$HOME/.config/matugen` directories (to `*.bak.<timestamp>`), copies the MangoWM configuration into `$HOME/.config/mango`, installs the matugen `config.toml` (expanding `$HOME`), `templates/` and `scripts/`, and makes all scripts executable.
 
 ### Manual Install
 
 ```bash
-mkdir -p "$HOME/.config/noctalia" "$HOME/.config/matugen"
+mkdir -p "$HOME/.config/matugen"
 
 # MangoWM
 cp -a mango "$HOME/.config/mango"
@@ -201,11 +192,6 @@ chmod +x "$HOME/.config/mango/scripts/"*.sh "$HOME/.config/mango/scripts/"*.py
 cp -a matugen/templates matugen/scripts "$HOME/.config/matugen/"
 sed "s|\$HOME|$HOME|g" matugen/config.toml > "$HOME/.config/matugen/config.toml"
 chmod +x "$HOME/.config/matugen/scripts/"*.sh
-
-# Noctalia shell (theming disabled)
-cp -a noctalia/templates "$HOME/.config/noctalia/"
-cp noctalia/shell.toml "$HOME/.config/noctalia/shell.toml"
-sed "s|\$HOME|$HOME|g" noctalia/theme.toml > "$HOME/.config/noctalia/theme.toml"
 ```
 
 ### Companion Widgets & Rofi (Required)
@@ -253,7 +239,7 @@ All bindings are defined in [`mango/modules/binds.conf`](mango/modules/binds.con
 | `Super + .` | Toggle `rofiMojiPicker` ([rofiDots](https://github.com/CheikhNaro/rofiDots)) |
 | `Super + W` | Open `rofipaper` wallpaper browser ([rofiDots](https://github.com/CheikhNaro/rofiDots)) |
 | `Print` | Toggle `quickScreenShot` overlay ([quickScreenShot](https://github.com/CheikhNaro/quickScreenShot)) |
-| `Super + V` | Toggle Noctalia clipboard history |
+| `Super + V` | Toggle clipboard history |
 
 ### Window Management & Navigation
 | Keybind | Action |
@@ -283,16 +269,16 @@ All bindings are defined in [`mango/modules/binds.conf`](mango/modules/binds.con
 | `3-finger Swipe Up/Down` | Switch to next/previous tag |
 | `4-finger Swipe Up/Down` | Enter/leave overview |
 
-### System, Monitors & Noctalia
+### System & Monitors
 | Keybind | Action |
 |---|---|
 | `Super + Space` | Open Rofi control center |
-| `Super + N` | Toggle Noctalia Notifications |
-| `Super + I` | Open Noctalia Settings |
+| `Super + N` | Toggle notifications |
+| `Super + I` | Open settings |
 | `Super + M` | Open monitor layout GUI (`mangomon_gui.py`) |
 | `Super + P` | Toggle monitor output (`toggle-monitor.sh`) |
-| `Super + Z` / `Super + G` | Rofi OCR (`ocr.sh`) / Noctalia screen-toolkit toggle |
-| `Super + X` / `Super + Shift + X` | Rofi color picker (`colorpicker.sh`) / Noctalia color-picker panel |
+| `Super + Z` / `Super + G` | Rofi OCR (`ocr.sh`) / screen-toolkit toggle |
+| `Super + X` / `Super + Shift + X` | Rofi color picker (`colorpicker.sh`) / color-picker panel |
 | `Super + Shift + R` | Hot-reload MangoWM config |
 
 ---
@@ -315,4 +301,3 @@ All bindings are defined in [`mango/modules/binds.conf`](mango/modules/binds.con
 | **SwayOSD** | [ErikReider/SwayOSD](https://github.com/ErikReider/SwayOSD) | On-screen display (`swayosd-client` / `swayosd-focused.sh`) |
 | **umbriel** | [noctalia-dev/umbriel](https://github.com/noctalia-dev/umbriel) | Alternative compositor IPC |
 | **Linksy** | [LinkSy-mg/linksy-desktop](https://github.com/LinkSy-mg/linksy-desktop/releases) | Control-center Linksy button (Flatpak app) |
-| **Noctalia** | [noctalia-dev/noctalia-shell](https://github.com/noctalia-dev/noctalia-shell) | Optional desktop shell (theming and wallpapers disabled; matugen handles colors) |
