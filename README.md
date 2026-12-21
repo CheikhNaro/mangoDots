@@ -1,9 +1,9 @@
 # mangoDots
 
-Modular configuration for **[MangoWM](https://github.com/CheikhNaro/mangoWM)** — a fast, feature-rich Wayland compositor.
+Modular configuration for **[MangoWM](https://github.com/cheikhNaro/mangoWM)** — a fast, feature-rich Wayland compositor.
 
 > **Important:**
-> 1. This configuration relies on features from my patched fork of MangoWM: **[CheikhNaro/mangoWM](https://github.com/CheikhNaro/mangoWM)** (branch `main` / `perso-0.19.9`).
+> 1. This configuration relies on features from my patched fork of MangoWM: **[CheikhNaro/mangoWM](https://github.com/cheikhNaro/mangoWM)** (branch `main` / `perso-0.19.9`).
 > 2. **Theming is handled by [matugen](https://github.com/InioX/matugen)** (colors generated from the wallpaper) and the **wallpaper by [awww](https://codeberg.org/LGFae/awww)** (`awww-daemon`). Noctalia is no longer the theme/wallpaper engine — it is only used as the desktop shell (panels, notifications, control center).
 > 3. **Install the requirements beforehand:** `mangoWM` (patched), `noctalia`, `matugen` and `awww` (`awww-daemon`). See [Theming & Wallpaper](#theming--wallpaper-matugen--awww).
 
@@ -45,7 +45,7 @@ The raw patch file is also tracked in [`mango/patches/mangowm.patch`](mango/patc
 
 2. **Clone, build, and install**:
    ```bash
-   git clone https://github.com/CheikhNaro/mangoWM.git "$HOME/mangoWM"
+   git clone https://github.com/cheikhNaro/mangoWM.git "$HOME/mangoWM"
    cd "$HOME/mangoWM"
 
    meson setup build --prefix=/usr --sysconfdir=/etc
@@ -301,7 +301,7 @@ All bindings are defined in [`mango/modules/binds.conf`](mango/modules/binds.con
 
 | Project | Repository | Role in this setup |
 |---|---|---|
-| **mangoWM** | [CheikhNaro/mangoWM](https://github.com/CheikhNaro/mangoWM) | Patched MangoWM Wayland compositor (`grow` animations, `overcircle`, scratchpad animations, live border IPC) |
+| **mangoWM** | [CheikhNaro/mangoWM](https://github.com/cheikhNaro/mangoWM) | Patched MangoWM Wayland compositor (`grow` animations, `overcircle`, scratchpad animations, live border IPC) |
 | **rofiDots** | [CheikhNaro/rofiDots](https://github.com/CheikhNaro/rofiDots) | Rofi Wayland suite: `rofiLauncher`, `rofiPowerMenu`, and `rofiMojiPicker` |
 | **quickWidgets** | [CheikhNaro/quickWidgets](https://github.com/CheikhNaro/quickWidgets) | Hub repository for all Quickshell widgets below |
 | **quickScreenShot** | [CheikhNaro/quickScreenShot](https://github.com/CheikhNaro/quickScreenShot) | Wayland screenshot & screen-capture overlay bound to `Print` |
@@ -311,6 +311,8 @@ All bindings are defined in [`mango/modules/binds.conf`](mango/modules/binds.con
 | **awww** | [LGFae/awww](https://codeberg.org/LGFae/awww) | Wayland wallpaper daemon (`awww-daemon`), started by `mango/scripts/awww-autostart.sh` |
 | **prism-lock** | [Hellcat5011/prism-lock](https://github.com/Hellcat5011/prism-lock) | Lockscreen using the matugen-generated palette |
 | **iris** | [CheikhNaro/iris](https://github.com/CheikhNaro/iris) | Wayland color picker (Rofi colorpicker applet) |
-| **gpu-screen-recorder** | [dec05eba/gpu-screen-recorder](https://git.dec05eba.com/gpu-screen-recorder) | Screen recording (Rofi control center) |
+| **gpu-screen-recorder** | [gpu-screen-recorder](https://flathub.org/fr/apps/com.dec05eba.gpu_screen_recorder) | Screen recording (Rofi control center) |
 | **SwayOSD** | [ErikReider/SwayOSD](https://github.com/ErikReider/SwayOSD) | On-screen display (`swayosd-client` / `swayosd-focused.sh`) |
+| **umbriel** | [noctalia-dev/umbriel](https://github.com/noctalia-dev/umbriel) | Alternative compositor IPC |
+| **Linksy** | [LinkSy-mg/linksy-desktop](https://github.com/LinkSy-mg/linksy-desktop/releases) | Control-center Linksy button (Flatpak app) |
 | **Noctalia** | [noctalia-dev/noctalia-shell](https://github.com/noctalia-dev/noctalia-shell) | Optional desktop shell (theming and wallpapers disabled; matugen handles colors) |
