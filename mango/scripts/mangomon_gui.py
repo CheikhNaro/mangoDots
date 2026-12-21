@@ -72,6 +72,13 @@ def rule_matches(params, monitor):
     )
 
 
+def rule_int(params, key):
+    try:
+        return int(params[key])
+    except (KeyError, ValueError):
+        return None
+
+
 class MangoMonitorGUI(Gtk.ApplicationWindow):
     def __init__(self, application):
         GLib.set_prgname("mangomon-gui")
@@ -261,12 +268,13 @@ class MangoMonitorGUI(Gtk.ApplicationWindow):
             rule = next(
                 (params for _, params in rules if rule_matches(params, output)), {}
             )
+            rule_x, rule_y = rule_int(rule, "x"), rule_int(rule, "y")
             mon = {
                 "name": output["name"],
                 "make": output.get("make"),
                 "model": output.get("model"),
-                "x": output.get("position", {}).get("x", current.get("x", 0)),
-                "y": output.get("position", {}).get("y", current.get("y", 0)),
+                "x": rule_x if rule_x is not None else output.get("position", {}).get("x", current.get("x", 0)),
+                "y": rule_y if rule_y is not None else output.get("position", {}).get("y", current.get("y", 0)),
                 "width": mode["width"],
                 "height": mode["height"],
                 "mode": mode,

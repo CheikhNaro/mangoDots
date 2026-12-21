@@ -66,6 +66,16 @@ internal_height="${internal_height%%@*}"
 internal_tag="$(mmsg get monitor "$INTERNAL" | jq -r '(.active_tags // [1]) | map(tostring) | join("|")')"
 [[ -n "$internal_tag" ]] || internal_tag=1
 
+# Largeur logique actuelle (tient compte du scale et de la rotation).
+logical_width() {
+    wlr-randr --json | jq -er --arg n "$1" '
+        .[] | select(.name == $n)
+        | (.modes[] | select(.current)) as $m
+        | (if (.transform | test("90|270")) then $m.height else $m.width end) / .scale
+        | floor
+    '
+}
+
 restore_internal() {
     mmsg dispatch "viewcrossmon,$internal_tag,$INTERNAL"
     mmsg dispatch "focusmon,$INTERNAL"
@@ -122,7 +132,10 @@ apply_extended() {
     local ext best x
     stop_mirror
     sleep 0.3
-    x="$(mode_width "$internal_mode")"
+    # Toujours replacer l'écran interne : sinon il peut rester loin à droite
+    # après le miroir (externes placés à x=10000).
+    wlr-randr --output "$INTERNAL" --pos 0,0
+    x="$(logical_width "$INTERNAL")"
     for ext in "${EXTERNALS[@]}"; do
         mmsg dispatch "enable_monitor,$ext"
         sleep 0.2
@@ -132,7 +145,12 @@ apply_extended() {
             return 1
         }
         wlr-randr --output "$ext" --mode "$best" --pos "$x,0"
-        x=$((x + $(mode_width "$best")))
+        x=$((x + $(logical_width "$ext")))
+    done
+    # Le moniteur réactivé revient sans fond d'écran : le restaurer.
+    sleep 0.5
+    for ext in "${EXTERNALS[@]}"; do
+        awww restore --outputs "$ext" || printf 'Wallpaper non restauré sur %s\n' "$ext" >&2
     done
     restore_external_windows
     restore_internal
@@ -140,6 +158,10 @@ apply_extended() {
 
 apply_mirror() {
     local ext best x i=0 tag id last_id=0
+    command -v wl-mirror >/dev/null || {
+        printf 'wl-mirror introuvable\n' >&2
+        return 1
+    }
     stop_mirror
     sleep 0.3
     for ext in "${EXTERNALS[@]}"; do
@@ -195,6 +217,18 @@ apply_single() {
     done
     restore_internal
 }
+
+restore_layout_on_error() {
+    local rc=$?
+    if (( rc != 0 )) && [[ "${mode:-}" == mirror ]]; then
+        set +e
+        stop_mirror
+        apply_extended >/dev/null 2>&1
+        notify-send -u critical "Écrans" "Mode miroir impossible — retour au mode étendu."
+    fi
+    exit "$rc"
+}
+trap restore_layout_on_error EXIT
 
 count="${#EXTERNALS[@]}"
 [[ "$count" -gt 0 ]] || mode=single

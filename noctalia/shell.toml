@@ -1,5 +1,6 @@
 [shell]
 font_family = "Ubuntu Light"
+# font_family = "SF Pro Display"
 settings_window_translucent = true
 
 [shell.screenshot]
@@ -10,3 +11,6 @@ freeze_screen = true
 
 [widget.workspaces]
 hide_when_empty = false
+
+[hooks]
+wallpaper_changed = 'matugen image "$NOCTALIA_WALLPAPER_PATH" --prefer saturation >/dev/null 2>&1'

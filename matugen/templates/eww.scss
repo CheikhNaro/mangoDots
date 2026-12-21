@@ -1,0 +1,330 @@
+// ============================================================
+//  eww — control center  |  palette matugen (ne pas éditer ici)
+//  source : ~/.config/matugen/templates/eww.scss
+// ============================================================
+
+window {
+  background-color: transparent;
+}
+
+.panel {
+  background-color: {{ colors.surface_container_low.default.rgba | set_alpha: 0.94 }};
+  border: 1px solid {{ colors.outline_variant.default.rgba | set_alpha: 0.55 }};
+  border-radius: 22px;
+  padding: 14px;
+}
+
+label {
+  color: {{ colors.on_surface.default.hex }};
+  font-family: "0xProto Nerd Font", sans-serif;
+  font-size: 13px;
+}
+
+/* ---------- cartes ---------- */
+.card {
+  background-color: {{ colors.surface_container.default.rgba | set_alpha: 0.78 }};
+  border: 1px solid {{ colors.outline_variant.default.rgba | set_alpha: 0.35 }};
+  border-radius: 16px;
+  padding: 12px 14px;
+}
+
+.card-title {
+  font-size: 10px;
+  color: {{ colors.on_surface_variant.default.hex }};
+  padding-bottom: 2px;
+}
+
+/* ---------- carte utilisateur ---------- */
+.avatar {
+  border-radius: 20px;
+}
+
+.user-name {
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.user-sub {
+  font-size: 12px;
+  color: {{ colors.on_surface_variant.default.hex }};
+}
+
+.icon-sm {
+  font-family: "Symbols Nerd Font Mono";
+  font-size: 11px;
+  color: {{ colors.on_surface_variant.default.hex }};
+}
+
+/* ---------- carte date / heure ---------- */
+.clock-card {
+  min-width: 180px;
+  min-height: 180px;
+  padding: 12px;
+}
+
+.clock {
+  font-size: 54px;
+  font-weight: bold;
+  letter-spacing: -2px;
+  color: {{ colors.primary.default.hex }};
+}
+
+.date {
+  font-size: 13px;
+  color: {{ colors.on_surface_variant.default.hex }};
+}
+
+/* ---------- raccourcis ---------- */
+.shortcut {
+  min-width: 96px;
+  min-height: 54px;
+  padding: 4px 6px;
+  border-radius: 14px;
+  background-color: {{ colors.surface_container_high.default.rgba | set_alpha: 0.9 }};
+  border: 1px solid {{ colors.outline_variant.default.rgba | set_alpha: 0.3 }};
+}
+
+.shortcut:hover {
+  background-color: {{ colors.surface_container_highest.default.hex }};
+}
+
+.shortcut.on {
+  background-color: {{ colors.primary_container.default.hex }};
+  border-color: {{ colors.primary.default.rgba | set_alpha: 0.7 }};
+}
+
+.shortcut-icon {
+  font-family: "Symbols Nerd Font Mono";
+  font-size: 18px;
+  color: {{ colors.on_surface_variant.default.hex }};
+}
+
+.shortcut.on .shortcut-icon {
+  color: {{ colors.on_primary_container.default.hex }};
+}
+
+.shortcut-text {
+  font-size: 10px;
+  color: {{ colors.on_surface_variant.default.hex }};
+  padding-top: 3px;
+}
+
+.shortcut.on .shortcut-text {
+  color: {{ colors.on_primary_container.default.hex }};
+}
+
+/* ---------- sidebar ---------- */
+.sidebar {
+  min-width: 56px;
+  background-color: {{ colors.surface_container.default.rgba | set_alpha: 0.78 }};
+  border: 1px solid {{ colors.outline_variant.default.rgba | set_alpha: 0.35 }};
+  border-radius: 18px;
+  padding: 8px 6px;
+}
+
+.nav {
+  min-width: 44px;
+  min-height: 56px;
+  padding: 0;
+  border-radius: 14px;
+}
+
+.nav:hover {
+  background-color: {{ colors.surface_container_high.default.rgba | set_alpha: 0.7 }};
+}
+
+.nav.active {
+  background-color: {{ colors.secondary_container.default.hex }};
+}
+
+.nav-icon {
+  font-family: "Symbols Nerd Font Mono";
+  font-size: 20px;
+  color: {{ colors.on_surface_variant.default.hex }};
+}
+
+.nav.active .nav-icon {
+  color: {{ colors.on_secondary_container.default.hex }};
+}
+
+/* ---------- onglets ---------- */
+.tabhead {
+  padding: 2px 2px 4px 2px;
+}
+
+.tab-title {
+  font-size: 17px;
+  font-weight: bold;
+  color: {{ colors.primary.default.hex }};
+}
+
+.section-title {
+  font-size: 10px;
+  color: {{ colors.on_surface_variant.default.hex }};
+  padding: 6px 2px 0 2px;
+}
+
+/* ---------- lignes ---------- */
+.row {
+  padding: 6px 8px;
+  border-radius: 9px;
+}
+
+.row:hover {
+  background-color: {{ colors.surface_container_high.default.hex }};
+}
+
+.row-label {
+  font-size: 12px;
+}
+
+.row-sub {
+  font-size: 10px;
+  color: {{ colors.on_surface_variant.default.hex }};
+}
+
+.pct {
+  font-size: 11px;
+  color: {{ colors.on_surface_variant.default.hex }};
+}
+
+/* ---------- boutons icone ---------- */
+.mini {
+  padding: 7px;
+  border-radius: 10px;
+  background-color: {{ colors.surface_container_high.default.hex }};
+}
+
+.mini:hover {
+  background-color: {{ colors.surface_container_highest.default.hex }};
+}
+
+.mini.on {
+  background-color: {{ colors.primary_container.default.hex }};
+}
+
+.mini-icon {
+  font-family: "Symbols Nerd Font Mono";
+  font-size: 14px;
+  color: {{ colors.on_surface_variant.default.hex }};
+}
+
+.mini-icon.big {
+  font-size: 20px;
+}
+
+.mini.on .mini-icon {
+  color: {{ colors.on_primary_container.default.hex }};
+}
+
+/* ---------- sliders ---------- */
+.slider {
+  min-height: 18px;
+}
+
+.slider trough {
+  min-height: 5px;
+  border-radius: 3px;
+  background-color: {{ colors.surface_container_highest.default.hex }};
+}
+
+.slider highlight {
+  min-height: 5px;
+  border-radius: 3px;
+  background-color: {{ colors.primary.default.hex }};
+}
+
+.slider slider {
+  min-width: 12px;
+  min-height: 12px;
+  border-radius: 6px;
+  background-color: {{ colors.primary.default.hex }};
+  border: none;
+}
+
+/* ---------- profils ---------- */
+.profile {
+  min-width: 112px;
+  min-height: 82px;
+  padding: 0;
+  border-radius: 14px;
+  background-color: {{ colors.surface_container_high.default.hex }};
+  border: 1px solid {{ colors.outline_variant.default.rgba | set_alpha: 0.3 }};
+}
+
+.profile:hover {
+  background-color: {{ colors.surface_container_highest.default.hex }};
+}
+
+.profile.on {
+  background-color: {{ colors.primary_container.default.hex }};
+  border-color: {{ colors.primary.default.rgba | set_alpha: 0.7 }};
+}
+
+.profile.on .shortcut-icon,
+.profile.on .shortcut-text {
+  color: {{ colors.on_primary_container.default.hex }};
+}
+
+/* ---------- input ---------- */
+.pw {
+  background-color: {{ colors.surface_container_high.default.hex }};
+  border-radius: 9px;
+  padding: 7px 10px;
+  color: {{ colors.on_surface.default.hex }};
+  font-family: "0xProto Nerd Font", sans-serif;
+  font-size: 12px;
+}
+
+/* ---------- calendrier ---------- */
+.calendar {
+  background-color: transparent;
+  color: {{ colors.on_surface.default.hex }};
+}
+
+.calendar:selected {
+  background-color: {{ colors.primary.default.hex }};
+  color: {{ colors.on_primary.default.hex }};
+}
+
+/* ---------- media ---------- */
+.media-card {
+  min-height: 108px;
+  padding: 12px 14px;
+}
+
+.media-art-box {
+  background-color: {{ colors.surface_container_high.default.hex }};
+  border-radius: 14px;
+}
+
+.media-art-icon {
+  font-family: "Symbols Nerd Font Mono";
+  font-size: 26px;
+  color: {{ colors.primary.default.hex }};
+}
+
+.media-title {
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.media-btn {
+  padding: 6px 10px;
+  border-radius: 9px;
+}
+
+.media-btn:hover {
+  background-color: {{ colors.surface_container_highest.default.hex }};
+}
+
+.media-icon {
+  font-family: "Symbols Nerd Font Mono";
+  font-size: 13px;
+  color: {{ colors.on_surface_variant.default.hex }};
+}
+
+/* ---------- grille raccourcis ---------- */
+.shortcut-grid {
+  background-color: transparent;
+}

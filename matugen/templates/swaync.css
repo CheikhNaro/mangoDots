@@ -1,0 +1,4 @@
+@define-color nc_accent {{ colors.primary.default.hex }};
+@define-color nc_surface {{ colors.surface_container_high.default.rgba | set_alpha: 0.96 }};
+@define-color nc_on_surface {{ colors.on_surface.default.hex }};
+@define-color nc_outline {{ colors.outline_variant.default.rgba | set_alpha: 0.55 }};

@@ -89,7 +89,7 @@ awww img /path/to/wallpaper --transition-type any --transition-duration 1.5
 
 ### Lockscreen and Spotify
 
-- **prism-lock** — `templates/prism-lock-palette.json` is rendered to
+- **[prism-lock](https://github.com/Hellcat5011/prism-lock)** — `templates/prism-lock-palette.json` is rendered to
   `~/.cache/quickpaper/prism-lock-palette.json`. Point prism-lock at it in
   `~/.config/prism-lock/config.toml`:
 
@@ -100,9 +100,9 @@ awww img /path/to/wallpaper --transition-type any --transition-duration 1.5
 
 - **Spotify / spicetify** — `templates/spicetify.ini` writes the `Matugen`
   spicetify theme (`~/.config/spicetify/Themes/Matugen/color.ini`), while
-  `templates/spicetify-live.json` is copied into Spotify's `xpui` folder by
-  `scripts/spotify-live-apply.sh` (native and Flatpak installs). The theme
-  reloads that palette live, so colours change without restarting Spotify.
+  `templates/spicetify-live.json` is rendered directly into Spotify's `xpui`
+  folder (Flatpak path configured in `matugen/config.toml`). The theme reloads
+  that palette live, so colours change without restarting Spotify.
 
 ---
 
@@ -127,18 +127,21 @@ mango/
 └── scripts/
     ├── awww-autostart.sh    # Start awww-daemon and fade in the last wallpaper
     ├── cycle-layout.sh      # Cycle through active layouts
-    ├── gtk-dark.sh          # Apply dark GTK theme preference
-    ├── mangomon_gui.py      # GUI monitor configuration helper
+    ├── mangomon_gui.py      # GTK monitor configuration helper
+    ├── polkit-agent-rofi.py # Rofi-based polkit authentication agent
+    ├── polkit-eye-overlay.py
     ├── quickpaper.sh        # Toggle quickPaper wallpaper picker
     ├── redistribute-tags.sh # Redistribute tags across connected monitors
+    ├── swayidle.sh          # Idle daemon (lock/suspend)
+    ├── swayosd-focused.sh   # SwayOSD volume/brightness helper for the focused output
     ├── toggle-monitor.sh    # Toggle monitor output state
     ├── ws.sh                # Workspace / tag helper
     └── xft-dpi.sh           # Sync Xft DPI for XWayland apps
 
 matugen/
 ├── config.toml              # matugen hooks (template input/output paths, post-hooks)
-├── templates/               # Color templates (rofi, kitty, GTK, waybar, quickSoundWave, prism-lock, spicetify, ...)
-└── scripts/                 # Post-hook helpers (sddm-pixie-sync, fastfetch, gtk-theme-reload, spotify-live-apply, ...)
+├── templates/               # Color templates (rofi, kitty, GTK, waybar, swaync, swayosd, quickSoundWave, prism-lock, spicetify, ...)
+└── scripts/                 # Post-hook helpers (restart-swayosd, gruvbox-plus-icons-apply, sddm-pixie-sync)
 
 noctalia/
 ├── shell.toml               # Noctalia shell layout and widget configuration
@@ -154,16 +157,18 @@ quickshell/                  # From https://github.com/CheikhNaro/quickWidgets
 rofi/                        # From https://github.com/CheikhNaro/rofiDots
 ├── config.rasi              # Main Rofi config (rofiLauncher)
 ├── colors.rasi              # matugen-generated color palette
-├── calc.rasi                # Calculator mode theme (live result on the left)
-├── modules/                 # Modular themes (mainbox, powermenu, emoji, etc.)
-├── assets/                  # Side/powermenu artwork & emoji category lists
+├── modules/                 # launcher/ and applets/ themes (control-center, powermenu, emoji, rofipaper, ...)
+├── fonts/                   # Bundled fonts (Nerd Font, Noto Color Emoji, Ubuntu, Anton, Feather)
+├── assets/                  # Side/powermenu artwork, feather icons & emoji category lists
 └── scripts/
-    ├── rofi-launcher.sh     # rofiLauncher (Alt + Space)
-    ├── rofi-style-toggle.sh # Transparency + blur toggle (Super + Alt + Space)
-    ├── rofi-powermenu.sh    # rofiPowerMenu (Super + L)
-    ├── rofi-emoji.sh        # rofiMojiPicker (Super + .)
-    ├── rofi-calc.sh         # rofiCalc (Super + C)
-    └── rofi-side-image.sh   # Syncs side.jpg & powermenu.jpg with wallpaper
+    ├── launcher.sh          # rofiLauncher (Alt + Space)
+    ├── style-toggle.sh      # Transparency + blur toggle (Super + Alt + Space)
+    ├── control-center.sh    # Control center (Super + Space)
+    ├── powermenu.sh         # rofiPowerMenu (Super + L)
+    ├── emoji.sh             # rofiMojiPicker (Super + .)
+    ├── calculator.sh        # rofiCalculator (Super + C)
+    ├── rofipaper.sh         # Wallpaper browser/applyer (Super + W)
+    └── side-image.sh        # Syncs side.jpg & powermenu.jpg with wallpaper
 ```
 
 > **Required Companion Repositories:** `quickshell/` and `rofi/` are not bundled directly in `mangoDots` — you **must install** **[CheikhNaro/quickWidgets](https://github.com/CheikhNaro/quickWidgets)** (into `$HOME/.config/quickshell/`) and **[CheikhNaro/rofiDots](https://github.com/CheikhNaro/rofiDots)** (into `$HOME/.config/rofi/`) so the launcher, power menu, emoji picker, wallpaper carousel, screenshot overlay, and sound wave visualizer work.
@@ -243,10 +248,10 @@ All bindings are defined in [`mango/modules/binds.conf`](mango/modules/binds.con
 | Keybind | Action |
 |---|---|
 | `Alt + Space` | Toggle `rofiLauncher` ([rofiDots](https://github.com/CheikhNaro/rofiDots)) |
-| `Super + Alt + Space` | Toggle Rofi transparency + blur (`rofi-style-toggle.sh`) |
+| `Super + Alt + Space` | Toggle Rofi transparency + blur (`style-toggle.sh`) |
 | `Super + L` | Toggle `rofiPowerMenu` ([rofiDots](https://github.com/CheikhNaro/rofiDots)) |
 | `Super + .` | Toggle `rofiMojiPicker` ([rofiDots](https://github.com/CheikhNaro/rofiDots)) |
-| `Super + W` | Toggle `quickPaper` wallpaper carousel ([quickPaper](https://github.com/CheikhNaro/quickPaper)) |
+| `Super + W` | Open `rofipaper` wallpaper browser ([rofiDots](https://github.com/CheikhNaro/rofiDots)) |
 | `Print` | Toggle `quickScreenShot` overlay ([quickScreenShot](https://github.com/CheikhNaro/quickScreenShot)) |
 | `Super + V` | Toggle Noctalia clipboard history |
 
@@ -281,13 +286,13 @@ All bindings are defined in [`mango/modules/binds.conf`](mango/modules/binds.con
 ### System, Monitors & Noctalia
 | Keybind | Action |
 |---|---|
-| `Super + Space` | Toggle Noctalia Control Center |
+| `Super + Space` | Open Rofi control center |
 | `Super + N` | Toggle Noctalia Notifications |
 | `Super + I` | Open Noctalia Settings |
 | `Super + M` | Open monitor layout GUI (`mangomon_gui.py`) |
 | `Super + P` | Toggle monitor output (`toggle-monitor.sh`) |
-| `Super + Z` / `Super + G` | Noctalia Screen Toolkit OCR / toggle |
-| `Super + X` / `Super + Shift + X` | Noctalia Color Picker pick / panel |
+| `Super + Z` / `Super + G` | Rofi OCR (`ocr.sh`) / Noctalia screen-toolkit toggle |
+| `Super + X` / `Super + Shift + X` | Rofi color picker (`colorpicker.sh`) / Noctalia color-picker panel |
 | `Super + Shift + R` | Hot-reload MangoWM config |
 
 ---
@@ -304,4 +309,8 @@ All bindings are defined in [`mango/modules/binds.conf`](mango/modules/binds.con
 | **quickSoundWave** | [CheikhNaro/quickSoundWave](https://github.com/CheikhNaro/quickSoundWave) | Audio-reactive bottom wave visualizer launched in `autostart.conf` |
 | **matugen** | [InioX/matugen](https://github.com/InioX/matugen) | Generates every color file from the current wallpaper (config + templates in `matugen/`) |
 | **awww** | [LGFae/awww](https://codeberg.org/LGFae/awww) | Wayland wallpaper daemon (`awww-daemon`), started by `mango/scripts/awww-autostart.sh` |
-| **Noctalia** | [noctalia-dev/noctalia-shell](https://github.com/noctalia-dev/noctalia-shell) | Desktop shell only: panels, notifications, control center (theming and wallpapers disabled) |
+| **prism-lock** | [Hellcat5011/prism-lock](https://github.com/Hellcat5011/prism-lock) | Lockscreen using the matugen-generated palette |
+| **iris** | [CheikhNaro/iris](https://github.com/CheikhNaro/iris) | Wayland color picker (Rofi colorpicker applet) |
+| **gpu-screen-recorder** | [dec05eba/gpu-screen-recorder](https://git.dec05eba.com/gpu-screen-recorder) | Screen recording (Rofi control center) |
+| **SwayOSD** | [ErikReider/SwayOSD](https://github.com/ErikReider/SwayOSD) | On-screen display (`swayosd-client` / `swayosd-focused.sh`) |
+| **Noctalia** | [noctalia-dev/noctalia-shell](https://github.com/noctalia-dev/noctalia-shell) | Optional desktop shell (theming and wallpapers disabled; matugen handles colors) |

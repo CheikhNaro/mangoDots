@@ -28,6 +28,11 @@ done
 FRONT="${FRONT,,}"
 BACK="${BACK,,}"
 
+APPLIED_KEY="${XDG_CACHE_HOME:-$HOME/.cache}/matugen/gruvbox-applied"
+if [[ -f "$APPLIED_KEY" ]] && [[ "$(<"$APPLIED_KEY")" == "$FRONT:$BACK:$SURFACE" ]]; then
+  exit 0
+fi
+
 # Same hue as the folder, darker (or lighter when it is too dark to go darker)
 # until the WCAG contrast ratio against it is GLYPH_CONTRAST. Works in linear light.
 glyph_color() {
@@ -159,4 +164,5 @@ if command -v gsettings >/dev/null; then
   fi
 fi
 
+(( status == 0 )) && printf '%s' "$FRONT:$BACK:$SURFACE" > "$APPLIED_KEY"
 exit "$status"
