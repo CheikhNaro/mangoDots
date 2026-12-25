@@ -1,0 +1,209 @@
+/* ==============================================================================
+ * emoji.rasi — Grid Rofi Emoji Picker (Android / Gboard style)
+ * ============================================================================== */
+
+@import "../colors.rasi"
+
+configuration {
+    font:                        "Noto Color Emoji 20";
+    show-icons:                  false;
+    hover-select:                true;
+    matching:                    "normal";
+    sort:                        true;
+    sorting-method:              "fzf";
+    /* Single click = accept (so paste the buffer accumulated via Shift+click).
+     * Hover handles selection; me-select-entry is left empty to avoid
+     * conflicting with me-accept-entry on MousePrimary. */
+    me-select-entry:             "";
+    me-accept-entry:             "MousePrimary";
+    me-accept-custom:            "";
+
+    /* Multi-select with the mouse: Shift+click accumulates without closing */
+    kb-custom-1:                 "Shift+MousePrimary";
+    /* Shift+Enter accumulates the highlighted emoji without closing */
+    kb-custom-2:                 "Shift+Return,Shift+KP_Enter";
+
+    /* Simple keyboard confirm if needed */
+    kb-accept-entry:             "Return,KP_Enter";
+    kb-accept-custom:            "";
+    kb-accept-alt:               "";
+
+    /* Hide the "dmenu" label in the search bar */
+    display-dmenu:               "";
+
+    /* Bidirectional grid navigation with arrow keys */
+    kb-row-left:                 "Left";
+    kb-row-right:                "Right";
+    kb-row-up:                   "Up,Control+p";
+    kb-row-down:                 "Down,Control+n";
+    kb-move-char-back:           "Control+b";
+    kb-move-char-forward:        "Control+f";
+    kb-element-next:             "";
+    kb-element-prev:             "";
+    /* Tab / Shift+Tab switch category */
+    kb-mode-next:                "Tab";
+    kb-mode-previous:            "ISO_Left_Tab";
+}
+
+* {
+    background-color: transparent;
+    text-color:       @fg;
+}
+
+window {
+    transparency:     "real";
+    width:            600px;
+    location:         center;
+    anchor:           north;
+    y-offset:         -10px;
+
+    background-color: @bg;
+    border:           2px solid;
+    border-color:     @accent;
+    border-radius:    12px;
+    padding:          14px;
+}
+
+mainbox {
+    spacing:          8px;
+    background-color: transparent;
+    children:         [ inputbar, mode-switcher, message, listview ];
+}
+
+inputbar {
+    enabled:                    true;
+    spacing:                    10px;
+    margin:                     0px 0px 10px 0px;
+    padding:                    10px 12px;
+    border:                     2px solid;
+    border-radius:              12px;
+    border-color:               @accent;
+    background-color:           @bg-alt;
+    text-color:                 @fg;
+    children:                   [ "entry" ];
+}
+
+prompt {
+    enabled:          false;
+}
+
+entry {
+    font:                       "JetBrainsMono Nerd Font 12";
+    enabled:                    true;
+    padding:                    0px;
+    background-color:           inherit;
+    text-color:                 @fg;
+    cursor:                     text;
+    placeholder:                " Search...";
+    placeholder-color:          #a08c8a;
+    vertical-align:             0.5;
+    blink:                      false;
+    cursor-width:               0px;         
+    hide-cursor-on-empty:       true;
+}
+
+listview {
+    enabled:          true;
+    flow:             horizontal;
+    lines:            5;
+    columns:          8;
+    cycle:            true;
+    dynamic:          true;
+    scrollbar:        false;
+    reverse:          false;
+    fixed-height:     false;
+    fixed-columns:    true;
+
+    spacing:          6px;
+    margin:           4px 0px 0px 0px;
+    background-color: transparent;
+}
+
+/* ===== Category bar ===== */
+mode-switcher {
+    enabled:          true;
+    expand:           false;
+    spacing:          5px;
+    margin:           0px 0px 4px 0px;
+    padding:          0px;
+    background-color: transparent;
+}
+
+button {
+    padding:          4px 6px 4px 0px;
+    border-radius:    8px;
+    border:           2px solid;
+    border-color:     transparent;
+    background-color: @bg-alt;
+    text-color:       @fg;
+    cursor:           pointer;
+    font:             "JetBrainsMono Nerd Font 16";
+}
+
+button selected {
+    background-color: @selected;
+    border-color:     @accent;
+    text-color:       @fg;
+}
+
+/* ===== Message showing accumulated emojis ===== */
+message {
+    enabled:          false;
+    margin:           2px 0px 4px 0px;
+    padding:          0px;
+    background-color: transparent;
+}
+
+textbox {
+    padding:          6px 10px;
+    border-radius:    8px;
+    background-color: @bg-alt;
+    text-color:       @fg;
+    font:             "Ubuntu 11";
+    horizontal-align: 0.5;
+    vertical-align:   0.5;
+}
+
+element {
+    enabled:          true;
+    orientation:      horizontal;
+    children:         [ element-text ];
+    border-radius:    10px;
+    padding:          6px 4px;
+    cursor:           pointer;
+    border:           2px solid;
+    border-color:     transparent;
+}
+
+element normal.active,
+element alternate.active {
+    background-color:            @selected;
+    border:                      0px solid;
+    text-color:                  @fg;
+}
+
+element selected.active {
+    background-color:            @selected;
+    border:                      2px solid;
+    border-color:                @accent;
+    text-color:                  @fg;
+}
+
+element normal.normal, element alternate.normal {
+    background-color: transparent;
+    text-color:       @fg;
+}
+
+element selected.normal {
+    background-color: transparent;
+    border-color:     @accent;
+    text-color:       @fg;
+}
+
+element-text {
+    font:             "Noto Color Emoji 20";
+    horizontal-align: 0.5;
+    vertical-align:   0.5;
+    cursor:           inherit;
+    text-color:       inherit;
+}

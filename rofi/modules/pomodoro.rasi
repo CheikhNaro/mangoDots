@@ -1,0 +1,223 @@
+/**
+ * pomodoro — same style as brightness.rasi (Matugen)
+ * 6 duration buttons = listview items (single row, 6 columns),
+ * which enables hover-select: hover selects, click confirms.
+ * + free text input field + "Go" button (kb-accept-custom -> typed text).
+ **/
+
+@import "~/.config/rofi/colors.rasi"
+
+/*****----- Configuration -----*****/
+configuration {
+    show-icons:                 false;
+    /* hover-select only works on a listview, with these 2 mouse bindings */
+    hover-select:               true;
+    me-select-entry:            "";
+    me-accept-entry:            "MousePrimary";
+}
+
+/*****----- Global Properties -----*****/
+* {
+    font:                        "JetBrainsMono Nerd Font 12";
+}
+
+/*****----- Main Window -----*****/
+window {
+    transparency:                "real";
+    location:                    center;
+    anchor:                      center;
+    fullscreen:                  false;
+    width:                       600px;
+    x-offset:                    0px;
+    y-offset:                    0px;
+    margin:                      0px;
+    padding:                     0px;
+    border:                      3px solid;
+    border-radius:               16px;
+    border-color:                @accent;
+    cursor:                      "default";
+    background-color:            @bg;
+}
+
+/*****----- Main Box -----*****/
+mainbox {
+    enabled:                     true;
+    spacing:                     10px;
+    margin:                      0px;
+    padding:                     19px;
+    background-color:            transparent;
+    children:                    [ "inputbar", "message", "entrybar", "listview" ];
+}
+
+/*****----- Inputbar (titre) -----*****/
+inputbar {
+    enabled:                     true;
+    spacing:                     8px;
+    padding:                     0px;
+    border:                      0px;
+    border-radius:               5px;
+    border-color:                @accent;
+    background-color:            transparent;
+    text-color:                  @fg;
+    children:                    [ "textbox-prompt-colon", "prompt" ];
+}
+
+textbox-prompt-colon {
+    enabled:                     true;
+    expand:                      false;
+    font:                        "JetBrainsMono Nerd Font Bold 14";
+    str:                         "";
+    width:                       44px;
+    padding:                     10px 8px 10px 0px;
+    border-radius:               5px;
+    background-color:            @urgent;
+    text-color:                  @bg;
+    vertical-align:              0.5;
+    horizontal-align:            0.5;
+}
+
+prompt {
+    enabled:                     true;
+    font:                        "JetBrainsMono Nerd Font Bold 12";
+    padding:                     10px 12px;
+    border-radius:               5px;
+    background-color:            @bg-alt;
+    text-color:                  @accent;
+    vertical-align:              0.5;
+}
+
+/*****----- Message (current pomodoro state) -----*****/
+message {
+    enabled:                     true;
+    margin:                      0px;
+    padding:                     10px 14px;
+    border:                      0px solid;
+    border-radius:               10px;
+    border-color:                @accent;
+    background-color:            @bg-alt;
+    text-color:                  @fg;
+}
+
+textbox {
+    background-color:            inherit;
+    text-color:                  inherit;
+    font:                        "JetBrainsMono Nerd Font Bold 12";
+    vertical-align:              0.5;
+    horizontal-align:            0.0;
+}
+
+/*****----- Duration buttons (listview + hover-select) -----*****/
+listview {
+    enabled:                     true;
+    columns:                     6;
+    lines:                       1;
+    fixed-height:                true;
+    spacing:                     10px;
+    scrollbar:                   false;
+    cycle:                       true;
+    layout:                      vertical;
+    background-color:            transparent;
+    cursor:                      "default";
+}
+
+element {
+    enabled:                     true;
+    padding:                     30px 0px;
+    border:                      0px solid;
+    border-radius:               10px;
+    border-color:                @accent;
+    background-color:            @bg-alt;
+    text-color:                  @fg;
+    cursor:                      pointer;
+}
+
+element-text {
+    background-color:            transparent;
+    text-color:                  inherit;
+    font:                        "JetBrainsMono Nerd Font Bold 12";
+    cursor:                      inherit;
+    vertical-align:              0.5;
+    horizontal-align:            0.5;
+}
+
+/* hovered (hover-select) or keyboard-selected item */
+element normal.active,
+element alternate.active {
+    background-color:            @selected;
+    border:                      0px solid;
+    text-color:                  @fg;
+}
+
+element selected.active {
+    background-color:            @selected;
+    border:                      2px solid;
+    border-color:                @accent;
+    text-color:                  @fg;
+}
+
+element selected.normal {
+    background-color:            @bg-alt;
+    border:                      2px solid;
+    border-color:                @accent;
+    text-color:                  @fg;
+}
+
+/*****----- Saisie libre + Go -----*****/
+entrybar {
+    enabled:                     true;
+    expand:                      false;
+    spacing:                     10px;
+    orientation:                 horizontal;
+    background-color:            transparent;
+    children:                    [ "entry", "button-go" ];
+}
+
+entry {
+    enabled:                     true;
+    expand:                      true;
+    padding:                     14px 16px;
+    border:                      2px solid;
+    border-radius:               10px;
+    border-color:                @accent;
+    background-color:            @bg-alt;
+    text-color:                  @fg;
+    placeholder:                 "e.g. 50 (min) or 10s";
+    placeholder-color:           @fg;
+    cursor:                      text;
+    vertical-align:              0.5;
+}
+
+button-go {
+    enabled:                     true;
+    expand:                      false;
+    content:                     "Go";
+    font:                        "JetBrainsMono Nerd Font Bold 14";
+    padding:                     14px 36px;
+    border:                      2px solid;
+    border-radius:               10px;
+    border-color:                @accent;
+    background-color:            @accent;
+    text-color:                  @bg;
+    cursor:                      pointer;
+    vertical-align:              0.5;
+    horizontal-align:            0.5;
+    action:                      "kb-accept-custom";
+}
+
+/* Stop: cancels the running pomodoro (kb-custom-8 -> exit code 17) */
+button-stop {
+    enabled:                     true;
+    expand:                      false;
+    content:                     "Stop";
+    font:                        "JetBrainsMono Nerd Font Bold 14";
+    padding:                     8px 20px;
+    border:                      2px solid;
+    border-radius:               5px;
+    border-color:                @urgent;
+    background-color:            @urgent;
+    text-color:                  @bg;
+    cursor:                      pointer;
+    vertical-align:              0.5;
+    horizontal-align:            0.5;
+    action:                      "kb-custom-8";
+}

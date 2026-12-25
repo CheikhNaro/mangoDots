@@ -172,6 +172,13 @@ matugen/
 └── scripts/                 # Post-hook helpers (restart-swayosdd, gruvbox-plus-icons-apply, sddm-pixie-sync)
 
 # Application configs for apps launched by keybindings in mango/modules/binds.conf
+rofi/                        # Rofi menus, scripts and assets (also available standalone in rofiDots)
+├── config.rasi              # Main Rofi config (rofiLauncher)
+├── colors.rasi              # matugen-generated color palette
+├── modules/                 # flat theme modules (launcher, control-center, clipboard, powermenu, screenshot, ...)
+├── locales/                 # Translated rofi scripts
+├── assets/                  # Side/powermenu artwork, feather icons & emoji category lists
+└── scripts/                 # launcher.sh, control-center.sh, clipboard.sh, screenshot.sh, etc.
 kitty/                       # Terminal (Super + Return, Super + K, Super + Shift + E)
 foot/                        # Optional terminal config (foot binds are commented out in binds.conf)
 yazi/                        # File manager (Super + Shift + E)
@@ -188,27 +195,9 @@ quickpaper                   # ~/.local/bin/quickpaper (Super + W, from quickWid
 quickSoundWave/              # ~/.config/quickSoundWave (audio-reactive bottom wave, autostart)
 quickshell/                  # Optional QML runtime used by quickWidgets
 
-rofi/                        # From https://github.com/CheikhNaro/rofiDots
-├── config.rasi              # Main Rofi config (rofiLauncher)
-├── colors.rasi              # matugen-generated color palette
-├── modules/                 # flat theme modules (launcher, control-center, clipboard, powermenu, screenshot, ...)
-├── fonts/                   # Bundled fonts (Nerd Font, Noto Color Emoji, Ubuntu, Anton, Feather)
-├── assets/                  # Side/powermenu artwork, feather icons & emoji category lists
-└── scripts/
-    ├── launcher.sh          # rofiLauncher (Alt + Space)
-    ├── style-toggle.sh      # Transparency + blur toggle (Super + Alt + Space)
-    ├── control-center.sh    # Control center (Super + Space)
-    ├── powermenu.sh         # rofiPowerMenu (Super + L)
-    ├── emoji.sh             # rofiMojiPicker (Super + .)
-    ├── calculator.sh        # rofiCalculator (Super + C)
-    ├── rofipaper.sh         # Wallpaper browser/applyer (optional)
-    ├── clipboard.sh         # Clipboard history (Super + V)
-    ├── screenshot.sh        # Screenshot menu (Print)
-    ├── translate.sh         # DeepL translation applet
-    └── side-image.sh        # Syncs side.jpg & powermenu.jpg with wallpaper
 ```
 
-> **Required Companion Repositories:** `quickshell/` and `rofi/` are not bundled directly in `mangoDots` — you **must install** **[CheikhNaro/quickWidgets](https://github.com/CheikhNaro/quickWidgets)** (into `$HOME/.config/quickshell/`) and **[CheikhNaro/rofiDots](https://github.com/CheikhNaro/rofiDots)** (into `$HOME/.config/rofi/`) so the launcher, power menu, emoji picker, wallpaper carousel, screenshot overlay, and sound wave visualizer work.
+> **Required Companion Repositories:** `quickshell/` is not bundled directly in `mangoDots` — you **must install** **[CheikhNaro/quickWidgets](https://github.com/CheikhNaro/quickWidgets)** (into `$HOME/.config/quickshell/`) so the wallpaper carousel, screenshot overlay, and sound wave visualizer work. The `rofi/` configuration is bundled in `mangoDots` and also maintained standalone in **[CheikhNaro/rofiDots](https://github.com/CheikhNaro/rofiDots)**.
 
 ---
 
@@ -223,7 +212,7 @@ chmod +x install.sh
 ./install.sh
 ```
 
-The script backs up any existing targeted directories (to `*.bak.<timestamp>`), copies the MangoWM configuration into `$HOME/.config/mango`, installs the matugen `config.toml` (expanding `$HOME`), `templates/` and `scripts/`, installs the bundled app configs (`kitty`, `foot`, `yazi`, `luciole`, `snappy-switcher`, `swaync`, `quickpaper`, `telegram-desktop`, `spicetify`, `swayosd`) into `$HOME/.config/`, and makes all scripts executable. Paths stored as `$HOME/...` in `matugen/config.toml`, `spicetify/config-xpui.ini` and `swayosd/config.toml` are expanded at install time.
+The script backs up any existing targeted directories (to `*.bak.<timestamp>`), copies the MangoWM configuration into `$HOME/.config/mango`, installs the matugen `config.toml` (expanding `$HOME`), `templates/` and `scripts/`, installs the bundled app configs (`rofi`, `kitty`, `foot`, `yazi`, `luciole`, `snappy-switcher`, `swaync`, `quickpaper`, `telegram-desktop`, `spicetify`, `swayosd`) into `$HOME/.config/`, and makes all scripts executable. Paths stored as `$HOME/...` in `matugen/config.toml`, `spicetify/config-xpui.ini` and `swayosd/config.toml` are expanded at install time.
 
 ### Manual Install
 
@@ -239,17 +228,18 @@ cp -a matugen/templates matugen/scripts "$HOME/.config/matugen/"
 sed "s|\$HOME|$HOME|g" matugen/config.toml > "$HOME/.config/matugen/config.toml"
 chmod +x "$HOME/.config/matugen/scripts/"*.sh
 
-# App configs (kitty, foot, yazi, luciole, snappy-switcher, swaync, quickpaper, telegram-desktop, spicetify, swayosd)
-for app in kitty foot yazi luciole snappy-switcher swaync quickpaper telegram-desktop spicetify swayosd; do
+# App configs (rofi, kitty, foot, yazi, luciole, snappy-switcher, swaync, quickpaper, telegram-desktop, spicetify, swayosd)
+for app in rofi kitty foot yazi luciole snappy-switcher swaync quickpaper telegram-desktop spicetify swayosd; do
   cp -a "$app" "$HOME/.config/$app"
 done
+chmod +x "$HOME/.config/rofi/scripts/"*.sh "$HOME/.config/rofi/scripts/"*.py
 sed -i "s|\$HOME|$HOME|g" "$HOME/.config/spicetify/config-xpui.ini" "$HOME/.config/swayosd/config.toml"
 chmod +x "$HOME/.config/kitty/scripts/"*.sh
 ```
 
 ### Companion Widgets & Rofi (Required)
 
-Install **[quickWidgets](https://github.com/CheikhNaro/quickWidgets)** and **[rofiDots](https://github.com/CheikhNaro/rofiDots)** so all keybindings and autostart services work:
+Install **[quickWidgets](https://github.com/CheikhNaro/quickWidgets)** so all keybindings and autostart services work (the Rofi suite is bundled in `rofi/` and installed by `install.sh`; it can also be installed standalone from **[rofiDots](https://github.com/CheikhNaro/rofiDots)**):
 
 ```bash
 # 1. Install Quickshell widgets -> $HOME/.config/quickshell/

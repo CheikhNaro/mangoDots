@@ -1,0 +1,47 @@
+/**
+ * inputbar.rasi — Search bar (left panel)
+ **/
+
+inputbar {
+    enabled:                    true;
+    spacing:                    10px;
+    padding:                    0px;
+    background-color:           transparent;
+    text-color:                 @fg;
+    children:                   [ "textbox-prompt-colon", "entry" ];
+}
+
+/* Magnifier icon */
+textbox-prompt-colon {
+    enabled:                    false;
+    expand:                     false;
+    str:                        "";
+    width:                      44px;
+    padding:                    10px 8px 10px 0px;    
+    border-radius:              5px;
+    background-color:           @bg;
+    text-color:                 @accent;
+    vertical-align:             0.5;
+    horizontal-align:           0.5;
+}
+
+entry {
+    enabled:                    true;
+    padding:                    10px 12px;
+    border-radius:              5px;
+    background-color:           @bg;
+    text-color:                 @fg;
+    cursor:                     text;
+    placeholder:                "󰀻  Apps";
+    placeholder-color:          @fg;
+    vertical-align:             0.5;
+    horizontal-align:           0.0;
+    blink:                      false;
+    cursor-width:               0px;        /* no visible cursor */
+}
+
+/* In filebrowser mode, rofi injects the current path into the prompt widget.
+ * Disabled: we do not want to display the current directory. */
+prompt {
+    enabled:                    false;
+}

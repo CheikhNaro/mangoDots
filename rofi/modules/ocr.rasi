@@ -1,0 +1,135 @@
+/**
+ * Standalone menu for optical character recognition.
+ **/
+
+@import "~/.config/rofi/colors.rasi"
+
+configuration {
+    show-icons:                 false;
+}
+
+* {
+    font:                       "JetBrainsMono Nerd Font 10";
+}
+
+window {
+    transparency:               "real";
+    location:                   center;
+    anchor:                     center;
+    fullscreen:                 false;
+    width:                      600px;
+    margin:                     0px;
+    padding:                    0px;
+    border:                     2px solid;
+    border-radius:              12px;
+    border-color:               @accent;
+    background-color:           @bg;
+}
+
+mainbox {
+    spacing:                    8px;
+    margin:                     0px;
+    padding:                    14px;
+    background-color:           transparent;
+    children:                   [ "inputbar", "message", "listview" ];
+}
+
+inputbar {
+    spacing:                    8px;
+    padding:                    0px;
+    background-color:           transparent;
+    text-color:                 @fg;
+    children:                   [ "prompt", "entry" ];
+}
+
+prompt {
+    font:                       "JetBrainsMono Nerd Font Bold 12";
+    padding:                    10px 10px;
+    border-radius:              5px;
+    background-color:           @accent;
+    text-color:                 @bg;
+    vertical-align:             0.5;
+}
+
+entry {
+    padding:                    10px 10px;
+    border:                     2px solid;
+    border-color:               @accent;
+    border-radius:              5px;
+    background-color:           @bg-alt;
+    text-color:                 @fg;
+    placeholder:                " ";
+    placeholder-color:          @fg;
+    cursor:                     text;
+    vertical-align:             0.5;
+}
+
+message {
+    margin:                     0px;
+    padding:                    10px 10px;
+    border-radius:              5px;
+    background-color:           @bg-alt;
+    text-color:                 @fg;
+}
+
+textbox {
+    font:                       "JetBrainsMono Nerd Font Bold 12";
+    background-color:           inherit;
+    text-color:                 inherit;
+    vertical-align:             0.5;
+    horizontal-align:           0.0;
+}
+
+listview {
+    columns:                    1;
+    lines:                      4;
+    cycle:                      true;
+    dynamic:                    true;
+    scrollbar:                  false;
+    layout:                     vertical;
+    spacing:                    4px;
+    background-color:           transparent;
+    cursor:                     default;
+}
+
+element {
+    padding:                    10px 10px;
+    border-radius:              5px;
+    background-color:           transparent;
+    text-color:                 @fg;
+    cursor:                     pointer;
+}
+
+element-text {
+    background-color:           transparent;
+    text-color:                 inherit;
+    vertical-align:             0.5;
+    font:                       "JetBrainsMono Nerd Font Bold 12";
+}
+
+element normal.active,
+element alternate.active {
+    background-color:            @selected;
+    border:                      0px solid;
+    text-color:                  @fg;
+}
+
+element selected.active {
+    background-color:            @selected;
+    border:                      2px solid;
+    border-color:                @accent;
+    text-color:                  @fg;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color:           @bg;
+    text-color:                  @fg;
+}
+
+element selected.normal {
+    border:                     2px solid;
+    border-color:               @accent;
+    background-color:           @bg;
+    text-color:                 @fg;
+}

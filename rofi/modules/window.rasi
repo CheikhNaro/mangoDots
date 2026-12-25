@@ -1,0 +1,19 @@
+window {
+    transparency:               "real";
+    location:                   center;
+    anchor:                     north;
+    fullscreen:                 false;
+    width:                      600px;
+    y-offset:                   -10px;
+    padding:                    0px;
+
+    enabled:                    true;
+    border-radius:              16px;
+    border:                     3px solid;
+    border-color:               @accent;
+    /* Transparent background: both panels (imagebox @bg-alt / listbox @bg)
+     * already paint the whole interior. If @bg is set here again, alpha accumulates
+     * (80% + 80% → 96%) and the window appears almost opaque, blur included. */
+    background-color:           transparent;
+    cursor:                     "default";
+}

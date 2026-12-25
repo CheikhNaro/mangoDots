@@ -1,0 +1,211 @@
+/**
+ * Menu de traduction DeepL (translate.sh).
+ **/
+
+@import "~/.config/rofi/colors.rasi"
+
+configuration {
+    show-icons:                 false;
+}
+
+* {
+    font:                       "JetBrainsMono Nerd Font 10";
+}
+
+window {
+    transparency:               "real";
+    location:                   center;
+    anchor:                     center;
+    fullscreen:                 false;
+    width:                      760px;
+    margin:                     0px;
+    padding:                    0px;
+    border:                     2px solid;
+    border-radius:              12px;
+    border-color:               @accent;
+    background-color:           @bg;
+}
+
+mainbox {
+    orientation:                horizontal;
+    spacing:                    0px;
+    background-color:           transparent;
+    children:                   [ "leftbox", "preview-box" ];
+}
+
+inputbar {
+    spacing:                    8px;
+    padding:                    0px;
+    background-color:           transparent;
+    text-color:                 @fg;
+    children:                   [ "prompt", "entry" ];
+}
+
+prompt {
+    font:                       "JetBrainsMono Nerd Font Bold 12";
+    padding:                    10px 10px;
+    border-radius:              5px;
+    background-color:           @accent;
+    text-color:                 @bg;
+    vertical-align:             0.5;
+}
+
+entry {
+    padding:                    10px 10px;
+    border:                     2px solid;
+    border-color:               @accent;
+    border-radius:              5px;
+    background-color:           @bg-alt;
+    text-color:                 @fg;
+    placeholder:                "Texte à traduire…";
+    font:                       "JetBrainsMono Nerd Font Bold 12";    
+    placeholder-color:          @fg;
+    cursor:                     text;
+    vertical-align:             0.5;
+}
+
+message {
+    expand:                     true;
+    margin:                     0px;
+    padding:                    10px 10px;
+    border-radius:              5px;
+    background-color:           @bg-alt;
+    text-color:                 @fg;
+}
+
+textbox {
+    font:                       "JetBrainsMono Nerd Font Bold 12";
+    background-color:           inherit;
+    text-color:                 inherit;
+    vertical-align:             0.5;
+    horizontal-align:           0.0;
+}
+
+listview {
+    columns:                    1;
+    lines:                      10;
+    fixed-height:               true;
+    dynamic:                    false;
+    cycle:                      true;
+    scrollbar:                  false;
+    spacing:                    4px;
+    background-color:           transparent;
+}
+
+element {
+    padding:                    10px 10px;
+    border-radius:              5px;
+    background-color:           transparent;
+    text-color:                 @fg;
+    cursor:                     pointer;
+}
+
+element-text {
+    background-color:           transparent;
+    text-color:                 inherit;
+    vertical-align:             0.5;
+    font:                       "JetBrainsMono Nerd Font Bold 12";
+}
+
+element normal.active,
+element alternate.active {
+    background-color:            @selected;
+    border:                      0px solid;
+    text-color:                  @fg;
+}
+
+element selected.active {
+    background-color:            @selected;
+    border:                      2px solid;
+    border-color:                @accent;
+    text-color:                  @fg;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color:           @bg;
+    text-color:                  @fg;
+}
+
+element selected.normal {
+    border:                     2px solid;
+    border-color:               @accent;
+    background-color:           @bg;
+    text-color:                 @fg;
+}
+
+scrollbar {
+    handle-width:               6px;
+    handle-color:               @accent;
+    background-color:           @bg-alt;
+}
+
+/* ── Gauche : saisie et actions ── */
+leftbox {
+    orientation:                vertical;
+    expand:                     false;
+    width:                      285px;
+    padding:                    14px;
+    spacing:                    10px;
+    background-color:           @bg-alt;
+    children:                   [ "inputbar", "listview" ];
+}
+
+/* ── Droite : aperçu ── */
+preview-box {
+    orientation:                vertical;
+    expand:                     true;
+    padding:                    14px;
+    spacing:                    8px;
+    background-color:           @bg;
+    children:                   [ "message", "actions" ];
+}
+
+textbox-from, textbox-to {
+    background-color:           transparent;
+    expand:                     false;
+    text-color:                 @accent;
+}
+
+textbox-source, textbox-result {
+    expand:                     false;
+    padding:                    10px;
+    border-radius:              8px;
+    background-color:           @bg-alt;
+    text-color:                 @fg;
+    font:                       "JetBrainsMono Nerd Font Bold 12";    
+}
+
+dummy {
+    background-color:           transparent;
+    expand:                     true;
+}
+
+actions {
+    background-color:           transparent;
+    orientation:                horizontal;
+    expand:                     false;
+    spacing:                    10px;
+    children:                   [ "button-copy", "button-swap" ];
+}
+
+button-copy, button-swap {
+    expand:                     true;
+    padding:                    10px;
+    border-radius:              8px;
+    horizontal-align:           0.5;
+    background-color:           @accent;
+    text-color:                 @bg;
+    cursor:                     pointer;
+    font:                       "JetBrainsMono Nerd Font Bold 12";    
+}
+
+button-copy {
+    str:                        "󰆏 Copier";
+    action:                     "kb-custom-1";
+}
+
+button-swap {
+    str:                        "󰯎 Inverser";
+    action:                     "kb-custom-2";
+}

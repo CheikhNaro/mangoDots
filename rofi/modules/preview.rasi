@@ -1,0 +1,47 @@
+/**
+ * preview.rasi — Selected app preview (right panel)
+ *
+ * Shows the large icon + name of the first app in the current result,
+ * vertically centered via the "dummy" spacers (defined in mainbox.rasi).
+ *
+ * To change the icon size: edit icon-current-entry { size }
+ * To change the name font       : edit textbox-current-entry { font }
+ **/
+
+preview-box {
+    enabled:                    true;
+    expand:                     true;
+    orientation:                vertical;
+    spacing:                    6px;
+    padding:                    8px;
+    border-radius:              0px 14px 14px 0px;
+    background-color:           transparent;
+    /* Dark gradient overlay over the wallpaper to keep text readable */
+    background-image:           linear-gradient(to bottom, #00000085, #00000085);
+    children:                   [ "dummy", "icon-current-entry", "textbox-current-entry", "dummy" ];
+}
+
+/* Large icon of the selected app (right panel) */
+icon-current-entry {
+    enabled:                    true;
+    expand:                     false;
+    size:                       82px;       /* ← ICON SIZE */
+    horizontal-align:           0.5;
+    vertical-align:             0.5;
+    background-color:           transparent;
+}
+
+/* Name of the selected app (drawn over the wallpaper) */
+textbox-current-entry {
+    enabled:                    true;
+    expand:                     false;      /* prevents text from breaking the layout */
+    width:                      240px;      /* fixed width: single line, no height variation */
+    horizontal-align:           0.5;
+    vertical-align:             0.5;
+    padding:                    4px 10px;
+    margin:                     0px 8px;    /* reduces the pill width */
+    border-radius:              10px;
+    background-color:           transparent;        /* dark pill = readable over the image */
+    text-color:                 @fg;
+    font:                       "JetBrainsMono Nerd Font Bold 11";
+}

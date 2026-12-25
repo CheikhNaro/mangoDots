@@ -1,0 +1,228 @@
+/**
+ * calendar — Rofi calendar (script mode), 7 columns (Matugen)
+ * Wallpaper banner on top, day grid, events line at the bottom.
+ **/
+
+@import "~/.config/rofi/colors.rasi"
+
+configuration {
+    show-icons:                 false;
+}
+
+* {
+    font:                        "JetBrainsMono Nerd Font 10";
+}
+
+window {
+    transparency:                "real";
+    location:                    center;
+    anchor:                      center;
+    fullscreen:                  false;
+    width:                       600px;
+    margin:                      0px;
+    padding:                     0px;
+    border:                      3px solid;
+    border-radius:               16px;
+    border-color:                @accent;
+    cursor:                      "default";
+    background-color:            @bg;
+}
+
+mainbox {
+    enabled:                     true;
+    spacing:                     10px;
+    margin:                      0px;
+    padding:                     14px;
+    background-color:            transparent;
+    children:                    [ "inputbar", "listview", "evbar" ];
+}
+
+/*****----- Inputbar (bandeau wallpaper) -----*****/
+inputbar {
+    enabled:                     true;
+    spacing:                     15px;
+    padding:                     30px 14px;
+    border:                      0px;
+    border-radius:               20px;
+    border-color:                @accent;
+    background-color:            transparent;
+    background-image:            url("~/.config/rofi/assets/powermenu.jpg", width);
+    text-color:                  @fg;
+    children:                    [ "textbox-prompt-colon",  "textbox-prompt-colons", "prompt" ];
+}
+
+textbox-prompt-colon {
+    enabled:                     true;
+    expand:                      false;
+    font:                        "JetBrainsMono Nerd Font Bold 14";
+    str:                         "";
+    width:                       54px;
+    padding:                     10px 6px 10px 0px;
+    border-radius:               5px;
+    background-color:            @urgent;
+    text-color:                  @bg;
+    vertical-align:              0.5;
+    horizontal-align:            0.5;
+}
+
+textbox-prompt-colons {
+    enabled:                     true;
+    expand:                      false;
+    font:                        "Anton 16";
+    str:                         "Google Calendar";
+    padding:                     10px 13px;
+    border-radius:               5px;
+    background-color:            @urgent;
+    text-color:                  @bg;
+}
+
+dummy {
+    background-color:            transparent;
+}
+
+prompt {
+    enabled:                     true;
+    font:                        "Anton 16";
+    markup:                      true;
+    padding:                     10px 14px;
+    border-radius:               5px;
+    background-color:            @accent;
+    text-color:                  @bg;
+}
+
+/*****----- Bottom bar (◀ events ▶) -----*****/
+evbar {
+    enabled:                     true;
+    expand:                      false;
+    spacing:                     8px;
+    orientation:                 horizontal;
+    background-color:            transparent;
+    children:                    [ "button-evprev", "message", "button-evnext" ];
+}
+
+button-evprev {
+    enabled:                     true;
+    expand:                      false;
+    content:                     "◀";
+    font:                        "JetBrainsMono Nerd Font Bold 13";
+    padding:                     10px 14px;
+    border-radius:               8px;
+    background-color:            @bg-alt;
+    text-color:                  @fg;
+    vertical-align:              0.5;
+    horizontal-align:            0.5;
+    action:                      "kb-custom-1";
+}
+
+button-evnext {
+    enabled:                     true;
+    expand:                      false;
+    content:                     "▶";
+    font:                        "JetBrainsMono Nerd Font Bold 13";
+    padding:                     10px 14px;
+    border-radius:               8px;
+    background-color:            @bg-alt;
+    text-color:                  @fg;
+    vertical-align:              0.5;
+    horizontal-align:            0.5;
+    action:                      "kb-custom-2";
+}
+
+/*****----- Message (selected day events) -----*****/
+message {
+    enabled:                     true;
+    expand:                      true;
+    margin:                      0px;
+    padding:                     2px 2px;
+    border:                      0px solid;
+    border-radius:               8px;
+    border-color:                @accent;
+    background-color:            @bg-alt;
+    text-color:                  @fg;
+}
+
+textbox {
+    font:                        "JetBrainsMono Nerd Font Bold 12";
+    background-color:            inherit;
+    text-color:                  inherit;
+    vertical-align:              0.5;
+    horizontal-align:            0.5;
+}
+
+/*****----- Listview -----*****/
+listview {
+    enabled:                     true;
+    columns:                     7;
+    lines:                       7;
+    cycle:                       true;
+    dynamic:                     true;
+    scrollbar:                   false;
+    layout:                      vertical;
+    fixed-columns:               true;
+    fixed-height:                false;
+    flow:                        horizontal;
+    spacing:                     4px;
+    background-color:            transparent;
+    cursor:                      "default";
+}
+
+/*****----- Elements -----*****/
+element {
+    enabled:                     true;
+    padding:                     15px 4px;
+    border:                      0px solid;
+    border-radius:               6px;
+    background-color:            transparent;
+    text-color:                  @fg;
+    cursor:                      pointer;
+}
+
+element-text {
+    background-color:            transparent;
+    text-color:                  inherit;
+    cursor:                      inherit;
+    vertical-align:              0.5;
+    horizontal-align:            0.5;
+    font:                        "JetBrainsMono Nerd Font Bold 12";
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color:            @bg-alt;
+    text-color:                  @fg;
+}
+
+element normal.urgent,
+element alternate.urgent {
+    background-color:            @bg-alt;
+    border:                      3px solid;
+    border-color:                @urgent;
+    text-color:                  @urgent;
+}
+
+element selected.urgent {
+    background-color:            @urgent;
+    border:                      3px solid;
+    border-color:                @accent;
+    text-color:                  @bg;
+}
+
+element normal.active,
+element alternate.active {
+    background-color:            @selected;
+    text-color:                  @fg;
+}
+
+element selected.active {
+    background-color:            @selected;
+    border:                      3px solid;
+    border-color:                @fg;
+    text-color:                  @fg;
+}
+
+element selected.normal {
+    background-color:            @bg-alt;
+    border:                      3px solid;
+    border-color:                @accent;
+    text-color:                  @fg;
+}

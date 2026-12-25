@@ -1,0 +1,190 @@
+/**
+ * music — inspired by applets/type-4/style-3 (adi1090x/rofi)
+ * Adapted to the Matugen theme (~/.config/rofi/colors.rasi)
+ * with centered feather-icons SVGs in the buttons.
+ **/
+
+@import "~/.config/rofi/colors.rasi"
+
+/*****----- Configuration -----*****/
+configuration {
+    show-icons:                 true;
+    hover-select:               true;
+    cycle:                      true;
+}
+
+/*****----- Global Properties -----*****/
+* {
+    font:                        "JetBrainsMono Nerd Font 10";
+}
+
+/*****----- Main Window -----*****/
+window {
+    transparency:                "real";
+    location:                    center;
+    anchor:                      center;
+    fullscreen:                  false;
+    width:                       600px;
+    x-offset:                    0px;
+    y-offset:                    0px;
+    margin:                      0px;
+    padding:                     0px;
+    border:                      3px solid;
+    border-radius:               16px;
+    border-color:                @accent;
+    cursor:                      "default";
+    background-color:            @bg;
+}
+
+/*****----- Main Box -----*****/
+mainbox {
+    enabled:                     true;
+    spacing:                     14px;
+    margin:                      0px;
+    padding:                     14px;
+    background-color:            transparent;
+    children:                    [ "inputbar", "message", "listview" ];
+}
+
+/*****----- Inputbar -----*****/
+inputbar {
+    enabled:                     true;
+    spacing:                     14px;
+    padding:                     145px 14px;
+    border:                      0px;
+    border-radius:               15px;
+    border-color:                @accent;
+    background-color:            transparent;
+    /* Fallback image; music.sh replaces it with the active track's cover. */
+    background-image:            url("~/.config/rofi/assets/powermenu.jpg", width);
+    text-color:                  @fg;
+    children:                    [ "dummy", "textbox-prompt-colon", "prompt", "dummy" ];
+}
+
+dummy {
+    background-color:            transparent;
+}
+
+textbox-prompt-colon {
+    enabled:                     true;
+    expand:                      false;
+    font:                        "JetBrainsMono Nerd Font Bold 12";
+    str:                         "";
+    width:                       44px;
+    padding:                     10px 8px 10px 0px;
+    border-radius:               5px;
+    background-color:            @urgent;
+    text-color:                  @bg;
+    vertical-align:              0.5;
+    horizontal-align:            0.5;
+}
+
+prompt {
+    enabled:                     true;
+    font:                        "JetBrainsMono Nerd Font Bold 12";
+    padding:                     10px;
+    border-radius:               5px;
+    background-color:            @accent;
+    text-color:                  @bg;
+}
+
+/*****----- Message -----*****/
+message {
+    enabled:                     true;
+    margin:                      0px;
+    padding:                     8px 12px;
+    border:                      0px solid;
+    border-radius:               10px;
+    border-color:                @accent;
+    background-color:            @bg-alt;
+    text-color:                  @fg;
+}
+
+textbox {
+    background-color:            inherit;
+    text-color:                  inherit;
+    vertical-align:              0.5;
+    horizontal-align:            0.5;
+    font:                        "JetBrainsMono Nerd Font Bold 12";  
+}
+
+/*****----- Listview -----*****/
+listview {
+    enabled:                     true;
+    columns:                     6;
+    lines:                       2;
+    flow:                        horizontal;
+    cycle:                       true;
+    dynamic:                     true;
+    scrollbar:                   false;
+    layout:                      vertical;
+    reverse:                     false;
+    fixed-height:                true;
+    fixed-columns:               true;
+    spacing:                     12px;
+    background-color:            transparent;
+    cursor:                      "default";
+}
+
+/*****----- Elements -----*****/
+element {
+    enabled:                     true;
+    padding:                     25px 0px;
+    border:                      0px solid;
+    border-radius:               10px;
+    border-color:                @accent;
+    background-color:            transparent;
+    text-color:                  @fg;
+    cursor:                      pointer;
+    children:                    [ "dummy", "element-icon", "dummy" ];
+}
+
+element-icon {
+    size:                        30px;
+    background-color:            transparent;
+    cursor:                      inherit;
+    vertical-align:              0.5;
+    horizontal-align:            0.5;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color:            @bg-alt;
+    text-color:                  @fg;
+}
+
+element normal.urgent,
+element alternate.urgent {
+    background-color:            @bg-alt;
+    border:                      2px solid;
+    border-color:                @urgent;
+    text-color:                  @fg;
+}
+
+element selected.urgent {
+    background-color:            @urgent;
+    border:                      2px solid;
+    border-color:                @accent;
+    text-color:                  @bg;
+}
+
+element normal.active,
+element alternate.active {
+    background-color:            @selected;
+    border:                      0px solid;
+    text-color:                  @fg;
+}
+
+element selected.active {
+    background-color:            @selected;
+    border:                      2px solid;
+    border-color:                @accent;
+    text-color:                  @fg;
+}
+
+element selected.normal {
+    background-color:            @bg-alt;
+    border:                      2px solid;
+    border-color:                @accent;
+    text-color:                  @fg;
+}

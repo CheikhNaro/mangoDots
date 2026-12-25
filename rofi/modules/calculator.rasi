@@ -1,0 +1,182 @@
+/* Calculatrice (rofi-calc) : thème autonome (ne dépend plus du launcher). */
+
+configuration {
+    show-icons:                 true;
+    cycle:                      true;
+    icon-theme:                 "rofi-transparent";
+    font:                       "JetBrainsMono Nerd Font Bold 12";
+    matching:                   "fuzzy";
+    sort:                       true;
+    sorting-method:             "fzf";
+    hide-scrollbar:             false;
+    hover-select:               false;
+}
+
+/* Palette Matugen (générée automatiquement) */
+@import "../colors.rasi"
+
+* {
+    background-color:           transparent;
+    text-color:                 @fg;
+    margin:                     0px;
+    padding:                    0px;
+    border:                     0px solid;
+}
+
+/* ── Fenêtre et panneaux ── */
+window {
+    transparency:               "real";
+    location:                   center;
+    anchor:                     north;
+    fullscreen:                 false;
+    width:                      600px;
+    y-offset:                   -10px;
+    border-radius:              16px;
+    border:                     3px solid;
+    border-color:               @accent;
+    cursor:                     "default";
+}
+
+mainbox {
+    orientation:                horizontal;
+    spacing:                    0px;
+    children:                   [ "imagebox", "listbox" ];
+}
+
+imagebox {
+    expand:                     false;
+    width:                      285px;
+    padding:                    20px;
+    spacing:                    12px;
+    border-radius:              14px 0px 0px 14px;
+    background-color:           @bg-alt;
+    orientation:                vertical;
+    children:                   [ "inputbar", "listview" ];
+}
+
+listbox {
+    expand:                     true;
+    spacing:                    0px;
+    border-radius:              0px 14px 14px 0px;
+    background-color:           @bg;
+    background-image:           url("~/.config/rofi/assets/side.jpg", width);
+    orientation:                vertical;
+    children:                   [ "preview-box" ];
+}
+
+/* ── Recherche ── */
+inputbar {
+    spacing:                    10px;
+    children:                   [ "entry" ];
+}
+
+entry {
+    padding:                    10px 12px;
+    border-radius:              5px;
+    background-color:           @bg;
+    text-color:                 @fg;
+    cursor:                     text;
+    placeholder:                " Operation";
+    placeholder-color:          @fg;
+    vertical-align:             0.5;
+    horizontal-align:           0.0;
+    blink:                      false;
+    cursor-width:               0px;
+}
+
+/* ── Liste (historique des calculs) ── */
+listview {
+    columns:                    1;
+    lines:                      7;
+    cycle:                      true;
+    dynamic:                    true;
+    scrollbar:                  true;
+    layout:                     vertical;
+    reverse:                    false;
+    fixed-height:               true;
+    fixed-columns:              true;
+    spacing:                    8px;
+    cursor:                     "default";
+}
+
+scrollbar {
+    handle-width:               2px;
+    handle-color:               @accent;
+    background-color:           @bg-alt;
+    border-radius:              999px;
+    margin:                     0px 0px 0px 8px;
+}
+
+element {
+    orientation:                horizontal;
+    spacing:                    12px;
+    padding:                    8px 10px;
+    border-radius:              10px;
+    cursor:                     pointer;
+}
+
+element normal.normal    { background-color: transparent; text-color: @fg; }
+element normal.urgent    { background-color: transparent; text-color: @urgent; }
+element normal.active    { background-color: transparent; text-color: @accent; }
+element selected.normal  { background-color: @accent;     text-color: @bg; }
+element selected.urgent  { background-color: @urgent;     text-color: @bg; }
+element selected.active  { background-color: @accent;     text-color: @bg; }
+element alternate.normal { background-color: transparent; text-color: @fg; }
+element alternate.urgent { background-color: transparent; text-color: @urgent; }
+element alternate.active { background-color: transparent; text-color: @accent; }
+
+element-icon { enabled: false; }
+
+element-text {
+    background-color:           transparent;
+    text-color:                 inherit;
+    cursor:                     inherit;
+    vertical-align:             0.5;
+    horizontal-align:           0;
+    font:                       "JetBrainsMono Nerd Font Bold 13";
+}
+
+/* ── Résultat en direct (panneau droit) ── */
+preview-box {
+    expand:                     true;
+    orientation:                vertical;
+    spacing:                    6px;
+    padding:                    8px;
+    border-radius:              0px 14px 14px 0px;
+    /* Voile sombre sur le fond d'écran pour garder le texte lisible */
+    background-image:           linear-gradient(to bottom, #00000085, #00000085);
+    children:                   [ "dummy", "message", "dummy" ];
+}
+
+dummy {
+    expand:                     true;
+}
+
+/* rofi-calc écrit le résultat dans message → textbox */
+message {
+    enabled:                    true;
+    expand:                     false;
+    padding:                    10px;
+    horizontal-align:           0.5;
+    vertical-align:             0.5;
+}
+
+textbox {
+    enabled:                    true;
+    expand:                     false;
+    font:                       "JetBrainsMono Nerd Font Bold 12";
+    text-color:                 @fg;
+    padding:                    12px 16px;
+    border-radius:              5px;
+    horizontal-align:           0.5;
+    vertical-align:             0.5;
+}
+
+error-message {
+    padding:                    15px;
+    border-radius:              12px;
+    border:                     2px solid;
+    border-color:               @accent;
+    background-color:           @bg;
+    text-color:                 @urgent;
+}
