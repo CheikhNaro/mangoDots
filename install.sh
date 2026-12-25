@@ -55,6 +55,17 @@ for app in zapfast zed; do
     cp -a "$src/." "$target/"
 done
 
+# Install bundled avatar images (~/.faces)
+if [ -d "$here/faces" ]; then
+    if [ -e "$HOME/.faces" ]; then
+        backup="$HOME/.faces.bak.$(date +%Y%m%d-%H%M%S)"
+        echo "Backing up existing $HOME/.faces to $backup"
+        mv "$HOME/.faces" "$backup"
+    fi
+    cp -a "$here/faces" "$HOME/.faces"
+    echo "Installed avatar images to $HOME/.faces"
+fi
+
 # Install bundled shell layout/templates (theming is handled by matugen)
 cp -a "$here/noctalia/templates" "$noctalia_target/"
 cp "$here/noctalia/shell.toml" "$noctalia_target/shell.toml"
@@ -63,6 +74,7 @@ sed "s|\$HOME|$HOME|g" "$here/noctalia/theme.toml" > "$noctalia_target/theme.tom
 echo "Installed mangoDots to $mango_target"
 echo "Installed matugen config to $matugen_target"
 echo "Installed shell config to $noctalia_target"
+echo "Installed avatar images to $HOME/.faces"
 echo "Installed app configs (rofi, kitty, foot, yazi, luciole, snappy-switcher, swaync, quickpaper, quickSoundWave, telegram-desktop, spicetify, swayosd, cava, btop, fastfetch, prism-lock, Vencord) to $HOME/.config"
 echo "Requirements: patched MangoWM (https://github.com/CheikhNaro/mangoWM),"
 echo "  matugen, awww (+ awwwStart helper), jq, python3/PyGObject/Cairo/Pillow,"

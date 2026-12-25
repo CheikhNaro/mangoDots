@@ -172,6 +172,7 @@ matugen/
 └── scripts/                 # Post-hook helpers (restart-swayosdd, gruvbox-plus-icons-apply, sddm-pixie-sync)
 
 # Application configs for apps launched by keybindings in mango/modules/binds.conf
+faces/                       # Avatar images installed to ~/.faces (control center avatar)
 rofi/                        # Rofi menus, scripts and assets (also available standalone in rofiDots)
 ├── config.rasi              # Main Rofi config (rofiLauncher)
 ├── colors.rasi              # matugen-generated color palette
@@ -219,7 +220,7 @@ chmod +x install.sh
 ./install.sh
 ```
 
-The script backs up any existing targeted directories (to `*.bak.<timestamp>`), copies the MangoWM configuration into `$HOME/.config/mango`, installs the matugen `config.toml` (expanding `$HOME`), `templates/` and `scripts/`, installs the bundled app configs (`rofi`, `kitty`, `foot`, `yazi`, `luciole`, `snappy-switcher`, `swaync`, `quickpaper`, `quickSoundWave`, `telegram-desktop`, `spicetify`, `swayosd`, `cava`, `btop`, `fastfetch`, `prism-lock`, `Vencord`) into `$HOME/.config/` and copies the theme-only directories (`zapfast/themes`, `zed/themes`) without overwriting the rest of those configs, and makes all scripts executable. Paths stored as `$HOME/...` in `matugen/config.toml`, `spicetify/config-xpui.ini`, `swayosd/config.toml` and `prism-lock/config.toml` are expanded at install time.
+The script backs up any existing targeted directories (to `*.bak.<timestamp>`), copies the MangoWM configuration into `$HOME/.config/mango`, installs the matugen `config.toml` (expanding `$HOME`), `templates/` and `scripts/`, installs the bundled app configs (`rofi`, `kitty`, `foot`, `yazi`, `luciole`, `snappy-switcher`, `swaync`, `quickpaper`, `quickSoundWave`, `telegram-desktop`, `spicetify`, `swayosd`, `cava`, `btop`, `fastfetch`, `prism-lock`, `Vencord`) into `$HOME/.config/` installs the avatar images (`faces/` → `$HOME/.faces`), and copies the theme-only directories (`zapfast/themes`, `zed/themes`) without overwriting the rest of those configs, and makes all scripts executable. Paths stored as `$HOME/...` in `matugen/config.toml`, `spicetify/config-xpui.ini`, `swayosd/config.toml` and `prism-lock/config.toml` are expanded at install time.
 
 ### Manual Install
 
@@ -242,6 +243,9 @@ done
 chmod +x "$HOME/.config/rofi/scripts/"*.sh "$HOME/.config/rofi/scripts/"*.py
 sed -i "s|\$HOME|$HOME|g" "$HOME/.config/spicetify/config-xpui.ini" "$HOME/.config/swayosd/config.toml" "$HOME/.config/prism-lock/config.toml"
 chmod +x "$HOME/.config/kitty/scripts/"*.sh "$HOME/.config/fastfetch/"*.sh
+
+# Avatar images for rofi control center (~/.faces)
+cp -a faces "$HOME/.faces"
 
 # Theme-only configs (keep the rest of the app config)
 mkdir -p "$HOME/.config/zapfast/themes" "$HOME/.config/zed/themes"
