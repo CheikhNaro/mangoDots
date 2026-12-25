@@ -55,6 +55,14 @@ for app in zapfast zed; do
     cp -a "$src/." "$target/"
 done
 
+# Install bundled helper scripts/binaries into ~/.local/bin (awwwStart, gtk-theme-reload, adwaita-icon-sync, theme-switch, wallpaper-set, prism-lock, quickpaper, iris, gen-fetes.py)
+if [ -d "$here/local-bin" ]; then
+    mkdir -p "$HOME/.local/bin"
+    cp -a "$here/local-bin/." "$HOME/.local/bin/"
+    find "$HOME/.local/bin" -maxdepth 1 -type f -exec chmod +x {} +
+    echo "Installed local helpers to $HOME/.local/bin"
+fi
+
 # Install bundled avatar images (~/.faces)
 if [ -d "$here/faces" ]; then
     if [ -e "$HOME/.faces" ]; then
@@ -75,7 +83,8 @@ echo "Installed mangoDots to $mango_target"
 echo "Installed matugen config to $matugen_target"
 echo "Installed shell config to $noctalia_target"
 echo "Installed avatar images to $HOME/.faces"
-echo "Installed app configs (rofi, kitty, foot, yazi, luciole, snappy-switcher, swaync, quickpaper, quickSoundWave, telegram-desktop, spicetify, swayosd, cava, btop, fastfetch, prism-lock, Vencord) to $HOME/.config"
+echo "Installed app configs (rofi, kitty, foot, yazi, luciole, snappy-switcher, swaync, quickpaper, quickSoundWave, telegram-desktop, spicetify, swayosd, cava, btop, fastfetch, prism-lock, Vencord, zapfast/zed themes) to $HOME/.config"
+echo "Installed local helpers (local-bin) to $HOME/.local/bin"
 echo "Requirements: patched MangoWM (https://github.com/CheikhNaro/mangoWM),"
 echo "  matugen, awww (+ awwwStart helper), jq, python3/PyGObject/Cairo/Pillow,"
 echo "  rofi + rofiDots, wl-clipboard, clipse, swayidle, wlr-randr, prism-lock,"

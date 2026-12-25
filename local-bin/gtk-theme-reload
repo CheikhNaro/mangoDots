@@ -1,0 +1,106 @@
+#!/bin/bash
+# gtk-theme-reload — rechargement GTK à chaud après un changement de palette Matugen.
+#
+# GTK ne relit pas gtk.css tout seul. On force donc une relecture :
+#  - GTK3 (et GTK4 non-libadwaita) relisent leur thème sur changement de gtk-theme-name ;
+#  - les apps libadwaita (GTK4) rechargent leur CSS sur changement de color-scheme.
+# Le flip est différé, dédoublonné par hash appliqué et sérialisé par un flock pour
+# éviter que deux rechargements concurrents se marchent dessus et laissent le
+# color-scheme dans le mauvais sens (cause du rechargement intermittent).
+
+set -euo pipefail
+
+GTK3="$HOME/.config/gtk-3.0"
+GTK4="$HOME/.config/gtk-4.0"
+STATE="${XDG_STATE_HOME:-$HOME/.local/state}/gtk-theme-reload"
+mkdir -p "$STATE"
+MODE_FILE="$STATE/mode"
+APPLIED_FILE="$STATE/applied-hash"
+LOCK_FILE="$STATE/lock"
+DELAY="${GTK_RELOAD_DELAY:-0.2}"
+
+# Le mode vient de gsettings (color-scheme). On sérialise la lecture avec le flip
+# (même lock) pour ne jamais lire la valeur inversée pendant un rechargement.
+exec 8>"$LOCK_FILE"
+flock -w 5 8 || true
+scheme=$(gsettings get org.gnome.desktop.interface color-scheme 2>/dev/null | tr -d "'\"[:space:]" || true)
+case "$scheme" in
+    *light*) mode="light" ;;
+    *dark*)  mode="dark" ;;
+    *)       mode=""; [[ -f "$MODE_FILE" ]] && mode=$(<"$MODE_FILE")
+             [[ "$mode" == "light" ]] || mode="dark" ;;
+esac
+flock -u 8 2>/dev/null || true
+exec 8>&-
+case "$mode" in
+    light) gtk_theme="adw-gtk3"; color_scheme="prefer-light" ;;
+    *)     mode="dark"; gtk_theme="adw-gtk3-dark"; color_scheme="prefer-dark" ;;
+esac
+
+previous_mode=""; [[ -f "$MODE_FILE" ]] && previous_mode=$(<"$MODE_FILE")
+new_hash=$(sha256sum "$GTK3/matugen.css" "$GTK4/matugen.css" 2>/dev/null | sha256sum | cut -d' ' -f1)
+applied_hash=""; [[ -f "$APPLIED_FILE" ]] && applied_hash=$(<"$APPLIED_FILE")
+
+# ── thème GTK sur disque (uniquement si la valeur change) ─────────────────
+if [[ -f "$GTK3/settings.ini" ]]; then
+    want_theme="gtk-theme-name=$gtk_theme"
+    grep -qx "$want_theme" "$GTK3/settings.ini" || sed -i "s/^gtk-theme-name=.*/$want_theme/" "$GTK3/settings.ini"
+
+    if [[ "$mode" == "dark" ]]; then
+        want_dark="gtk-application-prefer-dark-theme=1"
+    else
+        want_dark="gtk-application-prefer-dark-theme=0"
+    fi
+    grep -qx "$want_dark" "$GTK3/settings.ini" || sed -i "s/^gtk-application-prefer-dark-theme=.*/$want_dark/" "$GTK3/settings.ini"
+fi
+
+if [[ "$(gsettings get org.gnome.desktop.interface gtk-theme 2>/dev/null || true)" != "'$gtk_theme'" ]]; then
+    gsettings set org.gnome.desktop.interface gtk-theme "$gtk_theme" 2>/dev/null || true
+fi
+
+printf '%s\n' "$mode" > "$MODE_FILE"
+
+# ── flip différé : forcer GTK à relire son CSS ────────────────────────────
+if [[ "$new_hash" != "$applied_hash" || "$mode" != "$previous_mode" ]]; then
+    nohup setsid bash -c '
+        export DBUS_SESSION_BUS_ADDRESS="${DBUS_SESSION_BUS_ADDRESS:-unix:path=/run/user/$(id -u)/bus}"
+        delay=$1 gtk3_css=$2 gtk4_css=$3 lock=$4 applied_file=$5 mode_file=$6
+        sleep "$delay"
+
+        # Un seul flip à la fois : les invocations concurrentes se sérialisent.
+        exec 9>"$lock"
+        flock -w 10 9 || exit 0
+
+        current_hash=$(sha256sum "$gtk3_css" "$gtk4_css" 2>/dev/null | sha256sum | cut -d" " -f1)
+        applied=$(cat "$applied_file" 2>/dev/null || true)
+        [[ "$current_hash" == "$applied" ]] && exit 0
+
+        mode=$(cat "$mode_file" 2>/dev/null || echo dark)
+        case "$mode" in
+            light) want_theme="adw-gtk3"; want_scheme="prefer-light" ;;
+            *)     want_theme="adw-gtk3-dark"; want_scheme="prefer-dark" ;;
+        esac
+
+        # GTK3 / GTK4 non-libadwaita : relit le thème sur changement de gtk-theme-name.
+        cur_theme=$(gsettings get org.gnome.desktop.interface gtk-theme 2>/dev/null | tr -d "'\''" || true)
+        case "$cur_theme" in
+            *-dark) other_theme=${cur_theme%-dark} ;;
+            *)      other_theme="${cur_theme}-dark" ;;
+        esac
+        gsettings set org.gnome.desktop.interface gtk-theme "$other_theme" 2>/dev/null || true
+        sleep 0.20
+        gsettings set org.gnome.desktop.interface gtk-theme "$want_theme" 2>/dev/null || true
+
+        # libadwaita : recharge son CSS sur changement de color-scheme.
+        scheme=$(gsettings get org.gnome.desktop.interface color-scheme 2>/dev/null | tr -d "'\''" || true)
+        case "$scheme" in
+            *light*) other_scheme="prefer-dark" ;;
+            *)       other_scheme="prefer-light" ;;
+        esac
+        gsettings set org.gnome.desktop.interface color-scheme "$other_scheme" 2>/dev/null || true
+        sleep 0.20
+        gsettings set org.gnome.desktop.interface color-scheme "$want_scheme" 2>/dev/null || true
+
+        printf "%s\n" "$current_hash" > "$applied_file"
+    ' bash "$DELAY" "$GTK3/matugen.css" "$GTK4/matugen.css" "$LOCK_FILE" "$APPLIED_FILE" "$MODE_FILE" >/dev/null 2>&1 </dev/null &
+fi

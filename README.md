@@ -82,7 +82,7 @@ The configuration is **MangoWM + bash/Python + matugen**. Core requirements:
 | **wl-clipboard** (`wl-paste`) | Clipboard watchers in `autostart.conf` | `wl-clipboard` |
 | **clipse** / `clipse-gui` | Clipboard daemon from `autostart.conf` | upstream/source |
 | **swayidle** + **wlr-randr** | Idle/lock/suspend and DPMS control | `swayidle` `wlr-randr` |
-| **prism-lock** | Screen locker (`swayidle.sh`) | external binary (`~/.local/bin/prism-lock`) |
+| **prism-lock** | Screen locker (`swayidle.sh`) | bundled in `local-bin/` → `~/.local/bin/prism-lock` |
 | **SwayOSD** (`swayosd-server`, `swayosd-client`) + PipeWire (`pw-play`) | Volume/brightness/media OSD | `swayosd` `pipewire` |
 | **waybar** | Status bar | `waybar` |
 | **snappy-switcher** | Alt+Tab window switcher | external binary |
@@ -93,7 +93,7 @@ The configuration is **MangoWM + bash/Python + matugen**. Core requirements:
 | **xdg-desktop-portal** (+ GTK backend) | File pickers / portals | `xdg-desktop-portal` `xdg-desktop-portal-gtk` |
 | **xhost** + **xrdb** | XWayland access and DPI sync (`xft-dpi.sh`) | `xorg-xhost` `xorg-xrdb` |
 | **kitty**, **yazi**, **nautilus**, **luciole** | Terminal and file-manager keybindings / autostart service | `kitty` `yazi` `nautilus` |
-| **quickshell** / `quickpaper` / `quickSoundWave` | Wallpaper carousel and desktop sound wave widget | `quickshell` + quickWidgets binaries |
+| **quickshell** / `quickpaper` / `quickSoundWave` | Wallpaper carousel and desktop sound wave widget | `quickshell` + bundled `quickpaper` (`local-bin/`) |
 | **ImageMagick** | Optional image conversion (Rofi previews in companion `rofiDots`) | `ImageMagick` |
 
 One-liner for the common session packages on Void Linux:
@@ -106,7 +106,7 @@ sudo xbps-install -S matugen awww jq python3 python3-gobject python3-cairo pytho
   kitty yazi nautilus quickshell ImageMagick
 ```
 
-Other distributions: install the equivalent packages; `prism-lock`, `clipse`, `snappy-switcher`, the patched MangoWM and quickWidgets widgets are not packaged everywhere and must be installed from upstream/source. `~/.local/bin/awwwStart` is a small wrapper around `awww-daemon`/`awww` (see `mango/scripts/awww-autostart.sh`).
+Other distributions: install the equivalent packages; `clipse`, `snappy-switcher`, the patched MangoWM and quickWidgets widgets are not packaged everywhere and must be installed from upstream/source. `prism-lock`, `quickpaper`, `iris` and the helper scripts (`awwwStart`, `gtk-theme-reload`, `adwaita-icon-sync`, `theme-switch`, `wallpaper-set`, `gen-fetes.py`) are bundled in `local-bin/` and installed to `~/.local/bin/`.
 
 ### Applying a wallpaper
 
@@ -199,8 +199,19 @@ Vencord/                     # Discord mod config (settings + themes)
 zapfast/                     # Zapfast themes only (themes/)
 zed/                         # Zed editor themes only (themes/)
 
+# Helpers and binaries installed to ~/.local/bin (required by binds.conf, autostart.conf, matugen)
+local-bin/
+├── adwaita-icon-sync        # Adwaita folder icon theme sync (matugen/adwaita)
+├── awwwStart                # Start awww-daemon and fade in the last wallpaper (autostart)
+├── gen-fetes.py             # Generate French public holiday ICS calendar
+├── gtk-theme-reload         # Hot-reload GTK after matugen color changes (matugen post-hook)
+├── theme-switch             # Apply a theme via quickshell/scripts/theme-system.sh
+├── wallpaper-set            # Set wallpaper via quickpaper/theme.sh
+├── iris                     # Color picker binary (rofiDots)
+├── prism-lock               # Screen locker binary (swayidle.sh / rofi)
+└── quickpaper               # Wallpaper picker binary (Super + W)
+
 # Installed separately from their own repositories (required by binds.conf & autostart.conf):
-quickpaper                   # ~/.local/bin/quickpaper (Super + W, from quickWidgets/quickPaper)
 quickshell/                  # Optional QML runtime used by quickWidgets
 
 ```
@@ -220,7 +231,7 @@ chmod +x install.sh
 ./install.sh
 ```
 
-The script backs up any existing targeted directories (to `*.bak.<timestamp>`), copies the MangoWM configuration into `$HOME/.config/mango`, installs the matugen `config.toml` (expanding `$HOME`), `templates/` and `scripts/`, installs the bundled app configs (`rofi`, `kitty`, `foot`, `yazi`, `luciole`, `snappy-switcher`, `swaync`, `quickpaper`, `quickSoundWave`, `telegram-desktop`, `spicetify`, `swayosd`, `cava`, `btop`, `fastfetch`, `prism-lock`, `Vencord`) into `$HOME/.config/` installs the avatar images (`faces/` → `$HOME/.faces`), and copies the theme-only directories (`zapfast/themes`, `zed/themes`) without overwriting the rest of those configs, and makes all scripts executable. Paths stored as `$HOME/...` in `matugen/config.toml`, `spicetify/config-xpui.ini`, `swayosd/config.toml` and `prism-lock/config.toml` are expanded at install time.
+The script backs up any existing targeted directories (to `*.bak.<timestamp>`), copies the MangoWM configuration into `$HOME/.config/mango`, installs the matugen `config.toml` (expanding `$HOME`), `templates/` and `scripts/`, installs the bundled app configs (`rofi`, `kitty`, `foot`, `yazi`, `luciole`, `snappy-switcher`, `swaync`, `quickpaper`, `quickSoundWave`, `telegram-desktop`, `spicetify`, `swayosd`, `cava`, `btop`, `fastfetch`, `prism-lock`, `Vencord`) into `$HOME/.config/` installs the avatar images (`faces/` → `$HOME/.faces`), installs `local-bin/` into `$HOME/.local/bin/`, and copies the theme-only directories (`zapfast/themes`, `zed/themes`) without overwriting the rest of those configs, and makes all scripts executable. Paths stored as `$HOME/...` in `matugen/config.toml`, `spicetify/config-xpui.ini`, `swayosd/config.toml` and `prism-lock/config.toml` are expanded at install time.
 
 ### Manual Install
 
@@ -243,6 +254,11 @@ done
 chmod +x "$HOME/.config/rofi/scripts/"*.sh "$HOME/.config/rofi/scripts/"*.py
 sed -i "s|\$HOME|$HOME|g" "$HOME/.config/spicetify/config-xpui.ini" "$HOME/.config/swayosd/config.toml" "$HOME/.config/prism-lock/config.toml"
 chmod +x "$HOME/.config/kitty/scripts/"*.sh "$HOME/.config/fastfetch/"*.sh
+
+# Helpers and binaries (~/.local/bin)
+mkdir -p "$HOME/.local/bin"
+cp -a local-bin/. "$HOME/.local/bin/"
+find "$HOME/.local/bin" -maxdepth 1 -type f -exec chmod +x {} +
 
 # Avatar images for rofi control center (~/.faces)
 cp -a faces "$HOME/.faces"
