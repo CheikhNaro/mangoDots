@@ -1,21 +1,22 @@
 diff --git a/assets/config.conf b/assets/config.conf
-index 6fc7016..883fd60 100644
+index 3646b749..e1d2a91e 100644
 --- a/assets/config.conf
 +++ b/assets/config.conf
-@@ -44,10 +44,12 @@ fade_in_begin_opacity=0.5
+@@ -44,11 +44,13 @@ fade_in_begin_opacity=0.5
  fade_out_begin_opacity=0.8
  animation_duration_move=500
  animation_duration_open=400
 +animation_duration_grow=400
  animation_duration_tag=350
+ animation_duration_overview=300
  animation_duration_close=800
  animation_duration_focus=0
  animation_curve_open=0.46,1.0,0.29,1
 +animation_curve_grow=0.46,1.0,0.29,1
  animation_curve_move=0.46,1.0,0.29,1
  animation_curve_tag=0.46,1.0,0.29,1
- animation_curve_close=0.08,0.92,0,1
-@@ -162,6 +164,7 @@ gap_outer_horizontal=10
+ animation_curve_overview=0.46,1.0,0.29,1
+@@ -164,6 +166,7 @@ gap_outer_horizontal=10
  gap_outer_vertical=10
  scratchpad_width_ratio=0.8
  scratchpad_height_ratio=0.9
@@ -24,23 +25,24 @@ index 6fc7016..883fd60 100644
  root_color=0x201b14ff
  border_color=0x444444ff
 diff --git a/assets/config.toml b/assets/config.toml
-index a3e1ace..529b489 100644
+index 9ede237a..e255b006 100644
 --- a/assets/config.toml
 +++ b/assets/config.toml
-@@ -42,10 +42,12 @@ fade_in_begin_opacity = 0.5
+@@ -42,11 +42,13 @@ fade_in_begin_opacity = 0.5
  fade_out_begin_opacity = 0.8
  animation_duration_move = 500
  animation_duration_open = 400
 +animation_duration_grow = 400
  animation_duration_tag = 350
+ animation_duration_overview = 300
  animation_duration_close = 800
  animation_duration_focus = 0
  animation_curve_open = [0.46, 1.0, 0.29, 1]
 +animation_curve_grow = [0.46, 1.0, 0.29, 1]
  animation_curve_move = [0.46, 1.0, 0.29, 1]
  animation_curve_tag = [0.46, 1.0, 0.29, 1]
- animation_curve_close = [0.08, 0.92, 0, 1]
-@@ -160,6 +162,7 @@ gap_outer_horizontal = 10
+ animation_curve_overview = [0.46, 1.0, 0.29, 1]
+@@ -162,6 +164,7 @@ gap_outer_horizontal = 10
  gap_outer_vertical = 10
  scratchpad_width_ratio = 0.8
  scratchpad_height_ratio = 0.9
@@ -49,20 +51,20 @@ index a3e1ace..529b489 100644
  root_color = 0x201b14ff
  border_color = 0x444444ff
 diff --git a/docs/bindings/keys.md b/docs/bindings/keys.md
-index 636ac4c..4c5a8e7 100644
+index 1b4be807..2eb64910 100644
 --- a/docs/bindings/keys.md
 +++ b/docs/bindings/keys.md
 @@ -127,7 +127,7 @@ bindr=Super,Super_L,spawn,rofi -show run
  | `focusdir` | `left/right/up/down` | Focus window in direction. In the monocle layout with tabs enabled, left/right cycle the tab chain when `focus_cross_monitor` is disabled; otherwise they cycle the focus stack. |
  | `focus_window_or_workspace` | `left/right/up/down` | Focus window in direction; otherwise jump to the nearest adjacent tag that has clients, falling back to the next/previous tag if none. |
- | `focusstack` | `next/prev` | Cycle focus within the stack. |
+ | `focusstack` | `next/prev/stack_next/stack_prev` | Cycle focus within the stack. `stack_next` and `stack_prev` traverse in the same order while skipping master windows, for use in master-stack layouts. |
 -| `overcircle` | `next/prev/current_next/current_prev` | Open overview when closed; while it is open, cycle focus to the next/previous window on the current monitor. `current_next`/`current_prev` only show the current tagset's windows in the overview instead of all tags. |
 +| `overcircle` | `next/prev/current_next/current_prev` | Open overview when closed; while it is open, cycle focus to the next/previous window on the current monitor. Releasing a mode key or pressing Escape cancels and restores the entry tag and focus; clicking a window selects it. `current_next`/`current_prev` only show the current tagset's windows in the overview instead of all tags. |
  | `focuslast` | - | Focus the previously active window. |
  | `switcher` | `next/prev`, `all_tag_next/all_tag_prev`, `all_next/all_prev` | Open or cycle the thumbnail switcher. `next`/`prev` list the current tag's windows, `all_tag_next`/`all_tag_prev` list all tags on the current monitor, `all_next`/`all_prev` list all monitors and tags. Releasing any modifier key selects. |
  | `exchange_client` | `left/right/up/down` | Swap the focused window with its neighbor in direction. Both windows change place, and with `exchange_cross_monitor` enabled they also swap monitors. |
 diff --git a/docs/visuals/animations.md b/docs/visuals/animations.md
-index c3c3806..52b6269 100644
+index bb5f23bb..0b2665f6 100644
 --- a/docs/visuals/animations.md
 +++ b/docs/visuals/animations.md
 @@ -16,7 +16,14 @@ layer_animations=1
@@ -100,37 +102,37 @@ index c3c3806..52b6269 100644
  | `animation_duration_open` | integer | `400` | Open animation duration (ms) |
 +| `animation_duration_grow` | integer | `400` | Grow animation duration (ms) |
  | `animation_duration_tag` | integer | `300` | Tag animation duration (ms) |
+ | `animation_duration_overview` | integer | `300` | Overview enter and exit animation duration (ms) |
  | `animation_duration_close` | integer | `300` | Close animation duration (ms) |
- | `animation_duration_focus` | integer | `0` | Focus change (opacity transition) animation duration (ms) |
-@@ -68,6 +82,7 @@ Control the speed of animations (in milliseconds).
+@@ -69,6 +83,7 @@ Control the speed of animations (in milliseconds).
  ```ini
  animation_duration_move=500
  animation_duration_open=400
 +animation_duration_grow=400
  animation_duration_tag=300
+ animation_duration_overview=300
  animation_duration_close=300
- animation_duration_focus=0
-@@ -94,6 +109,7 @@ You can visualize and generate curve values using online tools like [cssportal.c
+@@ -96,6 +111,7 @@ You can visualize and generate curve values using online tools like [cssportal.c
  | Setting | Type | Default | Description |
  | :--- | :--- | :--- | :--- |
  | `animation_curve_open` | string | `0.46,1.0,0.29,0.99` | Open animation curve |
 +| `animation_curve_grow` | string | `0.46,1.0,0.29,0.99` | Grow animation curve |
  | `animation_curve_move` | string | `0.46,1.0,0.29,0.99` | Move animation curve |
  | `animation_curve_tag` | string | `0.46,1.0,0.29,0.99` | Tag animation curve |
- | `animation_curve_close` | string | `0.46,1.0,0.29,0.99` | Close animation curve |
-@@ -109,6 +125,7 @@ You can visualize and generate curve values using online tools like [cssportal.c
+ | `animation_curve_overview` | string | Same as `animation_curve_tag` | Overview enter and exit animation curve |
+@@ -112,6 +128,7 @@ You can visualize and generate curve values using online tools like [cssportal.c
  
  ```ini
  animation_curve_open=0.46,1.0,0.29,0.99
 +animation_curve_grow=0.46,1.0,0.29,0.99
  animation_curve_move=0.46,1.0,0.29,0.99
  animation_curve_tag=0.46,1.0,0.29,0.99
- animation_curve_close=0.46,1.0,0.29,0.99
+ animation_curve_overview=0.46,1.0,0.29,0.99
 diff --git a/docs/visuals/theming.md b/docs/visuals/theming.md
-index fac194a..6012e7a 100644
+index fac194a3..9e6e22fe 100644
 --- a/docs/visuals/theming.md
 +++ b/docs/visuals/theming.md
-@@ -38,6 +38,16 @@ focus_color=0xc66b25ff
+@@ -38,6 +38,18 @@ focus_color=0xc66b25ff
  urgent_color=0xad401fff
  ```
  
@@ -141,17 +143,19 @@ index fac194a..6012e7a 100644
 +mmsg dispatch set_border_colors,0x444444ff,0xc66b25ff
 +```
 +
-+Runtime border colors remain active across configuration reloads for the
-+current Mango session.
++Runtime border colors stay active until the next configuration reload, which
++resets them from the configured (including sourced) colors. To apply a
++generated color file without reloading, ignore it in the config watcher and
++call `set_border_colors` from a generator hook.
 +
  ### State-Specific Colors
  
  You can also color-code windows based on their state:
 diff --git a/docs/window-management/overview.md b/docs/window-management/overview.md
-index edd9b7e..f3b3f20 100644
+index 4089ebe1..cf2f2968 100644
 --- a/docs/window-management/overview.md
 +++ b/docs/window-management/overview.md
-@@ -275,7 +275,8 @@ binding cycles focus around the current monitor.
+@@ -279,7 +279,8 @@ binding cycles focus around the current monitor.
  
  `next` and `prev` show windows from all tags. `current_next` and
  `current_prev` restrict the overview to the current tagset. Releasing a modifier
@@ -162,7 +166,7 @@ index edd9b7e..f3b3f20 100644
  ### Keybindings
  
 diff --git a/docs/window-management/rules.md b/docs/window-management/rules.md
-index cd52fdc..3eb25a7 100644
+index cd52fdc4..3eb25a79 100644
 --- a/docs/window-management/rules.md
 +++ b/docs/window-management/rules.md
 @@ -251,8 +251,8 @@ layer_rule=layer_name:Values,Parameter:Values,Parameter:Values
@@ -177,7 +181,7 @@ index cd52fdc..3eb25a7 100644
  | `no_animation` | integer | `0` / `1` | Disable layer animation |
  | `no_shadow` | integer | `0` / `1` | Disable layer shadow |
 diff --git a/docs/window-management/scratchpad.md b/docs/window-management/scratchpad.md
-index ee05f7b..0edecdf 100644
+index ee05f7bd..0edecdf5 100644
 --- a/docs/window-management/scratchpad.md
 +++ b/docs/window-management/scratchpad.md
 @@ -77,12 +77,17 @@ entirely untouched.
@@ -199,7 +203,7 @@ index ee05f7b..0edecdf 100644
  
  ## Special Workspace (Tag 0)
 diff --git a/include/mango/animation/common.h b/include/mango/animation/common.h
-index 3514cf2..4cc5f92 100644
+index fa60c7ff..214de54a 100644
 --- a/include/mango/animation/common.h
 +++ b/include/mango/animation/common.h
 @@ -10,7 +10,18 @@
@@ -222,10 +226,10 @@ index 3514cf2..4cc5f92 100644
  
  struct dvec2 {
  	double x, y;
-@@ -59,6 +70,9 @@ typedef struct {
- 	int32_t height;
+@@ -57,6 +68,9 @@ typedef struct {
+ 	float width_scale;
+ 	float height_scale;
  	struct fx_corner_radii corner_location;
- 	bool should_scale;
 +	/* Allow scales below 1.0 (used by the grow animation, which squashes the
 +	 * window content into a narrow centered strip before expanding it). */
 +	bool allow_shrink;
@@ -233,7 +237,7 @@ index 3514cf2..4cc5f92 100644
  
  typedef struct SnapshotMetadata {
 diff --git a/include/mango/common/server.h b/include/mango/common/server.h
-index 58245b5..70b38eb 100644
+index 58245b59..70b38eb6 100644
 --- a/include/mango/common/server.h
 +++ b/include/mango/common/server.h
 @@ -168,6 +168,9 @@ struct MangoServer {
@@ -247,7 +251,7 @@ index 58245b5..70b38eb 100644
  	/* Other runtime state */
  	uint32_t chvt_backup_tag;
 diff --git a/include/mango/config/parse.h b/include/mango/config/parse.h
-index 36bed7a..3988c5c 100644
+index 98f95d29..ba0611a0 100644
 --- a/include/mango/config/parse.h
 +++ b/include/mango/config/parse.h
 @@ -41,6 +41,7 @@ enum animation_type {
@@ -264,17 +268,17 @@ index 36bed7a..3988c5c 100644
  	uint32_t animation_duration_open;
 +	uint32_t animation_duration_grow;
  	uint32_t animation_duration_tag;
+ 	uint32_t animation_duration_overview;
  	uint32_t animation_duration_close;
- 	uint32_t animation_duration_focus;
-@@ -383,6 +385,7 @@ typedef struct {
+@@ -384,6 +386,7 @@ typedef struct {
  	uint32_t animation_duration_wsov_move;
  	AnimationCurve animation_curve_move;
  	AnimationCurve animation_curve_open;
 +	AnimationCurve animation_curve_grow;
  	AnimationCurve animation_curve_tag;
+ 	AnimationCurve animation_curve_overview;
  	AnimationCurve animation_curve_close;
- 	AnimationCurve animation_curve_focus;
-@@ -568,6 +571,7 @@ typedef struct {
+@@ -570,6 +573,7 @@ typedef struct {
  	float group_bar_button_color[4];
  	float scratchpad_width_ratio;
  	float scratchpad_height_ratio;
@@ -283,7 +287,7 @@ index 36bed7a..3988c5c 100644
  	float rootcolor[4];
  	float bordercolor[4];
 diff --git a/include/mango/dispatch/bind.h b/include/mango/dispatch/bind.h
-index 9366193..beafb68 100644
+index 9366193c..beafb686 100644
 --- a/include/mango/dispatch/bind.h
 +++ b/include/mango/dispatch/bind.h
 @@ -93,6 +93,8 @@ int32_t group_focus(const Arg *arg);
@@ -296,7 +300,7 @@ index 9366193..beafb68 100644
  int32_t smart_resize_window(const Arg *arg);
  int32_t center_window(const Arg *arg);
 diff --git a/include/mango/layout/dwindle.h b/include/mango/layout/dwindle.h
-index df47734..9079e0b 100644
+index df47734d..9079e0bd 100644
 --- a/include/mango/layout/dwindle.h
 +++ b/include/mango/layout/dwindle.h
 @@ -40,6 +40,7 @@ void dwindle_move_next_to(Client *c, Client *target, float ratio, int32_t dir);
@@ -308,7 +312,7 @@ index df47734..9079e0b 100644
  void dwindle_replace_client_in_tag(Monitor *m, uint32_t tag, Client *old,
  								   Client *new);
 diff --git a/include/mango/manage/client.h b/include/mango/manage/client.h
-index 5abfb38..03c7759 100644
+index b359013c..b01a71a5 100644
 --- a/include/mango/manage/client.h
 +++ b/include/mango/manage/client.h
 @@ -108,6 +108,7 @@ struct Client {
@@ -319,8 +323,8 @@ index 5abfb38..03c7759 100644
  	struct wl_listener set_geometry;
  	struct wl_listener commmitx11;
  	struct wlr_scene_buffer *xwl_root_buffer;
-@@ -193,6 +194,9 @@ struct Client {
- 	bool drag_to_tile;
+@@ -196,6 +197,9 @@ struct Client {
+ 	bool drag_was_maximizescreen;
  	bool scratchpad_switching_mon;
  	bool scratchpad_tagin;
 +	float scratchpad_animation_opacity;
@@ -329,7 +333,7 @@ index 5abfb38..03c7759 100644
  	bool fake_no_border;
  	int32_t no_focus;
  	int32_t no_fade_in;
-@@ -536,6 +540,8 @@ void handle_xwayland_surface_dissociate(struct wl_listener *listener,
+@@ -543,6 +547,8 @@ void handle_xwayland_surface_dissociate(struct wl_listener *listener,
  										void *data);
  void handle_xwayland_surface_set_hints(struct wl_listener *listener,
  									   void *data);
@@ -339,7 +343,7 @@ index 5abfb38..03c7759 100644
  void handle_xwayland_surface_set_geometry(struct wl_listener *listener,
  										  void *data);
 diff --git a/include/mango/manage/monitor.h b/include/mango/manage/monitor.h
-index a4111f6..e99beb3 100644
+index a4111f61..e99beb35 100644
 --- a/include/mango/manage/monitor.h
 +++ b/include/mango/manage/monitor.h
 @@ -65,6 +65,7 @@ struct Monitor {
@@ -366,7 +370,7 @@ index a4111f6..e99beb3 100644
  	char last_open_surface[256];
  	struct wlr_ext_workspace_group_handle_v1 *ext_group;
 diff --git a/include/mango/workspace_overview/workspace_overview_internal.h b/include/mango/workspace_overview/workspace_overview_internal.h
-index d2a33d3..47fd2a8 100644
+index d2a33d3f..47fd2a8c 100644
 --- a/include/mango/workspace_overview/workspace_overview_internal.h
 +++ b/include/mango/workspace_overview/workspace_overview_internal.h
 @@ -153,11 +153,6 @@ struct wsov_cell {
@@ -397,7 +401,7 @@ index d2a33d3..47fd2a8 100644
  bool wsov_refresh_animated_cells(void);
  bool wsov_render_dirty_cells(bool apply_camera);
 diff --git a/mangonag/mangonag.c b/mangonag/mangonag.c
-index 7d89d46..e04da92 100644
+index 7d89d460..e04da92d 100644
 --- a/mangonag/mangonag.c
 +++ b/mangonag/mangonag.c
 @@ -1037,7 +1037,11 @@ static void nag_setup_surface(void) {
@@ -414,10 +418,10 @@ index 7d89d46..e04da92 100644
  }
  
 diff --git a/src/animation/client.c b/src/animation/client.c
-index ca194c6..210beb6 100644
+index c9844bf3..fc1495d5 100644
 --- a/src/animation/client.c
 +++ b/src/animation/client.c
-@@ -199,6 +199,16 @@ void set_client_open_animation(Client *c, struct wlr_box geo) {
+@@ -374,6 +374,16 @@ void set_client_open_animation(Client *c, struct wlr_box geo) {
  		c->animainit_geom.y =
  			geo.y + (geo.height - c->animainit_geom.height) / 2;
  		return;
@@ -432,53 +436,9 @@ index ca194c6..210beb6 100644
 +			geo.y + (geo.height - c->animainit_geom.height) / 2;
 +		return;
  	} else {
- 		special_direction = is_special_animation_rule(c);
- 		center_x = c->geom.x + c->geom.width / 2;
-@@ -282,16 +292,16 @@ void scene_buffer_apply_effect(struct wlr_scene_buffer *buffer, int32_t sx,
- 							   int32_t sy, void *data) {
- 	BufferData *buffer_data = data;
- 
--	if (buffer_data->should_scale && buffer_data->height_scale < 1 &&
--		buffer_data->width_scale < 1)
-+	if (!buffer_data->allow_shrink && buffer_data->should_scale &&
-+		buffer_data->height_scale < 1 && buffer_data->width_scale < 1)
- 		buffer_data->should_scale = false;
- 
--	if (buffer_data->should_scale && buffer_data->height_scale == 1 &&
--		buffer_data->width_scale < 1)
-+	if (!buffer_data->allow_shrink && buffer_data->should_scale &&
-+		buffer_data->height_scale == 1 && buffer_data->width_scale < 1)
- 		buffer_data->should_scale = false;
- 
--	if (buffer_data->should_scale && buffer_data->height_scale < 1 &&
--		buffer_data->width_scale == 1)
-+	if (!buffer_data->allow_shrink && buffer_data->should_scale &&
-+		buffer_data->height_scale < 1 && buffer_data->width_scale == 1)
- 		buffer_data->should_scale = false;
- 
- 	struct wlr_scene_surface *scene_surface =
-@@ -1307,6 +1317,20 @@ void client_set_clip(Client *c, float factor) {
- 		 */
- 		buffer_data.should_scale = clip_box.width > actual_surface_width ||
- 								   clip_box.height > actual_surface_height;
-+
-+		/*
-+		 * Grow keeps the full width but starts from a narrow strip, so the
-+		 * content has to be squashed vertically for the whole animation. Allow
-+		 * scales below 1.0 for this case only.
-+		 */
-+		if (c->animation.action == OPEN &&
-+			client_open_animation_type(c) == ANIM_TYPE_GROW) {
-+			buffer_data.width_scale = 1.0f;
-+			buffer_data.height_scale = MANGO_MAX(
-+				0.01f, (float)clip_box.height / (float)actual_surface_height);
-+			buffer_data.should_scale = true;
-+			buffer_data.allow_shrink = true;
-+		}
- 	}
- 
- 	if (buffer_data.should_scale && !client_is_x11(c))
-@@ -1328,6 +1352,9 @@ void fadeout_client_animation_next_tick(Client *c) {
+ 		const struct wlr_box offset =
+ 			slide_offset(is_special_animation_rule(c), &c->geom, &c->mon->m);
+@@ -1751,6 +1761,9 @@ void fadeout_client_animation_next_tick(Client *c) {
  			: 1.0;
  
  	int32_t type = c->animation.action;
@@ -488,7 +448,7 @@ index ca194c6..210beb6 100644
  	double factor = find_animation_curve_at(animation_passed, type);
  
  	int32_t width = c->animation.initial.width +
-@@ -1358,7 +1385,8 @@ void fadeout_client_animation_next_tick(Client *c) {
+@@ -1781,7 +1794,8 @@ void fadeout_client_animation_next_tick(Client *c) {
  		scene_snapshot_apply_opacity(c->scene, opacity);
  
  	if (c->mon) {
@@ -498,7 +458,7 @@ index ca194c6..210beb6 100644
  		scene_snapshot_clip_to_box(c->scene, &c->mon->m, scaling, width,
  								   height);
  	}
-@@ -1430,6 +1458,9 @@ void client_animation_next_tick(Client *c) {
+@@ -1854,6 +1868,9 @@ void client_animation_next_tick(Client *c) {
  			: 1.0;
  
  	int32_t type = c->animation.action == NONE ? MOVE : c->animation.action;
@@ -508,7 +468,7 @@ index ca194c6..210beb6 100644
  	double factor = find_animation_curve_at(animation_passed, type);
  
  	int32_t width = c->animation.initial.width +
-@@ -1457,6 +1488,14 @@ void client_animation_next_tick(Client *c) {
+@@ -1882,6 +1899,14 @@ void client_animation_next_tick(Client *c) {
  
  		if (c->animation.tagouting) {
  			c->animation.tagouting = false;
@@ -523,7 +483,7 @@ index ca194c6..210beb6 100644
  			client_update_visibility(c);
  			c->animation.tagouted = true;
  			c->animation.current = c->geom;
-@@ -1530,7 +1569,10 @@ void init_fadeout_client(Client *c) {
+@@ -1966,7 +1991,10 @@ void init_fadeout_client(Client *c) {
  	}
  
  	fadeout_client->animation.duration =
@@ -535,10 +495,10 @@ index ca194c6..210beb6 100644
  	fadeout_client->geom = fadeout_client->current =
  		fadeout_client->animainit_geom = fadeout_client->animation.initial =
  			c->animation.current;
-@@ -1556,6 +1598,15 @@ void init_fadeout_client(Client *c) {
- 				? c->mon->m.y + c->mon->m.height - c->animation.current.y
- 				: c->mon->m.y - c->geom.height - c->animation.current.y;
- 		fadeout_client->current.x = 0;
+@@ -1991,6 +2019,15 @@ void init_fadeout_client(Client *c) {
+ 			slide_offset(UNDIR, &fadeout_client->current, &c->mon->m);
+ 		fadeout_client->current.x = offset.x;
+ 		fadeout_client->current.y = offset.y;
 +	} else if (client_close_animation_type(c) == ANIM_TYPE_GROW) {
 +		int32_t target_height =
 +			MANGO_MAX(1, fadeout_client->animation.initial.height / 10);
@@ -551,7 +511,7 @@ index ca194c6..210beb6 100644
  	} else {
  		fadeout_client->current.y =
  			(fadeout_client->geom.height -
-@@ -1685,7 +1736,7 @@ void client_set_pending_state(Client *c) {
+@@ -2122,7 +2159,7 @@ void client_set_pending_state(Client *c) {
  
  	if (!client_animations_enabled(c))
  		c->animation.should_animate = false;
@@ -559,8 +519,8 @@ index ca194c6..210beb6 100644
 +	else if (c->animation.tagining || c->animation.tagouting)
  		c->animation.should_animate = true;
  	else if (c->animation.action == OVERVIEW &&
- 			 c->animation.overview_enter_anim_set)
-@@ -1772,7 +1823,10 @@ void resize(Client *c, struct wlr_box geo, ResizeOpts opts) {
+ 			 c->animation.overview_enter_anim_set) {
+@@ -2229,7 +2266,10 @@ void resize(Client *c, struct wlr_box geo, ResizeOpts opts) {
  		c->animation.action = TAG;
  	} else if (c->is_pending_open_animation) {
  		c->animation.duration =
@@ -572,7 +532,7 @@ index ca194c6..210beb6 100644
  		c->animation.action = OPEN;
  	} else {
  		c->animation.duration =
-@@ -2114,6 +2168,50 @@ bool client_draw_frame(Client *c) {
+@@ -2558,6 +2598,50 @@ bool client_draw_frame(Client *c) {
  	}
  
  	bool need_fade_focus = client_set_focus_opacity(c);
@@ -624,7 +584,7 @@ index ca194c6..210beb6 100644
  	return need_next_tick || need_fade_focus;
  }
 diff --git a/src/animation/common.c b/src/animation/common.c
-index c5df512..b0ad16d 100644
+index d9e8b751..1b25d17d 100644
 --- a/src/animation/common.c
 +++ b/src/animation/common.c
 @@ -25,6 +25,8 @@ static struct dvec2 calculate_bezier_curve_for(double t,
@@ -635,9 +595,9 @@ index c5df512..b0ad16d 100644
 +		return &config.animation_curve_grow;
  	if (type == TAG)
  		return &config.animation_curve_tag;
- 	if (type == CLOSE)
+ 	if (type == OVERVIEW)
 diff --git a/src/animation/layer.c b/src/animation/layer.c
-index 813c650..f2611f8 100644
+index 813c6508..f2611f8d 100644
 --- a/src/animation/layer.c
 +++ b/src/animation/layer.c
 @@ -323,7 +323,9 @@ void fadeout_layer_animation_next_tick(LayerSurface *l) {
@@ -761,7 +721,7 @@ index 813c650..f2611f8 100644
  			l->animainit_geom.height = l->pending.height;
  		}
 diff --git a/src/animation/tag.c b/src/animation/tag.c
-index feb5dc7..66b22a9 100644
+index feb5dc7e..66b22a94 100644
 --- a/src/animation/tag.c
 +++ b/src/animation/tag.c
 @@ -7,6 +7,7 @@
@@ -1058,10 +1018,10 @@ index feb5dc7..66b22a9 100644
  		client_animations_enabled(c)) {
  		c->animation.tagouting = true;
 diff --git a/src/config/binding_parse.c b/src/config/binding_parse.c
-index d2a8c54..271cb38 100644
+index 568f1da8..a2be0182 100644
 --- a/src/config/binding_parse.c
 +++ b/src/config/binding_parse.c
-@@ -796,6 +796,10 @@ FuncType parse_func_name(char *func_name, Arg *arg, char *arg_value,
+@@ -803,6 +803,10 @@ FuncType parse_func_name(char *func_name, Arg *arg, char *arg_value,
  		(*arg).i = atoi(arg_value);
  	} else if (strcmp(func_name, "reload_config") == 0) {
  		func = reload_config;
@@ -1073,7 +1033,7 @@ index d2a8c54..271cb38 100644
  		func = load_config_file;
  		(*arg).v = strdup(arg_value);
 diff --git a/src/config/option_defs.c b/src/config/option_defs.c
-index 2a04202..2e8d619 100644
+index 3750252f..a473b214 100644
 --- a/src/config/option_defs.c
 +++ b/src/config/option_defs.c
 @@ -171,6 +171,8 @@ bool parse_option(Config *config, char *key, char *value, int line_number) {
@@ -1084,8 +1044,8 @@ index 2a04202..2e8d619 100644
 +		config->animation_duration_grow = atoi(value);
  	} else if (strcmp(key, "animation_duration_tag") == 0) {
  		config->animation_duration_tag = atoi(value);
- 	} else if (strcmp(key, "animation_duration_close") == 0) {
-@@ -202,6 +204,15 @@ bool parse_option(Config *config, char *key, char *value, int line_number) {
+ 	} else if (strcmp(key, "animation_duration_overview") == 0) {
+@@ -204,6 +206,15 @@ bool parse_option(Config *config, char *key, char *value, int line_number) {
  						value);
  			return false;
  		}
@@ -1101,7 +1061,7 @@ index 2a04202..2e8d619 100644
  	} else if (strcmp(key, "animation_curve_tag") == 0) {
  		if (!parse_animation_curve_value(&config->animation_curve_tag, value)) {
  			mango_error(false, WLR_ERROR,
-@@ -1056,6 +1067,17 @@ bool parse_option(Config *config, char *key, char *value, int line_number) {
+@@ -1067,6 +1078,17 @@ bool parse_option(Config *config, char *key, char *value, int line_number) {
  		config->scratchpad_width_ratio = atof(value);
  	} else if (strcmp(key, "scratchpad_height_ratio") == 0) {
  		config->scratchpad_height_ratio = atof(value);
@@ -1119,15 +1079,15 @@ index 2a04202..2e8d619 100644
  	} else if (strcmp(key, "special_dim") == 0) {
  		config->special_dim = atof(value);
  	} else if (strcmp(key, "special_gap_inner_horizontal") == 0) {
-@@ -2551,6 +2573,7 @@ void set_value_default() {
+@@ -2562,6 +2584,7 @@ void set_value_default() {
  	config.fadeout_begin_opacity = 0.5f;
  	config.animation_duration_move = 500;
  	config.animation_duration_open = 400;
 +	config.animation_duration_grow = 400;
  	config.animation_duration_tag = 300;
+ 	config.animation_duration_overview = 300;
  	config.animation_duration_close = 300;
- 	config.animation_duration_focus = 0;
-@@ -2593,6 +2616,7 @@ void set_value_default() {
+@@ -2605,6 +2628,7 @@ void set_value_default() {
  	config.gappov = 10;
  	config.scratchpad_width_ratio = 0.8f;
  	config.scratchpad_height_ratio = 0.9f;
@@ -1135,7 +1095,7 @@ index 2a04202..2e8d619 100644
  	config.special_dim = 0.5f;
  	config.special_gappih = 10;
  	config.special_gappiv = 10;
-@@ -2608,7 +2632,7 @@ void set_value_default() {
+@@ -2620,7 +2644,7 @@ void set_value_default() {
  	config.scroller_prefer_overspread = 1;
  	config.edge_scroller_pointer_focus = 1;
  	config.edge_scroller_focus_allow_speed = 0.0f;
@@ -1144,15 +1104,15 @@ index 2a04202..2e8d619 100644
  	config.focusdir_only_zone_overlap = 1;
  	config.exchange_cross_monitor = 0;
  	config.scratchpad_cross_monitor = 0;
-@@ -2753,6 +2777,7 @@ void set_value_default() {
+@@ -2765,6 +2789,7 @@ void set_value_default() {
  
  	set_bezier_curve(&config.animation_curve_move, 0.46, 1.0, 0.29, 0.99);
  	set_bezier_curve(&config.animation_curve_open, 0.46, 1.0, 0.29, 0.99);
 +	set_bezier_curve(&config.animation_curve_grow, 0.46, 1.0, 0.29, 0.99);
  	set_bezier_curve(&config.animation_curve_tag, 0.46, 1.0, 0.29, 0.99);
+ 	config.animation_curve_overview = config.animation_curve_tag;
  	set_bezier_curve(&config.animation_curve_close, 0.46, 1.0, 0.29, 0.99);
- 	set_bezier_curve(&config.animation_curve_focus, 0.46, 1.0, 0.29, 0.99);
-@@ -2902,6 +2927,8 @@ void override_config(void) {
+@@ -2915,6 +2940,8 @@ void override_config(void) {
  		CLAMP_INT(config.animation_duration_move, 0, 50000);
  	config.animation_duration_open =
  		CLAMP_INT(config.animation_duration_open, 0, 50000);
@@ -1160,9 +1120,9 @@ index 2a04202..2e8d619 100644
 +		CLAMP_INT(config.animation_duration_grow, 0, 50000);
  	config.animation_duration_tag =
  		CLAMP_INT(config.animation_duration_tag, 0, 50000);
- 	config.animation_duration_close =
+ 	config.animation_duration_overview =
 diff --git a/src/config/reapply.c b/src/config/reapply.c
-index 68ef866..da464f4 100644
+index 68ef8664..da464f4f 100644
 --- a/src/config/reapply.c
 +++ b/src/config/reapply.c
 @@ -559,6 +559,9 @@ void reset_tag(int old_tag_num) {
@@ -1176,7 +1136,7 @@ index 68ef866..da464f4 100644
  	reset_tag(old_tag_num);
  	reset_option();
 diff --git a/src/config/value_parse.c b/src/config/value_parse.c
-index 9b724a6..cd2602a 100644
+index 9b724a67..cd2602a1 100644
 --- a/src/config/value_parse.c
 +++ b/src/config/value_parse.c
 @@ -180,6 +180,8 @@ int32_t animation_type_from_string(const char *value) {
@@ -1188,11 +1148,43 @@ index 9b724a6..cd2602a 100644
  	return ANIM_TYPE_UNKNOWN;
  }
  
+diff --git a/src/config/watcher.c b/src/config/watcher.c
+index 8d25667d..afbe7ecc 100644
+--- a/src/config/watcher.c
++++ b/src/config/watcher.c
+@@ -215,6 +215,15 @@ static char *resolve_watch_path(const char *path) {
+ 	}
+ }
+ 
++static bool is_ignored_watch_path(const char *path) {
++	static const char suffix[] = "/.cache/matugen/mango-border.conf";
++	size_t path_len = strlen(path);
++	size_t suffix_len = sizeof(suffix) - 1;
++
++	return path_len >= suffix_len &&
++		   strcmp(path + path_len - suffix_len, suffix) == 0;
++}
++
+ static void track_path(const char *path) {
+ 	if (file_is_tracked(path))
+ 		return;
+@@ -229,6 +238,11 @@ static void track_path(const char *path) {
+ 	file->path = resolve_watch_path(path);
+ 	if (file->path == NULL)
+ 		return;
++	if (is_ignored_watch_path(file->path)) {
++		free(file->path);
++		file->path = NULL;
++		return;
++	}
+ 
+ 	file->fd = -1;
+ 	file->seen = false;
 diff --git a/src/dispatch/bind.c b/src/dispatch/bind.c
-index d18b1db..d8b4fdf 100644
+index 66042b18..b0936f4e 100644
 --- a/src/dispatch/bind.c
 +++ b/src/dispatch/bind.c
-@@ -2360,12 +2360,18 @@ void set_overview(const Arg *arg, bool enter, Monitor *m) {
+@@ -2379,12 +2379,18 @@ void set_overview(const Arg *arg, bool enter, Monitor *m) {
  	uint32_t visible_client_number = 0;
  	bool only_current = false;
  	uint32_t current_tags = 0;
@@ -1212,7 +1204,7 @@ index d18b1db..d8b4fdf 100644
  	m->isoverview = enter;
  
  	if (!enter) {
-@@ -2388,15 +2394,21 @@ void set_overview(const Arg *arg, bool enter, Monitor *m) {
+@@ -2407,15 +2413,21 @@ void set_overview(const Arg *arg, bool enter, Monitor *m) {
  		if (visible_client_number > 0) {
  			m->ovbk_current_tagset = m->tagset[m->seltags];
  			m->ovbk_prev_tagset = m->tagset[m->seltags ^ 1];
@@ -1236,7 +1228,7 @@ index d18b1db..d8b4fdf 100644
  	} else {
  		target =
  			m->ovbk_current_tagset
-@@ -2448,7 +2460,7 @@ void set_overview(const Arg *arg, bool enter, Monitor *m) {
+@@ -2469,7 +2481,7 @@ void set_overview(const Arg *arg, bool enter, Monitor *m) {
  		}
  	}
  
@@ -1245,7 +1237,7 @@ index d18b1db..d8b4fdf 100644
  
  	/* Finish the entry animation in one place for every overview mode. */
  	if (enter && !m->ov_normal_mode) {
-@@ -2467,6 +2479,8 @@ void set_overview(const Arg *arg, bool enter, Monitor *m) {
+@@ -2488,6 +2500,8 @@ void set_overview(const Arg *arg, bool enter, Monitor *m) {
  	if (!enter && sel && (sel->tags & target)) {
  		client_focus(sel, 1);
  	}
@@ -1254,7 +1246,7 @@ index d18b1db..d8b4fdf 100644
  
  	return;
  }
-@@ -2475,8 +2489,9 @@ int32_t toggle_overview(const Arg *arg) {
+@@ -2496,8 +2510,9 @@ int32_t toggle_overview(const Arg *arg) {
  	if (!server.selected_monitor || server.grab_client)
  		return 0;
  
@@ -1266,7 +1258,7 @@ index d18b1db..d8b4fdf 100644
  	return 0;
  }
  
-@@ -2814,3 +2829,42 @@ int32_t load_config_file(const Arg *arg) {
+@@ -2835,3 +2850,42 @@ int32_t load_config_file(const Arg *arg) {
  			 arg->v);
  	return reload_config(arg);
  }
@@ -1310,7 +1302,7 @@ index d18b1db..d8b4fdf 100644
 +	}
 +}
 diff --git a/src/input/keyboard.c b/src/input/keyboard.c
-index 95bc346..a2bb59b 100644
+index 95bc3465..a2bb59b5 100644
 --- a/src/input/keyboard.c
 +++ b/src/input/keyboard.c
 @@ -732,14 +732,13 @@ void handle_keyboard_key(struct wl_listener *listener, void *data) {
@@ -1331,7 +1323,7 @@ index 95bc346..a2bb59b 100644
  
  	if (switcher_is_active()) {
 diff --git a/src/layout/dwindle.c b/src/layout/dwindle.c
-index 26c034a..5bd0388 100644
+index 26c034ab..5bd03887 100644
 --- a/src/layout/dwindle.c
 +++ b/src/layout/dwindle.c
 @@ -340,20 +340,45 @@ void dwindle_move_next_to(Client *c, Client *target, float ratio, int32_t dir) {
@@ -1421,7 +1413,7 @@ index 26c034a..5bd0388 100644
  	dwindle_remove(&m->pertag->dwindle_root[tag], c);
  }
 diff --git a/src/manage/client.c b/src/manage/client.c
-index f97e435..2026e52 100644
+index 3d76607b..3ebb7ea7 100644
 --- a/src/manage/client.c
 +++ b/src/manage/client.c
 @@ -392,16 +392,45 @@ void client_send_close(Client *c) {
@@ -1471,7 +1463,7 @@ index f97e435..2026e52 100644
  	}
  }
  
-@@ -645,9 +674,11 @@ uint32_t client_set_size(Client *c, uint32_t width, uint32_t height,
+@@ -647,9 +676,11 @@ uint32_t client_set_size(Client *c, uint32_t width, uint32_t height,
  		int32_t width = xw;
  		int32_t height = xh;
  
@@ -1485,7 +1477,7 @@ index f97e435..2026e52 100644
  			height = size_hints->min_height;
  
  		/*
-@@ -1805,9 +1836,16 @@ void client_set_rules(Client *c, Monitor **rule_mon, uint32_t *rule_tags) {
+@@ -1808,9 +1839,16 @@ void client_set_rules(Client *c, Monitor **rule_mon, uint32_t *rule_tags) {
  	if (mon)
  		set_size_per(mon, c, false);
  
@@ -1503,7 +1495,7 @@ index f97e435..2026e52 100644
  		(!client_is_x11(c) || (c->geom.x == 0 && c->geom.y == 0))) {
  		struct wlr_box pending_center_geom =
  			c->iscustomsize ? c->float_geom : c->geom;
-@@ -1895,7 +1933,6 @@ void client_set_rules(Client *c, Monitor **rule_mon, uint32_t *rule_tags) {
+@@ -1886,7 +1924,6 @@ void client_set_rules(Client *c, Monitor **rule_mon, uint32_t *rule_tags) {
  
  	if (c->isfloating && !c->iscustompos && !c->isnamedscratchpad) {
  		wl_list_safe_reinsert_prev(&server.clients, &c->link);
@@ -1511,8 +1503,8 @@ index f97e435..2026e52 100644
  	}
  
  	// apply named scratchpad rule
-@@ -2229,6 +2266,8 @@ void init_client_properties(Client *c) {
- 	c->drag_to_tile = false;
+@@ -2241,6 +2278,8 @@ void init_client_properties(Client *c) {
+ 	c->drag_was_maximizescreen = false;
  	c->scratchpad_switching_mon = false;
  	c->scratchpad_tagin = false;
 +	c->scratchpad_animation_opacity = 1.0f;
@@ -1520,7 +1512,7 @@ index f97e435..2026e52 100644
  	c->fake_no_border = false;
  	c->focused_opacity = config.focused_opacity;
  	c->unfocused_opacity = config.unfocused_opacity;
-@@ -2688,6 +2727,8 @@ void handle_client_unmap(struct wl_listener *listener, void *data) {
+@@ -2703,6 +2742,8 @@ void handle_client_unmap(struct wl_listener *listener, void *data) {
  	}
  
  	wl_list_for_each(m, &server.monitors, link) {
@@ -1529,7 +1521,7 @@ index f97e435..2026e52 100644
  		if (!m->wlr_output->enabled) {
  			continue;
  		}
-@@ -2828,6 +2869,7 @@ void handle_client_destroy(struct wl_listener *listener, void *data) {
+@@ -2845,6 +2886,7 @@ void handle_client_destroy(struct wl_listener *listener, void *data) {
  		wl_list_remove(&c->configure.link);
  		wl_list_remove(&c->dissociate.link);
  		wl_list_remove(&c->set_hints.link);
@@ -1537,7 +1529,7 @@ index f97e435..2026e52 100644
  	} else
  #endif
  	{
-@@ -3394,6 +3436,9 @@ void client_set_monitor(Client *c, Monitor *m, uint32_t newtags, bool focus) {
+@@ -3410,6 +3452,9 @@ void client_set_monitor(Client *c, Monitor *m, uint32_t newtags, bool focus) {
  	if (oldmon && oldmon->prevsel == c) {
  		oldmon->prevsel = NULL;
  	}
@@ -1605,7 +1597,7 @@ index f97e435..2026e52 100644
  	struct wlr_xcursor *xcursor;
  
 diff --git a/src/manage/layer.c b/src/manage/layer.c
-index ddb55ff..ea95f2c 100644
+index ddb55ffb..ea95f2c6 100644
 --- a/src/manage/layer.c
 +++ b/src/manage/layer.c
 @@ -167,10 +167,20 @@ void iter_layer_scene_buffers(struct wlr_scene_buffer *buffer, int32_t sx,
@@ -1665,7 +1657,7 @@ index ddb55ff..ea95f2c 100644
  				ZWLR_LAYER_SHELL_V1_LAYER_BACKGROUND &&
  			l->blur) {
 diff --git a/src/manage/monitor.c b/src/manage/monitor.c
-index 1c15b2b..5986b59 100644
+index 1c15b2b9..5986b596 100644
 --- a/src/manage/monitor.c
 +++ b/src/manage/monitor.c
 @@ -26,8 +26,10 @@
@@ -1840,10 +1832,10 @@ index 1c15b2b..5986b59 100644
  	if (m->skip_frame_timeout) {
  		monitor_stop_skip_frame_timer(m);
 diff --git a/src/overview/overview.c b/src/overview/overview.c
-index 3188fef..26e3b6f 100644
+index 490f9ec9..b940735a 100644
 --- a/src/overview/overview.c
 +++ b/src/overview/overview.c
-@@ -378,6 +378,7 @@ void overview_backup(Client *c) {
+@@ -377,6 +377,7 @@ void overview_backup(Client *c) {
  void overview_restore(Client *c, const Arg *arg) {
  	if (!c->ov_card_tree && !c->overview_scene_surface)
  		return;
@@ -1851,7 +1843,7 @@ index 3188fef..26e3b6f 100644
  
  	c->isfloating = c->overview_isfloatingbak;
  	c->isfullscreen = c->overview_isfullscreenbak;
-@@ -388,7 +389,7 @@ void overview_restore(Client *c, const Arg *arg) {
+@@ -387,7 +388,7 @@ void overview_restore(Client *c, const Arg *arg) {
  	c->geom = c->overview_backup_geom;
  	c->bw = c->overview_backup_bw;
  	c->animation.tagining = false;
@@ -1860,7 +1852,7 @@ index 3188fef..26e3b6f 100644
  
  	// Destroys the card tree and restores the real scene_surface tree.
  	overview_destroy_card(c);
-@@ -428,5 +429,21 @@ void overview_restore(Client *c, const Arg *arg) {
+@@ -427,5 +428,21 @@ void overview_restore(Client *c, const Arg *arg) {
  		client_set_tiled(c, WLR_EDGE_NONE);
  	}
  
@@ -1883,7 +1875,7 @@ index 3188fef..26e3b6f 100644
  	client_sync_layer(c);
  }
 diff --git a/src/workspace_overview/client.c b/src/workspace_overview/client.c
-index 49b4b20..3cb0b38 100644
+index 49b4b202..3cb0b38a 100644
 --- a/src/workspace_overview/client.c
 +++ b/src/workspace_overview/client.c
 @@ -734,12 +734,6 @@ static void wsov_clip_live_card_buffer(struct wlr_scene_buffer *buffer, int sx,
@@ -1910,7 +1902,7 @@ index 49b4b20..3cb0b38 100644
  				wlr_scene_node_set_enabled(
  					&cell->live_surfaces[i]->scene_surface->buffer->node,
 diff --git a/src/workspace_overview/event_hooks.c b/src/workspace_overview/event_hooks.c
-index 735368c..26f2b05 100644
+index 735368c0..26f2b05b 100644
 --- a/src/workspace_overview/event_hooks.c
 +++ b/src/workspace_overview/event_hooks.c
 @@ -358,13 +358,7 @@ void workspace_overview_layout_changed(Monitor *m) {
@@ -1929,7 +1921,7 @@ index 735368c..26f2b05 100644
  			wsov.scroll_center_tag = current_view_tag;
  	}
 diff --git a/src/workspace_overview/offscreen_texture.c b/src/workspace_overview/offscreen_texture.c
-index 842fd62..03dce04 100644
+index 842fd62e..03dce049 100644
 --- a/src/workspace_overview/offscreen_texture.c
 +++ b/src/workspace_overview/offscreen_texture.c
 @@ -135,37 +135,6 @@ int wsov_item_stack_compare(const void *left, const void *right) {
@@ -2131,7 +2123,7 @@ index 842fd62..03dce04 100644
  
  	if (rendered && apply_camera)
 diff --git a/src/workspace_overview/tag.c b/src/workspace_overview/tag.c
-index 009a124..15585b6 100644
+index 009a1246..15585b69 100644
 --- a/src/workspace_overview/tag.c
 +++ b/src/workspace_overview/tag.c
 @@ -232,13 +232,7 @@ bool wsov_set_target_from_point(double x, double y) {
@@ -2160,7 +2152,7 @@ index 009a124..15585b6 100644
  	wsov_refresh_target_selection();
  }
 diff --git a/src/workspace_overview/viewport_camera.c b/src/workspace_overview/viewport_camera.c
-index e0649ae..c8df909 100644
+index e0649ae7..c8df9094 100644
 --- a/src/workspace_overview/viewport_camera.c
 +++ b/src/workspace_overview/viewport_camera.c
 @@ -34,9 +34,7 @@ struct wlr_box wsov_live_overflow_clip(const struct wlr_box *workspace,
@@ -2219,7 +2211,7 @@ index e0649ae..c8df909 100644
  		double width = cell_box.width * view.scale_x;
  		double height = cell_box.height * view.scale_y;
 diff --git a/src/workspace_overview/workspace_card.c b/src/workspace_overview/workspace_card.c
-index 612b928..35ffd07 100644
+index 612b928a..35ffd072 100644
 --- a/src/workspace_overview/workspace_card.c
 +++ b/src/workspace_overview/workspace_card.c
 @@ -138,8 +138,7 @@ bool wsov_step_scroll_workspaces(int32_t direction, uint32_t count) {

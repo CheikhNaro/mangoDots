@@ -64,17 +64,49 @@ The raw patch file is also tracked in [`mango/patches/mangowm.patch`](mango/patc
 ## Theming & Wallpaper (`matugen` + `awww`)
 
 - **[matugen](https://github.com/InioX/matugen)** generates all color files from the current wallpaper, using `matugen/config.toml`, `matugen/templates/` and the post-hooks in `matugen/scripts/`.
-- **[awww](https://codeberg.org/LGFae/awww)** is the Wayland wallpaper daemon (`awww-daemon`), started from `mango/modules/autostart.conf` via `mango/scripts/awww-autostart.sh` (it fades the wallpaper in instead of restoring it instantly from cache).
+- **[awww](https://codeberg.org/LGFae/awww)** is the Wayland wallpaper daemon (`awww-daemon`). `mango/modules/autostart.conf` runs `awwwStart` (a small helper installed in `~/.local/bin/awwwStart`, equivalent to `mango/scripts/awww-autostart.sh`) which starts `awww-daemon --no-cache` and fades in the last wallpaper.
 
 ### Installing the dependencies
 
-Void Linux:
+The configuration is **MangoWM + bash/Python + matugen**. Core requirements:
+
+| Dependency | Used for | Void Linux package |
+|---|---|---|
+| patched **MangoWM** (`mango`, `mmsg`) | Compositor and IPC | built from source (see above) |
+| **matugen** | Color generation from wallpaper | `matugen` |
+| **awww** (`awww`, `awww-daemon`) | Wallpaper daemon; `awwwStart` helper in `~/.local/bin` | `awww` |
+| **jq** | Parsing `mmsg` / `wlr-randr` / matugen JSON | `jq` |
+| **python3** + PyGObject + Cairo + Pillow | `mangomon_gui.py`, `polkit-agent-rofi.py`, `polkit-eye-overlay.py` | `python3` `python3-gobject` `python3-cairo` `python3-Pillow` |
+| GTK3 + layer-shell + polkit GIR | Polkit agent and monitor GUI | `gtk+3` `gtk-layer-shell` `polkit` |
+| **rofi** (+ `rofiDots`) | Polkit prompt, launcher, menus, screenshot/clipboard applets | `rofi` |
+| **wl-clipboard** (`wl-paste`) | Clipboard watchers in `autostart.conf` | `wl-clipboard` |
+| **clipse** / `clipse-gui` | Clipboard daemon from `autostart.conf` | upstream/source |
+| **swayidle** + **wlr-randr** | Idle/lock/suspend and DPMS control | `swayidle` `wlr-randr` |
+| **prism-lock** | Screen locker (`swayidle.sh`) | external binary (`~/.local/bin/prism-lock`) |
+| **SwayOSD** (`swayosd-server`, `swayosd-client`) + PipeWire (`pw-play`) | Volume/brightness/media OSD | `swayosd` `pipewire` |
+| **waybar** | Status bar | `waybar` |
+| **snappy-switcher** | Alt+Tab window switcher | external binary |
+| **libnotify** (`notify-send`) | Layout/monitor notifications | `libnotify` |
+| **grim** + **wtype** | Polkit eye-overlay capture and input forwarding | `grim` `wtype` |
+| **gnome-keyring** | Secret service / SSH agent | `gnome-keyring` |
+| **dbus** (`dbus-update-activation-environment`) | Session activation environment | `dbus` |
+| **xdg-desktop-portal** (+ GTK backend) | File pickers / portals | `xdg-desktop-portal` `xdg-desktop-portal-gtk` |
+| **xhost** + **xrdb** | XWayland access and DPI sync (`xft-dpi.sh`) | `xorg-xhost` `xorg-xrdb` |
+| **kitty**, **yazi**, **nautilus**, **luciole** | Terminal and file-manager keybindings / autostart service | `kitty` `yazi` `nautilus` |
+| **quickshell** / `quickpaper` / `quickSoundWave` | Wallpaper carousel and desktop sound wave widget | `quickshell` + quickWidgets binaries |
+| **ImageMagick** | Optional image conversion (Rofi previews in companion `rofiDots`) | `ImageMagick` |
+
+One-liner for the common session packages on Void Linux:
 
 ```bash
-sudo xbps-install -S matugen awww imagemagick
+sudo xbps-install -S matugen awww jq python3 python3-gobject python3-cairo python3-Pillow \
+  gtk+3 gtk-layer-shell polkit rofi wl-clipboard swayidle wlr-randr swayosd \
+  pipewire waybar libnotify grim wtype gnome-keyring dbus \
+  xdg-desktop-portal xdg-desktop-portal-gtk xorg-xhost xorg-xrdb \
+  kitty yazi nautilus quickshell ImageMagick
 ```
 
-Other distributions: install the equivalent `matugen` and `awww` packages (`awww` provides both `awww` and `awww-daemon`), plus ImageMagick for the Rofi preview images.
+Other distributions: install the equivalent packages; `prism-lock`, `clipse`, `snappy-switcher`, the patched MangoWM and quickWidgets widgets are not packaged everywhere and must be installed from upstream/source. `~/.local/bin/awwwStart` is a small wrapper around `awww-daemon`/`awww` (see `mango/scripts/awww-autostart.sh`).
 
 ### Applying a wallpaper
 
@@ -110,7 +142,7 @@ mango/
 ├── modules/
 │   ├── animations.conf      # Window, tag, layer, overview, and grow animations
 │   ├── appearance.conf      # Borders, gaps, blur, shadows, corner radius
-│   ├── autostart.conf       # Session services (awww, waybar, swayosd, quickSoundWave, etc.)
+│   ├── autostart.conf       # Session services (awwwStart, waybar, swayosd, cliphist watchers, etc.)
 │   ├── binds.conf           # Keybindings and mouse bindings
 │   ├── env.conf             # Wayland / toolkit environment variables
 │   ├── input.conf           # Keyboard, touchpad, and pointer settings
@@ -121,7 +153,7 @@ mango/
 ├── patches/
 │   └── mangowm.patch        # Custom patch maintained against upstream MangoWM
 └── scripts/
-    ├── awww-autostart.sh    # Start awww-daemon and fade in the last wallpaper
+    ├── awww-autostart.sh    # Reference helper for awwwStart (start daemon + fade wallpaper)
     ├── cycle-layout.sh      # Cycle through active layouts
     ├── mangomon_gui.py      # GTK monitor configuration helper
     ├── polkit-agent-rofi.py # Rofi-based polkit authentication agent
@@ -140,15 +172,14 @@ matugen/
 └── scripts/                 # Post-hook helpers (restart-swayosd, gruvbox-plus-icons-apply, sddm-pixie-sync)
 
 # Installed separately from their own repositories (required by binds.conf & autostart.conf):
-quickshell/                  # From https://github.com/CheikhNaro/quickWidgets
-├── quickScreenShot/         # Wayland screenshot & capture overlay (Print)
-├── quickPaper/              # Slanted wallpaper carousel (Super + W)
-└── quickSoundWave/          # Audio-reactive bottom wave visualizer (autostart)
+quickpaper                   # ~/.local/bin/quickpaper (Super + W, from quickWidgets/quickPaper)
+quickSoundWave/              # ~/.config/quickSoundWave (audio-reactive bottom wave, autostart)
+quickshell/                  # Optional QML runtime used by quickWidgets
 
 rofi/                        # From https://github.com/CheikhNaro/rofiDots
 ├── config.rasi              # Main Rofi config (rofiLauncher)
 ├── colors.rasi              # matugen-generated color palette
-├── modules/                 # launcher/ and applets/ themes (control-center, powermenu, emoji, rofipaper, ...)
+├── modules/                 # flat theme modules (launcher, control-center, clipboard, powermenu, screenshot, ...)
 ├── fonts/                   # Bundled fonts (Nerd Font, Noto Color Emoji, Ubuntu, Anton, Feather)
 ├── assets/                  # Side/powermenu artwork, feather icons & emoji category lists
 └── scripts/
@@ -158,7 +189,10 @@ rofi/                        # From https://github.com/CheikhNaro/rofiDots
     ├── powermenu.sh         # rofiPowerMenu (Super + L)
     ├── emoji.sh             # rofiMojiPicker (Super + .)
     ├── calculator.sh        # rofiCalculator (Super + C)
-    ├── rofipaper.sh         # Wallpaper browser/applyer (Super + W)
+    ├── rofipaper.sh         # Wallpaper browser/applyer (optional)
+    ├── clipboard.sh         # Clipboard history (Super + V)
+    ├── screenshot.sh        # Screenshot menu (Print)
+    ├── translate.sh         # DeepL translation applet
     └── side-image.sh        # Syncs side.jpg & powermenu.jpg with wallpaper
 ```
 
@@ -219,12 +253,13 @@ All bindings are defined in [`mango/modules/binds.conf`](mango/modules/binds.con
 ### Applications & Tools
 | Keybind | Action |
 |---|---|
-| `Super + Return` | Open `foot` terminal |
-| `Super + K` | Open floating `foot` terminal (`860x530`) |
+| `Super + Return` | Open `kitty` terminal |
+| `Super + K` | Open floating `kitty` terminal (`860x530`) |
 | `Super + E` | Open `luciole` file manager |
 | `Super + Shift + E` | Open `yazi` in floating `kitty` |
 | `Super + 2` | Open Zen Browser |
 | `Super + C` | Open rofi calculator (`rofi-calc`, live result) |
+| `Super + G` | Open rofi Google Lens (`google-lens.sh`) |
 | `Super + B` | Open Junction |
 | `Super + S` | Open Spotify |
 | `Super + T` | Open Telegram |
@@ -237,14 +272,16 @@ All bindings are defined in [`mango/modules/binds.conf`](mango/modules/binds.con
 | `Super + Alt + Space` | Toggle Rofi transparency + blur (`style-toggle.sh`) |
 | `Super + L` | Toggle `rofiPowerMenu` ([rofiDots](https://github.com/CheikhNaro/rofiDots)) |
 | `Super + .` | Toggle `rofiMojiPicker` ([rofiDots](https://github.com/CheikhNaro/rofiDots)) |
-| `Super + W` | Open `rofipaper` wallpaper browser ([rofiDots](https://github.com/CheikhNaro/rofiDots)) |
-| `Print` | Toggle `quickScreenShot` overlay ([quickScreenShot](https://github.com/CheikhNaro/quickScreenShot)) |
-| `Super + V` | Toggle clipboard history |
+| `Super + W` | Open `quickpaper` wallpaper picker |
+| `Super + Shift + W` | Open `quickpaper wallhaven` |
+| `Print` | Open rofi screenshot menu (`screenshot.sh`, [rofiDots](https://github.com/CheikhNaro/rofiDots)) |
+| `Super + V` | Open rofi clipboard history (`clipboard.sh`, [rofiDots](https://github.com/CheikhNaro/rofiDots)) |
+| `Super + ;` | Open rofi QR-code menu (`qrcode.sh`, [rofiDots](https://github.com/CheikhNaro/rofiDots)) |
 
 ### Window Management & Navigation
 | Keybind | Action |
 |---|---|
-| `Super + Q` / `Ctrl + Q` | Close focused window (`killclient`) |
+| `Ctrl + Q` | Close focused window (`killclient`) |
 | `Super + F` | Toggle floating mode |
 | `Super + Shift + F` | Cycle active layout (`dwindle`, `tile`, etc.) |
 | `Super + Up` / `Super + Down` | Toggle maximize |
@@ -262,24 +299,24 @@ All bindings are defined in [`mango/modules/binds.conf`](mango/modules/binds.con
 | `Super + Shift + 1..0` | Move focused window to tag `1..10` |
 | `Super + H` | Toggle scratchpad (`toggle_special_tag`) |
 | `Super + Shift + H` | Send window to scratchpad (`tag_special_tag`) |
-| `Super + Tab` | Cycle overview (`overcircle,prev` — patched MangoWM) |
-| `Super` (tap) | Toggle workspace overview (`toggleworkspaceoverview,all`) |
+| `Super + Tab` | Toggle workspace overview (`toggleworkspaceoverview,all`) |
+| `Super + ,` | Cycle previous overview (`overcircle,prev` — patched MangoWM) |
+| `Super` (tap) | Toggle overview (`toggleoverview`) |
 | `Super + PageUp` / `PageDown` | Switch to previous/next tag (`+ Alt` moves window) |
 | `Super + Scroll Up/Down` | Switch to previous/next tag |
 | `3-finger Swipe Up/Down` | Switch to next/previous tag |
-| `4-finger Swipe Up/Down` | Enter/leave overview |
+| `4-finger Swipe Down` | Toggle workspace overview (`scroll_all`) |
 
 ### System & Monitors
 | Keybind | Action |
 |---|---|
 | `Super + Space` | Open Rofi control center |
 | `Super + N` | Toggle notifications |
-| `Super + I` | Open settings |
 | `Super + M` | Open monitor layout GUI (`mangomon_gui.py`) |
 | `Super + P` | Toggle monitor output (`toggle-monitor.sh`) |
-| `Super + Z` / `Super + G` | Rofi OCR (`ocr.sh`) / screen-toolkit toggle |
-| `Super + X` / `Super + Shift + X` | Rofi color picker (`colorpicker.sh`) / color-picker panel |
-| `Super + Shift + R` | Hot-reload MangoWM config |
+| `Super + Z` / `Super + G` | Rofi OCR (`ocr.sh`) / Google Lens (`google-lens.sh`) |
+| `Super + X` / `Super + Shift + X` | Rofi color picker (`colorpicker.sh`) / color-picker history |
+| `Super + Shift + R` | Hot-reload MangoWM config (`auto_reload_config=1` is enabled) |
 
 ---
 
@@ -290,7 +327,7 @@ All bindings are defined in [`mango/modules/binds.conf`](mango/modules/binds.con
 | **mangoWM** | [CheikhNaro/mangoWM](https://github.com/cheikhNaro/mangoWM) | Patched MangoWM Wayland compositor (`grow` animations, `overcircle`, scratchpad animations, live border IPC) |
 | **rofiDots** | [CheikhNaro/rofiDots](https://github.com/CheikhNaro/rofiDots) | Rofi Wayland suite: `rofiLauncher`, `rofiPowerMenu`, and `rofiMojiPicker` |
 | **quickWidgets** | [CheikhNaro/quickWidgets](https://github.com/CheikhNaro/quickWidgets) | Hub repository for all Quickshell widgets below |
-| **quickScreenShot** | [CheikhNaro/quickScreenShot](https://github.com/CheikhNaro/quickScreenShot) | Wayland screenshot & screen-capture overlay bound to `Print` |
+| **quickScreenShot** | [CheikhNaro/quickScreenShot](https://github.com/CheikhNaro/quickScreenShot) | Legacy Quickshell screenshot overlay (current `Print` uses rofiDots `screenshot.sh`) |
 | **quickPaper** | [CheikhNaro/quickPaper](https://github.com/CheikhNaro/quickPaper) | Slanted wallpaper carousel bound to `Super + W` |
 | **quickSoundWave** | [CheikhNaro/quickSoundWave](https://github.com/CheikhNaro/quickSoundWave) | Audio-reactive bottom wave visualizer launched in `autostart.conf` |
 | **matugen** | [InioX/matugen](https://github.com/InioX/matugen) | Generates every color file from the current wallpaper (config + templates in `matugen/`) |

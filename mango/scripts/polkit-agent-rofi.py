@@ -5,7 +5,7 @@ Implémente directement l'interface D-Bus org.freedesktop.PolicyKit1.Authenticat
 (pas de sous-classe PolkitAgent.Listener, qui plante avec PyGObject) et utilise
 PolkitAgent.Session pour la vérification du mot de passe.
 
-Thème rofi optionnel : ~/.config/rofi/modules/applets/polkit.rasi
+Thème rofi optionnel : ~/.config/rofi/modules/polkit.rasi
 (ou variable d'environnement ROFI_POLKIT_THEME).
 """
 import json
@@ -25,7 +25,7 @@ from gi.repository import Gio, GLib, Polkit, PolkitAgent  # noqa: E402
 
 THEME = os.environ.get(
     "ROFI_POLKIT_THEME",
-    os.path.expanduser("~/.config/rofi/modules/applets/polkit.rasi"),
+    os.path.expanduser("~/.config/rofi/modules/polkit.rasi"),
 )
 MAX_TRIES = 3
 OBJECT_PATH = "/org/rofi/PolkitAgent"
