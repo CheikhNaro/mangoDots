@@ -1,0 +1,128 @@
+/**
+ * @name Noctalia Material
+ * @version 3.0.6
+ * @description A fork of 'Material Discord' for Noctalia Shell
+ * @author CapnKitten
+ *
+ * @website http://github.com/CapnKitten
+ * @source https://github.com/CapnKitten/BetterDiscord/blob/master/Themes/Material-Discord/css/source.css
+ * @donate https://paypal.me/capnkitten
+ * @invite jzJkA6Z
+ */
+
+@import url("https://capnkitten.github.io/BetterDiscord/Themes/Material-Discord/css/source.css");
+
+/* Material You addon */
+@import url("https://capnkitten.github.io/BetterDiscord/Themes/Material-Discord/css/addons/material-you/source.css");
+
+
+
+
+/* MATERIAL YOU DARK THEME SETTINGS */
+.theme-dark {
+    --saturation-modifier: 0.31;
+    --lightness-modifier: 0.225;
+    --text-lightness-modifier: 1.0;
+}
+
+/* MATERIAL YOU LIGHT THEME SETTINGS */
+.theme-light {
+    --saturation-modifier: 0.74;
+    --lightness-modifier: 2.125;
+    --text-lightness-modifier: 1.0;
+}
+
+:root, .theme-dark, .theme-light {
+  /* See options at https://github.com/CapnKitten/Material-Discord */
+  /* Accent */
+  --accent-hue: 6;
+  --accent-saturation: 48%;
+  --accent-lightness: 64%;
+  --accent-text-color: #221c1b;
+
+  /* App */
+  --app-bg: #231b1a;
+  --main-color: #231b1a;
+  --main-alt: #231b1a;
+  --server-color: #231b1a;
+  --status-picker-color: #2f2422;
+  --sidebar-panel-color: #2f2422;
+  --chat-color: #231b1a;
+  --tooltip-color: #231b1a;
+  --tooltip-text-color: #f3f2f2;
+
+  /* Message */
+  --message-color: #2f2422;
+  --message-color-hover: hsl(
+    var(--accent-hue),
+    calc(var(--accent-saturation) * var(--saturation-modifier) * var(--saturation-factor)),
+    calc(var(--accent-lightness) * var(--lightness-modifier) * var(--ui-darkness-modifier) * 4)
+  ) !important;
+  --message-color-alt: #221c1b;
+  --attachment-color: #221c1b;
+  --main-textarea-color: #d1847a;
+  --main-textarea-button-color: #221c1b;
+  --main-textarea-color-alt: #c7a36b;
+  --main-textarea-border: #2f2422;
+
+  /* Card */
+  --card-color-filled: #2f2422;
+  --card-color-hover: #864d46;
+  --card-color-active: #864d46;
+  --card-color-alt: #62471e;
+  --card-color-alt-hover: #c7a36b;
+  --card-border-color: #2f2422;
+  --card-header-text-color: #f3f2f2;
+
+  /* Slider & Switch */
+  --switch-knob-color: #2f2422;
+  --switch-slider-color: #231b1a;
+
+  /* Input */
+  --input-text-color: #f3f2f2;
+
+  /* Misc */
+  --app-watermark-one: "Noctalia";
+  --app-watermark-two: "Discord";
+
+  /* Ensure channels-default is different from the active one - works in dark mode / light mode is another story... */
+  --text-tertiary: hsl(
+        var(--accent-hue),
+        calc(var(--accent-saturation) * var(--saturation-modifier) * 0.78 * var(--saturation-factor)),
+        calc(var(--accent-lightness) * var(--lightness-modifier) * var(--ui-darkness-modifier) * var(--text-lightness-modifier) * 3.0)
+    ) !important;
+}
+
+/* Chat code blocks: Material uses --attachment-color (on_primary) as the code
+   surface, while Discord's --text-code-* defaults still come from its dark
+   theme. Map them to the palette and blend the syntax hues toward the surface
+   text color so both light and dark palettes stay readable. */
+body {
+  --text-code: #f3f2f2 !important;
+  --text-code-variable: #f3f2f2 !important;
+  --text-code-operator: color-mix(in srgb, #b6afaf 80%, #221c1b) !important;
+  --text-code-comment: color-mix(in srgb, #b6afaf 80%, #221c1b) !important;
+  --text-code-keyword: color-mix(in srgb, #d1847a 75%, #f3f2f2) !important;
+  --text-code-section: color-mix(in srgb, #d1847a 75%, #f3f2f2) !important;
+  --text-code-link: color-mix(in srgb, #d1847a 75%, #f3f2f2) !important;
+  --text-code-bullet: color-mix(in srgb, #d1847a 75%, #f3f2f2) !important;
+  --text-code-title: color-mix(in srgb, #c7a36b 75%, #f3f2f2) !important;
+  --text-code-type: color-mix(in srgb, hsl(267deg, 83%, 75%) 36%, #f3f2f2) !important;
+  --text-code-string: color-mix(in srgb, hsl(105deg, 48%, 67%) 36%, #f3f2f2) !important;
+  --text-code-regexp: color-mix(in srgb, hsl(105deg, 48%, 67%) 36%, #f3f2f2) !important;
+  --text-code-addition: color-mix(in srgb, hsl(105deg, 48%, 67%) 36%, #f3f2f2) !important;
+  --text-code-number: color-mix(in srgb, hsl(40deg, 70%, 73%) 36%, #f3f2f2) !important;
+  --text-code-builtin: color-mix(in srgb, hsl(40deg, 70%, 73%) 36%, #f3f2f2) !important;
+  --text-code-decorator: color-mix(in srgb, hsl(40deg, 70%, 73%) 36%, #f3f2f2) !important;
+  --text-code-attribute: color-mix(in srgb, hsl(199deg, 66%, 64%) 36%, #f3f2f2) !important;
+  --text-code-property: color-mix(in srgb, hsl(199deg, 66%, 64%) 36%, #f3f2f2) !important;
+  --text-code-namespace: color-mix(in srgb, hsl(199deg, 66%, 64%) 36%, #f3f2f2) !important;
+  --text-code-tag: color-mix(in srgb, hsl(351deg, 74%, 68%) 36%, #f3f2f2) !important;
+  --text-code-error: color-mix(in srgb, hsl(351deg, 74%, 68%) 36%, #f3f2f2) !important;
+  --text-code-deletion: color-mix(in srgb, hsl(351deg, 74%, 68%) 36%, #f3f2f2) !important;
+  --text-code-escape: color-mix(in srgb, hsl(267deg, 83%, 75%) 36%, #f3f2f2) !important;
+}
+
+[class*="codeBlockLang"] {
+  color: color-mix(in srgb, hsl(105deg, 48%, 67%) 36%, #f3f2f2) !important;
+}

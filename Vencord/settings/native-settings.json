@@ -1,0 +1,11 @@
+{
+    "plugins": {},
+    "customCspRules": {
+        "winzoro.net": [
+            "connect-src",
+            "img-src",
+            "style-src",
+            "font-src"
+        ]
+    }
+}

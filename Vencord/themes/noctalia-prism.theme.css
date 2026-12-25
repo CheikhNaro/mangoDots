@@ -1,0 +1,776 @@
+/**
+ * @name Noctalia Prism
+ * @description A holographic glassmorphism theme for Noctalia Shell — spectral light through dark glass
+ * @author Noctalia / Antigravity
+ * @version 1.0.0
+ */
+
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║  NOCTALIA PRISM — Holographic Glass Interface                ║
+   ║  Inspired by: sci-fi HUDs, frosted glass, spectral light     ║
+   ║  NOT Material You. NOT System24. Something entirely new.     ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+
+/* ─── Google Font import ─────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+/* ─── Midnight base layer (structure only, colors overridden) ── */
+@import url('https://refact0r.github.io/midnight-discord/build/midnight.css');
+
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║  GLOBAL KEYFRAMES                                             ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+@keyframes prism-shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+@keyframes prism-glow-pulse {
+  0%, 100% { opacity: 0.6; }
+  50%       { opacity: 1.0; }
+}
+
+@keyframes prism-border-trace {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes prism-fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+
+
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║  BODY — Midnight config overrides                            ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+body {
+  --font: 'Inter'; /* Geometric sans — clean & modern */
+  --code-font: '';
+  font-weight: 400;
+
+  /* sizes */
+  --gap: 10px;
+  --divider-thickness: 2px;
+  --border-thickness: 1px;
+
+  /* animations */
+  --animations: on;
+  --list-item-transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --dms-icon-svg-transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  --border-hover-transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* top bar */
+  --top-bar-height: var(--gap);
+  --top-bar-button-position: titlebar;
+  --top-bar-title-position: off;
+  --subtle-top-bar-title: off;
+
+  /* window controls */
+  --custom-window-controls: on;
+  --window-control-size: 13px;
+
+  /* dms button */
+  --custom-dms-icon: custom;
+  --dms-icon-svg-url: url('data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjwhLS0gQ3JlYXRlZCB3aXRoIElua3NjYXBlIChodHRwOi8vd3d3Lmlua3NjYXBlLm9yZy8pIC0tPgoKPHN2ZwogICB3aWR0aD0iMjU2IgogICBoZWlnaHQ9IjI1NiIKICAgdmlld0JveD0iMCAwIDY3LjczMzMzNCA2Ny43MzMzMzQiCiAgIHZlcnNpb249IjEuMSIKICAgaWQ9InN2ZzEiCiAgIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIKICAgeG1sbnM6c3ZnPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPGRlZnMKICAgICBpZD0iZGVmczEiIC8+CiAgPGcKICAgICBpZD0iZzEiCiAgICAgdHJhbnNmb3JtPSJtYXRyaXgoMS4xMDEwODY5LDAsMCwxLjEwMTA4NjksLTMuNDIzODM0NywtMy40MjM0ODkzKSI+CiAgICA8ZwogICAgICAgaWQ9Imc1NSIKICAgICAgIHN0eWxlPSJmaWxsOiMwMDAwMDA7ZmlsbC1vcGFjaXR5OjEiCiAgICAgICB0cmFuc2Zvcm09Im1hdHJpeCg0LjIwNTU5MDUsMCwwLDQuMjA1NTkwNSwtMTQuNzg4ODk4LC0xODAuNDMzNjIpIj4KICAgICAgPHBhdGgKICAgICAgICAgaWQ9InBhdGg1NSIKICAgICAgICAgc3R5bGU9ImZpbGw6IzAwMDAwMDtmaWxsLW9wYWNpdHk6MTtzdHJva2U6bm9uZTtzdHJva2Utd2lkdGg6MTtzdHJva2UtbGluZWNhcDpyb3VuZDtzdHJva2UtbGluZWpvaW46cm91bmQ7c3Ryb2tlLW1pdGVybGltaXQ6OS4xO3N0cm9rZS1kYXNoYXJyYXk6bm9uZTtwYWludC1vcmRlcjpmaWxsIG1hcmtlcnMgc3Ryb2tlIgogICAgICAgICBkPSJtIDExLjY0NjQ4NCw0My42NDI1NzggYSA3LjMxNDEzNTYsNy4zMTQxMzU2IDAgMCAwIC03LjMxMjQ5OTYsNy4zMTI1IDcuMzE0MTM1Niw3LjMxNDEzNTYgMCAwIDAgNy4zMTI0OTk2LDcuMzE0NDUzIDcuMzE0MTM1Niw3LjMxNDEzNTYgMCAwIDAgNy4xNTgyMDQsLTUuODk4NDM3IDYuMjIwMzMwMiw2LjIyMDMzMDIgMCAwIDEgLTMuNDE2MDE2LDMuNDY0ODQ0IGMgMC4wMDE1LDAuMjc3NDA2IDAuMDAzOSwwLjUzMjU1IDAuMDAzOSwwLjcyNjU2MiAtMC43Mzk0NDUsMCAtMS4zNzU4MzUsLTAuMTAxODg2IC0xLjkyMTg3NSwtMC4yNzE0ODQgYSA2LjIyMDMzMDIsNi4yMDMzMDIgMCAwIDEgLTAuNDQxNDA2LDAuMDM1MTYgNi4yMjAzMzAyLDYuMjIwMzMwMiAwIDAgMSAtNi4yMjA3MDMyLC02LjIyMDcwMyA2LjIyMDMzMDIsNi4yMjAzMzAyIDAgMCAxIDYuMjIwNzAzMiwtNi4yMjA3MDMgNi4yMjAzMzAyLDYuMjIwMzMwMiAwIDAgMSAwLjU3NjE3MiwwLjAyNzM0IDcuMzE0MTM1Niw3LjMxNDEzNTYgMCAwIDAgLTEuOTU4OTg1LC0wLjI2OTUzMSB6IiAvPgogICAgPC9nPgogICAgPHBhdGgKICAgICAgIGlkPSJwYXRoNTYiCiAgICAgICBzdHlsZT0iZmlsbDojMDAwMDAwO2ZpbGwtb3BhY2l0eToxO3N0cm9rZTpub25lO3N0cm9rZS13aWR0aDoxLjM0NjA4O3N0cm9rZS1taXRlcmxpbWl0OjkuMTtwYWludC1vcmRlcjpmaWxsIG1hcmtlcnMgc3Ryb2tlIgogICAgICAgZD0ibSA0Mi42NjQ0NCwzMS4yOTE0NzQgYyAtMS44MDI4ODIsMi4wMjMxMDUgLTQuOTUwMTM5LDIuNDkyNjYxIC04LjUyNTQsMi41MDI4IC0yLjcxODE2LC0wLjAwNzcgLTUuNDUwNDc2LC0wLjEyODIyNyAtNy4yNjk1NiwtMS4zODk1NTEgLTEuODE2NTQyLDAuMzI0MTgyIC0yLjU3OTE1NywyLjM0NDAzMyAtMi40MTU4NjYsNC43MDI3NzcgMS4xNjQ2NDcsMTYuODIyOTY3IDExLjgxNjcyLDE1LjczNDY0NSAxMS45MTIxOTgsMTUuNzA3MTQ1IC03Ljc5MzM2NiwtMy44MDI0NDcgLTYuNTE2NDk4LC0xMC4wMDA0OCAtNi43NzI2MjIsLTExLjk3NTI5MyAwLjMyMDkyOCwzLjM0MjMzIDMuODk1OTI2LDEyLjg1Njc2NCAxNy4yMzU0OTQsMTIuODU2NzY0IDAsLTQuMDA5NjU1IDAuMDE5OTIsLTE0LjMxMTAzNSAtMS4yNzkwOCwtMTcuNDg3MDI0IC0wLjQwOTEyNCwtMS4yMzczMTIgLTEuNTI1MjYsLTQuNTQ2OTYzIC0yLjg4NTE2NCwtNC45MTc2MTggeiIgLz4KICAgIDxwYXRoCiAgICAgICBpZD0icGF0aDU3IgogICAgICAgc3R5bGU9ImZpbGw6IzAwMDAwMDtmaWxsLW9wYWNpdHk6MTtzdHJva2U6bm9uZTtzdHJva2Utd2lkdGg6My43NjU2NTtzdHJva2UtbWl0ZXJsaW1pdDo5LjE7cGFpbnQtb3JkZXI6ZmlsbCBtYXJrZXJzIHN0cm9rZSIKICAgICAgIGQ9Im0gMjAuOTkyMDEzLDE2LjA4NzAwNCBjIDAuNjA4OTQ0LDEuODY1NTQ1IDEuODM1MzM0LDMuNzA0MzE0IDMuNDgwMDg2LDQuNDAxNzQ1IC0wLjQ1ODc4MSwxLjM4MjgwNCAtMC40NjA4MzEsMy4wMjQ5NDkgLTAuNDYwODMxLDQuNzgzMTI2IDAsNC45Mjc4OTUgNC41MzM2OTgsOC45MTk0MTMgMTAuMTMwMzU5LDguOTM4NTU5IDUuNTk2NjY0LC0wLjAxOTEyIDEwLjEzMDM2NywtNC4wMTA2NjcgMTAuMTMwMzY3LC04LjkzODU1OSAwLC0xLjc1ODE3NyAtMC4wMDIxLC0zLjQwMDMyMiAtMC40NjA4MzMsLTQuNzgzMTI2IDEuNjQ0NzUzLC0wLjY5NzQzMSAyLjg3MTE0MiwtMi41MzYyIDMuNDgwMDg0LC00LjQwMTc0NSAtMS45ODc3NzYsLTAuMDMwNSAtNS4xNTA5MDgsMC43MDA3NTcgLTcuODUwMDQ3LDAuNzg2NTk1IC0xLjM1MTUzOSwtMC4zNTE4NDUgLTMuMDg2MTM3LC0wLjU0NTg2OCAtNS4yOTk1NzEsLTAuNTQ4MjMzIC0yLjIxMzQzMSwwLjAwMjQgLTMuOTQ4MDI3LDAuMTk2MzY3IC01LjI5OTU2OCwwLjU0ODIzMyAtMi42OTkxMzUsLTAuMDg1ODQgLTUuODYyMjY2LC0wLjgxNzE4NyAtNy44NTAwNDYsLTAuNzg2NTk1IHogbSA2Ljc3NzQxOSw0LjY0ODA1MyBjIDAuNTU1NDcsLTAuMDEzODMgMS4yOTk3NzksMC4wNjIwNCAyLjMwNDE2MSwwLjI0NjMxOSAwLjY3MjE5OCwwLjEyMzMwMiAxLjUyMzUzNiwwLjQ1MjQwMiAyLjAzNDAxOSwwLjc1NDgxMyAwLjk1MDgwNywwLjU2MzI2NCAxLjA3MzU5NSwxLjIwNzY5NyAyLjAzNDAxNSwxLjIwNzY5NyAwLjk2MDQyLDAgMS4wODMyMDcsLTAuNjQ0NDMzIDIuMDM0MDE4LC0xLjIwNzY5NyAwLjUxMDQ4MywtMC4zMDI0MTggMS4zNjE4MjIsLTAuNjMxNTExIDIuMDM0MDIxLC0wLjc1NDgxMyA0LjU5MTQ1OSwtMC44NDIzMjggMy44MjE3MzIsMC41MjM5NjIgMy44MjE3MzIsMi44MzY1MDUgMCwyLjM4NzEzMiAtMS45MzUxNTUsNC4zMjIyOSAtNC4zMjIyOTEsNC4zMjIyOSAtMC43NjI5NSwtMC4wMDM3IC0xLjUxMTMzMiwtMC4yMDkzNCAtMi4xNjkwOTEsLTAuNTk1OTA1IC0wLjAxNTQ2LDAuMDMzNzUgLTAuMDI4ODcsMC4wNjQ4NCAtMC4wNDc2OCwwLjA5NTM1IGwgLTAuOTY5MzM4LDEuNTczMTg5IGMgLTAuMTA1MjM5LDAuMTcxMjIyIC0wLjI0Mzc5NywwLjI1NzQ2NyAtMC4zODEzNzgsMC4yNTQyNTEgLTAuMTM3NTgsMC4wMDMxIC0wLjI3NjEzOSwtMC4wODMwMyAtMC4zODEzNzgsLTAuMjU0MjUxIGwgLTAuOTY5MzM4LC0xLjU3MzE4OSBjIC0wLjAxODcxLC0wLjAzMDUgLTAuMDMyMTIsLTAuMDYxNTkgLTAuMDQ3NjgsLTAuMDk1MzUgLTAuNjU3NzYzLDAuMzg2NTg1IC0xLjQwNjE0MiwwLjU5MjE4OCAtMi4xNjkwOTEsMC41OTU5MDUgLTIuMzg3MTM3LDAgLTQuMzIyMjksLTEuOTM1MTU4IC00LjMyMjI5LC00LjMyMjI5IDAsLTEuODA2NjczIC0wLjQ2NjI3MSwtMy4wMzMxNzMgMS41MTc1NjksLTMuMDgyODE0IHoiIC8+CiAgICA8cGF0aAogICAgICAgaWQ9InBhdGg1OCIKICAgICAgIHN0eWxlPSJmaWxsOm5vbmU7c3Ryb2tlOiMwMDAwMDA7c3Ryb2tlLXdpZHRoOjEuMjIwNTI7c3Ryb2tlLWxpbmVjYXA6cm91bmQ7c3Ryb2tlLW1pdGVybGltaXQ6OS4xO3N0cm9rZS1kYXNoYXJyYXk6bm9uZTtzdHJva2Utb3BhY2l0eToxO3BhaW50LW9yZGVyOmZpbGwgbWFya2VycyBzdHJva2UiCiAgICAgICBkPSJNIDMyLjMwNDIsMjUuMzAwNTk2IEEgMS45OTE0NDM4LDEuOTkxNDQzOCAwIDAgMSAzMC41Nzk1NTksMjYuMjk2MzIgMS45OTE0NDM4LDEuOTkxNDQzOCAwIDAgMSAyOC44NTQ5MTgsMjUuMzAwNTk2IiAvPgogICAgPHBhdGgKICAgICAgIGlkPSJwYXRoNTkiCiAgICAgICBzdHlsZT0iZmlsbDpub25lO3N0cm9rZTojMDAwMDAwO3N0cm9rZS13aWR0aDoxLjIyMDUyO3N0cm9rZS1saW5lY2FwOnJvdW5kO3N0cm9rZS1taXRlcmxpbWl0OjkuMTtzdHJva2UtZGFzaGFycmF5Om5vbmU7c3Ryb2tlLW9wYWNpdHk6MTtwYWludC1vcmRlcjpmaWxsIG1hcmtlcnMgc3Ryb2tlIgogICAgICAgZD0iTSAzOS40MjgzMzQsMjUuMzAwNTk2IEEgMS45OTE0NDM4LDEuOTkxNDQzOCAwIDAgMSAzNy43MDM2OTYsMjYuMjk2MzIgMS45OTE0NDM4LDEuOTkxNDQzOCAwIDAgMSAzNS45NzkwNTMsMjUuMzAwNTk2IiAvPgogIDwvZz4KPC9zdmc+');
+  --dms-icon-svg-size: 90%;
+  --dms-icon-color-before: var(--icon-subtle);
+  --dms-icon-color-after: var(--white);
+  --custom-dms-background: off;
+  --dms-background-image-url: url('');
+  --dms-background-image-size: cover;
+  --dms-background-color: linear-gradient(135deg, var(--prism-primary-glow), var(--prism-secondary-glow));
+
+  /* background */
+  --background-image: off;
+  --background-image-url: url('');
+
+  /* transparency/blur — Prism uses subtle blur on panels */
+  --transparency-tweaks: on;
+  --remove-bg-layer: off;
+  --panel-blur: on;
+  --blur-amount: 18px;
+  --bg-floating: var(--bg-3);
+
+  /* chatbar */
+  --custom-chatbar: separated;
+  --chatbar-height: 52px;
+
+  /* misc */
+  --small-user-panel: off;
+}
+
+
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║  PRISM — Custom Design Tokens                                ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+:root {
+  /* ─── Prism spectral glow helpers ──────────────────────────── */
+  --prism-primary-glow:   #d1847a40;
+  --prism-secondary-glow: #c7a36b30;
+  --prism-tertiary-glow:  #b9c27025;
+
+  /* ─── Glass surface helpers ─────────────────────────────────── */
+  --prism-glass-light:   #3c2c2aCC;
+  --prism-glass-medium:  #2f2422B0;
+  --prism-glass-dark:    #29201fA0;
+
+  /* ─── Fine border tokens ────────────────────────────────────── */
+  --prism-border-glow:   #d1847a30;
+  --prism-border-subtle: #79636050;
+
+  /* ─── Shimmer gradient (for animated elements) ──────────────── */
+  --prism-shimmer: linear-gradient(
+    90deg,
+    transparent 0%,
+    #d1847a20 40%,
+    #b9c27018 60%,
+    transparent 100%
+  );
+
+  /* ─── Midnight color variables (used by the framework) ─────── */
+  --colors: on;
+
+  /* Text */
+  --text-0: #231b1a;
+  --text-1: #f3f2f2;
+  --text-2: #f3f2f2;
+  --text-3: #b6afaf;
+  --text-4: #736463;
+  --text-5: #796360;
+
+  /* Backgrounds — slightly more transparent than Midnight for glass effect */
+  --bg-1: #110e0d;
+  --bg-2: #29201f;
+  --bg-3: #2f2422;
+  --bg-4: #231b1a;
+
+  --hover:         #f3f2f212;
+  --active:        #493431;
+  --active-2:      #231b1a;
+  --message-hover: #30232135;
+
+  /* Accent — Matugen primary drives the Prism glow */
+  --accent-1: #d1847a;
+  --accent-2: #772b21;
+  --accent-3: #c7a36b;
+  --accent-4: #ebe7e0;
+  --accent-5: #c7a36b;
+  --accent-new: #b94d40;
+
+  /* Mention / Reply */
+  --mention:       linear-gradient(to right, color-mix(in hsl, #772b21, transparent 88%) 40%, transparent);
+  --mention-hover: linear-gradient(to right, color-mix(in hsl, #772b21, transparent 94%) 40%, transparent);
+  --reply:         linear-gradient(to right, color-mix(in hsl, #585e21, transparent 88%) 40%, transparent);
+  --reply-hover:   linear-gradient(to right, color-mix(in hsl, #585e21, transparent 94%) 40%, transparent);
+
+  /* Status */
+  --online:    var(--green-2);
+  --dnd:       var(--red-2);
+  --idle:      var(--yellow-2);
+  --streaming: var(--purple-2);
+  --offline:   var(--text-4);
+
+  /* Borders — Prism uses a thin glowing border style */
+  --border-light: var(--prism-border-subtle);
+  --border:       var(--prism-border-glow);
+  --border-hover: var(--accent-1);
+  --button-border: #73646325;
+
+  /* Base color scales from Matugen */
+  --red-1: hsl(351deg, 74%, 78%);
+  --red-2: hsl(351deg, 74%, 73%);
+  --red-3: hsl(351deg, 74%, 73%);
+  --red-4: hsl(351deg, 74%, 68%);
+  --red-5: hsl(351deg, 74%, 63%);
+
+  --green-1: hsl(105deg, 48%, 77%);
+  --green-2: hsl(105deg, 48%, 72%);
+  --green-3: hsl(105deg, 48%, 72%);
+  --green-4: hsl(105deg, 48%, 67%);
+  --green-5: hsl(105deg, 48%, 62%);
+
+  --blue-1: hsl(199deg, 66%, 74%);
+  --blue-2: hsl(199deg, 66%, 69%);
+  --blue-3: hsl(199deg, 66%, 69%);
+  --blue-4: hsl(199deg, 66%, 64%);
+  --blue-5: hsl(199deg, 66%, 59%);
+
+  --yellow-1: hsl(40deg, 70%, 83%);
+  --yellow-2: hsl(40deg, 70%, 78%);
+  --yellow-3: hsl(40deg, 70%, 78%);
+  --yellow-4: hsl(40deg, 70%, 73%);
+  --yellow-5: hsl(40deg, 70%, 68%);
+
+  --purple-1: hsl(267deg, 83%, 85%);
+  --purple-2: hsl(267deg, 83%, 80%);
+  --purple-3: hsl(267deg, 83%, 80%);
+  --purple-4: hsl(267deg, 83%, 75%);
+  --purple-5: hsl(267deg, 83%, 70%);
+}
+
+
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║  PRISM — Frosted Glass Panel System                          ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+
+/* ─── Server list: deep glass pill ─────────────────────────────── */
+[class*="guilds"] {
+  background: color-mix(in srgb, var(--bg-1) 85%, transparent) !important;
+  backdrop-filter: blur(20px) saturate(1.2) !important;
+  border-right: 1px solid var(--prism-border-subtle) !important;
+}
+
+/* Server icon glow on hover */
+[class*="guildsnav"] [class*="wrapper"]:hover [class*="childWrapper"] {
+  box-shadow: 0 0 16px var(--prism-primary-glow) !important;
+  transition: box-shadow 0.3s ease !important;
+}
+
+/* ─── Channel sidebar ───────────────────────────────────────────── */
+[class*="sidebar"] {
+  background: color-mix(in srgb, var(--bg-2) 80%, transparent) !important;
+  backdrop-filter: blur(16px) saturate(1.15) !important;
+  border-right: 1px solid var(--prism-border-subtle) !important;
+}
+
+/* ─── Main content area ─────────────────────────────────────────── */
+[class*="content"] {
+  background: color-mix(in srgb, var(--bg-4) 90%, transparent) !important;
+}
+
+/* ─── Channel active state — prism glow pill ────────────────────── */
+[class*="containerDefault"][class*="modeSelected"],
+[class*="containerDefault"][aria-selected="true"] {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--accent-1) 18%, transparent),
+    color-mix(in srgb, var(--accent-3) 10%, transparent)
+  ) !important;
+  box-shadow: inset 0 0 0 1px var(--prism-border-glow) !important;
+}
+
+/* Channel hover — shimmer left edge */
+[class*="containerDefault"]:hover::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 20%;
+  height: 60%;
+  width: 2px;
+  background: var(--accent-1);
+  border-radius: 0 2px 2px 0;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+[class*="containerDefault"] {
+  position: relative;
+  border-radius: 8px !important;
+  transition: background 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+/* ─── Messages — very subtle glass rows ─────────────────────────── */
+[class*="message"]:hover {
+  background: linear-gradient(
+    90deg,
+    var(--prism-primary-glow),
+    transparent 60%
+  ) !important;
+}
+
+[class*="messageContent"] {
+  color: var(--text-3) !important;
+  font-size: 0.9375rem !important;
+  letter-spacing: 0.01em !important;
+  line-height: 1.55 !important;
+}
+
+[class*="messageContent"] [class*="highlight"] {
+  color: var(--text-2) !important;
+}
+
+/* ─── Chatbar — pill glass ──────────────────────────────────────── */
+[class*="channelTextArea"] {
+  border-radius: 14px !important;
+  background: color-mix(in srgb, var(--bg-2) 75%, transparent) !important;
+  backdrop-filter: blur(14px) !important;
+  border: 1px solid var(--prism-border-glow) !important;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+[class*="channelTextArea"]:focus-within {
+  border-color: var(--accent-1) !important;
+  box-shadow: 0 0 0 2px var(--prism-primary-glow),
+              0 4px 24px color-mix(in srgb, var(--accent-1) 12%, transparent) !important;
+}
+
+/* ─── Member list ───────────────────────────────────────────────── */
+[class*="membersWrap"] {
+  background: color-mix(in srgb, var(--bg-2) 78%, transparent) !important;
+  backdrop-filter: blur(14px) !important;
+  border-left: 1px solid var(--prism-border-subtle) !important;
+}
+
+/* ─── Floating panels (popovers, modals overlay) ────────────────── */
+[class*="popout"],
+[class*="layer"],
+[class*="modal"] {
+  border-radius: 16px !important;
+}
+
+[class*="modal"] > *,
+[class*="modalRoot"] {
+  background: color-mix(in srgb, var(--bg-3) 88%, transparent) !important;
+  backdrop-filter: blur(24px) saturate(1.3) !important;
+  border: 1px solid var(--prism-border-glow) !important;
+  border-radius: 16px !important;
+}
+
+
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║  PRISM — Typography & Section Headers                        ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+
+/* Channel category headers — engraved look */
+[class*="containerDefault"][class*="wrapper"][class*="category"],
+[class*="categoryContainer"] {
+  opacity: 0.75;
+  letter-spacing: 0.08em !important;
+  font-size: 0.68rem !important;
+  text-transform: uppercase !important;
+  font-weight: 600 !important;
+}
+
+/* ─── Server name header ─────────────────────────────────────────  */
+[class*="name"][class*="headerText"] {
+  background: linear-gradient(
+    90deg,
+    var(--text-1) 0%,
+    var(--accent-1) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 600 !important;
+}
+
+/* Timestamps */
+[class*="timestamp"],
+[class*="timestampInline"],
+[class*="timestamp"] time {
+  color: var(--text-5) !important;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.02em;
+}
+
+/* Forum/Thread titles */
+[class*="postTitleText"],
+[class*="postTitleText"] [class*="highlight"] {
+  color: var(--text-2) !important;
+}
+
+/* Slowmode text */
+[class*="cooldownText"] {
+  color: var(--text-4) !important;
+}
+
+/* Slate editor nodes */
+[data-slate-node="element"],
+[data-slate-node="text"],
+[data-slate-string="true"] {
+  color: var(--text-3) !important;
+}
+
+
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║  PRISM — Buttons & Interactive Elements                      ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+
+/* ─── Primary buttons — gradient glass ──────────────────────────── */
+[class*="button"][class*="lookFilled"][class*="colorBrand"] {
+  background: linear-gradient(
+    135deg,
+    var(--accent-1) 0%,
+    color-mix(in srgb, var(--accent-3) 60%, var(--accent-1)) 100%
+  ) !important;
+  border: none !important;
+  box-shadow: 0 2px 12px var(--prism-primary-glow) !important;
+  transition: box-shadow 0.25s ease, transform 0.15s ease !important;
+}
+
+[class*="button"][class*="lookFilled"][class*="colorBrand"]:hover {
+  box-shadow: 0 4px 20px color-mix(in srgb, var(--accent-1) 40%, transparent) !important;
+  transform: translateY(-1px) !important;
+}
+
+[class*="button"][class*="lookFilled"][class*="colorBrand"]:active {
+  transform: translateY(0) !important;
+  box-shadow: 0 1px 6px var(--prism-primary-glow) !important;
+}
+
+/* ─── Ghost/Outlined buttons ─────────────────────────────────────── */
+[class*="button"][class*="lookOutlined"] {
+  border-color: var(--prism-border-glow) !important;
+  transition: border-color 0.2s, background 0.2s !important;
+}
+
+[class*="button"][class*="lookOutlined"]:hover {
+  background: var(--prism-primary-glow) !important;
+  border-color: var(--accent-1) !important;
+}
+
+/* ─── Icon buttons (toolbar) ─────────────────────────────────────── */
+[class*="iconWrapper"]:hover,
+[class*="button"][class*="lookBlankSlate"]:hover {
+  background: var(--prism-primary-glow) !important;
+  border-radius: 8px !important;
+}
+
+
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║  PRISM — Input Fields                                        ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+[class*="inputWrapper"],
+[class*="input"][class*="inputDefault"] {
+  background: color-mix(in srgb, var(--bg-1) 80%, transparent) !important;
+  border: 1px solid var(--prism-border-subtle) !important;
+  border-radius: 10px !important;
+  transition: border-color 0.2s, box-shadow 0.2s !important;
+}
+
+[class*="inputWrapper"]:focus-within,
+[class*="input"][class*="inputDefault"]:focus {
+  border-color: var(--accent-1) !important;
+  box-shadow: 0 0 0 2px var(--prism-primary-glow) !important;
+}
+
+
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║  PRISM — Cards & Embeds                                      ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+[class*="card"],
+[class*="cardPrimary"],
+[class*="embed"] {
+  background: color-mix(in srgb, var(--bg-2) 70%, transparent) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid var(--prism-border-subtle) !important;
+  border-radius: 12px !important;
+  transition: border-color 0.25s, box-shadow 0.25s !important;
+}
+
+[class*="card"]:hover,
+[class*="embed"]:hover {
+  border-color: var(--prism-border-glow) !important;
+  box-shadow: 0 0 12px var(--prism-primary-glow) !important;
+}
+
+/* Embed accent bar */
+[class*="embedColorPill"] {
+  background: linear-gradient(
+    180deg,
+    var(--accent-1),
+    var(--accent-3)
+  ) !important;
+}
+
+
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║  PRISM — Dividers                                            ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+[class*="divider"]:not([class*="isUnread"]) {
+  border-color: var(--prism-border-subtle) !important;
+}
+
+[class*="unreadBar"],
+[class*="unreadMentionsBar"] {
+  background: linear-gradient(
+    90deg,
+    var(--accent-1),
+    var(--accent-3)
+  ) !important;
+  border: none !important;
+  border-radius: 2px !important;
+  box-shadow: 0 0 8px var(--prism-primary-glow) !important;
+}
+
+[class*="unreadBar"] [class*="text"],
+[class*="unreadMentionsBar"] [class*="text"] {
+  color: var(--text-0) !important;
+  font-weight: 600 !important;
+}
+
+[class*="unreadTop"],
+[class*="unreadBottom"],
+[class*="unreadMentionsIndicator"] {
+  background-color: transparent !important;
+}
+
+
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║  PRISM — Profile & Avatar Enhancements                       ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+
+/* Avatar ring on hover */
+[class*="avatarWrapper"]:hover [class*="avatar"] {
+  box-shadow: 0 0 0 2px var(--accent-1),
+              0 0 12px var(--prism-primary-glow) !important;
+  transition: box-shadow 0.25s ease !important;
+}
+
+/* Profile banners */
+[class*="bannerButton"],
+[class*="bannerColor"] {
+  color: var(--text-1) !important;
+}
+
+/* User status indicator */
+[class*="userPanelInner"] {
+  background: color-mix(in srgb, var(--bg-2) 60%, transparent) !important;
+  backdrop-filter: blur(12px) !important;
+  border-top: 1px solid var(--prism-border-subtle) !important;
+}
+
+
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║  PRISM — Scrollbars                                          ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+::-webkit-scrollbar {
+  width: 4px !important;
+  height: 4px !important;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--prism-border-glow) !important;
+  border-radius: 99px !important;
+  transition: background 0.2s !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-1) !important;
+}
+
+
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║  PRISM — Mentions & Reactions                                ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+[class*="reaction"] {
+  background: color-mix(in srgb, var(--bg-2) 60%, transparent) !important;
+  border: 1px solid var(--prism-border-subtle) !important;
+  border-radius: 8px !important;
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s !important;
+}
+
+[class*="reaction"]:hover,
+[class*="reaction"][class*="reactionSelected"] {
+  background: var(--prism-primary-glow) !important;
+  border-color: var(--accent-1) !important;
+  box-shadow: 0 0 8px var(--prism-primary-glow) !important;
+}
+
+
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║  PRISM — Form Controls (Checkbox / Radio)                   ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+[class*="checkboxIndicator"] {
+  background-color: transparent !important;
+  border-color: var(--prism-border-glow) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+[class*="checkboxOption"]:hover [class*="checkboxIndicator"] {
+  background-color: var(--prism-primary-glow) !important;
+  border-color: var(--accent-1) !important;
+}
+
+[class*="checkboxOption"][data-selected] [class*="checkboxIndicator"],
+[class*="checkboxOption"][data-selected="true"] [class*="checkboxIndicator"] {
+  background-color: transparent !important;
+  border-color: var(--accent-1) !important;
+  box-shadow: 0 0 6px var(--prism-primary-glow) !important;
+}
+
+[class*="checkboxOption"][data-selected="true"] [class*="checkStroke"],
+[class*="checkboxOption"][data-selected="true"] [class*="dot"] {
+  color: var(--accent-1) !important;
+}
+
+[class*="outerRadioBase"] {
+  fill: var(--bg-1) !important;
+  stroke: var(--prism-border-glow) !important;
+  stroke-width: 1.5px;
+  transition: stroke 0.2s ease;
+}
+
+[class*="outerRadioFill"] {
+  fill: var(--bg-1) !important;
+  stroke: var(--accent-1) !important;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+[class*="innerDotRadio"] {
+  fill: var(--accent-1) !important;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+[class*="radioSelection"][data-selected="true"] [class*="outerRadioFill"],
+[class*="radioSelection"][data-selected="true"] [class*="innerDotRadio"],
+[class*="radioSelection"][aria-checked="true"] [class*="outerRadioFill"],
+[class*="radioSelection"][aria-checked="true"] [class*="innerDotRadio"],
+[class*="parentSelected"] [class*="outerRadioFill"],
+[class*="parentSelected"] [class*="innerDotRadio"] {
+  opacity: 1 !important;
+}
+
+[class*="outerRadioBase"]:hover {
+  stroke: var(--accent-1) !important;
+}
+
+
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║  PRISM — Badges & Expressive Labels                         ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+[class*="eyebrow"][class*="badge"][class*="expressive"] {
+  color: var(--accent-1) !important;
+  background-color: var(--prism-primary-glow) !important;
+  border: 1px solid var(--prism-border-glow) !important;
+  border-radius: 6px !important;
+}
+
+
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║  PRISM — Search Bar                                          ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+[class*="searchBar"] {
+  background: color-mix(in srgb, var(--bg-1) 75%, transparent) !important;
+  border: 1px solid var(--prism-border-subtle) !important;
+  border-radius: 10px !important;
+  transition: border-color 0.2s, box-shadow 0.2s !important;
+}
+
+[class*="searchBar"]:focus-within {
+  border-color: var(--accent-1) !important;
+  box-shadow: 0 0 0 2px var(--prism-primary-glow) !important;
+}
+
+
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║  PRISM — Context Menus & Tooltips                            ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+[class*="menu"],
+[class*="contextMenu"] {
+  background: color-mix(in srgb, var(--bg-3) 90%, transparent) !important;
+  backdrop-filter: blur(20px) saturate(1.2) !important;
+  border: 1px solid var(--prism-border-glow) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4),
+              0 0 0 0.5px var(--prism-border-subtle) !important;
+}
+
+[class*="item"][class*="focused"],
+[class*="item"]:hover {
+  background: linear-gradient(
+    90deg,
+    var(--prism-primary-glow),
+    var(--prism-secondary-glow)
+  ) !important;
+  border-radius: 8px !important;
+}
+
+[class*="tooltip"] {
+  background: color-mix(in srgb, var(--bg-1) 92%, transparent) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid var(--prism-border-subtle) !important;
+  border-radius: 8px !important;
+  font-size: 0.8125rem !important;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3) !important;
+}
+
+
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║  PRISM — DMs Home icon (Prevent scaling)                     ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+[class*="guildsnav"] [class*="wrapper"][data-list-item-id='guildsnav___home']:hover > [class*="childWrapper"]::before,
+[class*="guildsnav"] [class*="wrapper"][data-list-item-id='guildsnav___home'][class*="selected"] > [class*="childWrapper"]::before {
+  transform: rotate(-360deg) scale(1) !important;
+}
+
+
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║  PRISM — Polls                                               ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+[class*="pollContainer_"] [class*="selected__"] [class*="radioForeground_"] {
+  fill: var(--accent-1) !important;
+}
+
+[class*="pollContainer_"] [class*="selected__"] {
+  border: 2px solid var(--accent-1) !important;
+  box-shadow: 0 0 8px var(--prism-primary-glow) !important;
+}
+
+[class*="votedStyles_"] [class*="votePercentageBar_"] {
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-3)) !important;
+  opacity: 0.5;
+}
+
+[class*="pollContainer_"] [class*="answerSelectionIcon_"] circle {
+  fill: var(--accent-1) !important;
+}
+
+[class*="pollContainer_"] [class*="votedStyles_"] [class*="answerSelectionIcon_"] path {
+  fill: var(--bg-1) !important;
+}
+
+[class*="pollContainer_"] [class*="answer__"]:not([class*="votedStyles_"]) [class*="answerSelectionIcon_"] path {
+  fill: var(--accent-1) !important;
+}
+
+[class*="pollContainer_"] [class*="votesData_"] {
+  color: var(--text-2) !important;
+}
+
+[class*="pollContainer_"] [class*="votedStyles_"] [class*="answerInner_"] {
+  border: 2px solid var(--active) !important;
+}
+
+
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║  PRISM — Invite Button                                       ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+[class*="inviteButton_"] svg path,
+[class*="actionIcon_"] path[d^="M14.5 8a3 3 0"] {
+  fill: var(--accent-1) !important;
+}
+
+[class*="inviteButton_"]:hover svg path {
+  fill: var(--accent-4) !important;
+}
+
+/* Channel mentions */
+.channelMention:hover {
+  color: var(--text-1) !important;
+}
+
+
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║  PRISM — Messages shimmer animation on new messages          ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+[class*="messageListItem"] {
+  animation: prism-fade-up 0.3s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* Disable animation for already loaded messages */
+[class*="messageListItem"]:not([class*="jumpTarget"]) {
+  animation: none;
+}
+
+[class*="messageListItem"][class*="jumpTarget"] {
+  animation: prism-fade-up 0.35s cubic-bezier(0.4, 0, 0.2, 1) both;
+}

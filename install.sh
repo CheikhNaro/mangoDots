@@ -29,7 +29,7 @@ sed "s|\$HOME|$HOME|g" "$here/matugen/config.toml" > "$matugen_target/config.tom
 chmod +x "$matugen_target/scripts/"*.sh 2>/dev/null || true
 
 # Install app configs used by keybindings in mango/modules/binds.conf
-for app in rofi kitty foot yazi luciole snappy-switcher swaync quickpaper telegram-desktop spicetify swayosd; do
+for app in rofi kitty foot yazi luciole snappy-switcher swaync quickpaper telegram-desktop spicetify swayosd cava btop fastfetch prism-lock Vencord; do
     src="$here/$app"
     [ -d "$src" ] || continue
     target="$HOME/.config/$app"
@@ -43,7 +43,16 @@ for app in rofi kitty foot yazi luciole snappy-switcher swaync quickpaper telegr
     for f in "$target/config-xpui.ini" "$target/config.toml"; do
         [ -f "$f" ] && sed -i "s|\$HOME|$HOME|g" "$f"
     done
-    chmod +x "$target/scripts/"*.sh 2>/dev/null || true
+    chmod +x "$target/scripts/"*.sh "$target/"*.sh 2>/dev/null || true
+done
+
+# Theme-only apps: copy themes/ into the existing config directory (do not replace the whole config)
+for app in zapfast zed; do
+    src="$here/$app/themes"
+    [ -d "$src" ] || continue
+    target="$HOME/.config/$app/themes"
+    mkdir -p "$target"
+    cp -a "$src/." "$target/"
 done
 
 # Install bundled shell layout/templates (theming is handled by matugen)
@@ -54,10 +63,10 @@ sed "s|\$HOME|$HOME|g" "$here/noctalia/theme.toml" > "$noctalia_target/theme.tom
 echo "Installed mangoDots to $mango_target"
 echo "Installed matugen config to $matugen_target"
 echo "Installed shell config to $noctalia_target"
-echo "Installed app configs (rofi, kitty, foot, yazi, luciole, snappy-switcher, swaync, quickpaper, telegram-desktop, spicetify, swayosd) to $HOME/.config"
+echo "Installed app configs (rofi, kitty, foot, yazi, luciole, snappy-switcher, swaync, quickpaper, telegram-desktop, spicetify, swayosd, cava, btop, fastfetch, prism-lock, Vencord) to $HOME/.config"
 echo "Requirements: patched MangoWM (https://github.com/CheikhNaro/mangoWM),"
 echo "  matugen, awww (+ awwwStart helper), jq, python3/PyGObject/Cairo/Pillow,"
 echo "  rofi + rofiDots, wl-clipboard, clipse, swayidle, wlr-randr, prism-lock,"
 echo "  SwayOSD/PipeWire, waybar, snappy-switcher, libnotify, grim, wtype,"
 echo "  gnome-keyring, dbus, xdg-desktop-portal(-gtk), xhost/xrdb, kitty, yazi,"
-echo "  nautilus, quickshell/quickpaper/quickSoundWave. See README.md."
+echo "  nautilus, quickshell/quickpaper/quickSoundWave, cava, btop, fastfetch, zapfast, zed. See README.md."
