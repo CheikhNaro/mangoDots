@@ -186,6 +186,7 @@ luciole/                     # File manager (Super + E)
 snappy-switcher/             # Alt + Tab window switcher
 swaync/                      # Notification center (Super + N)
 quickpaper/                  # Wallpaper picker (Super + W / Super + Shift + W)
+quickSoundWave/              # Audio-reactive bottom wave visualizer (config + source, autostart)
 telegram-desktop/            # Telegram themes (Super + T)
 spicetify/                   # Spotify theme (Super + S)
 swayosd/                     # Volume/brightness OSD (media keys)
@@ -199,7 +200,6 @@ zed/                         # Zed editor themes only (themes/)
 
 # Installed separately from their own repositories (required by binds.conf & autostart.conf):
 quickpaper                   # ~/.local/bin/quickpaper (Super + W, from quickWidgets/quickPaper)
-quickSoundWave/              # ~/.config/quickSoundWave (audio-reactive bottom wave, autostart)
 quickshell/                  # Optional QML runtime used by quickWidgets
 
 ```
@@ -219,7 +219,7 @@ chmod +x install.sh
 ./install.sh
 ```
 
-The script backs up any existing targeted directories (to `*.bak.<timestamp>`), copies the MangoWM configuration into `$HOME/.config/mango`, installs the matugen `config.toml` (expanding `$HOME`), `templates/` and `scripts/`, installs the bundled app configs (`rofi`, `kitty`, `foot`, `yazi`, `luciole`, `snappy-switcher`, `swaync`, `quickpaper`, `telegram-desktop`, `spicetify`, `swayosd`, `cava`, `btop`, `fastfetch`, `prism-lock`, `Vencord`) into `$HOME/.config/` and copies the theme-only directories (`zapfast/themes`, `zed/themes`) without overwriting the rest of those configs, and makes all scripts executable. Paths stored as `$HOME/...` in `matugen/config.toml`, `spicetify/config-xpui.ini`, `swayosd/config.toml` and `prism-lock/config.toml` are expanded at install time.
+The script backs up any existing targeted directories (to `*.bak.<timestamp>`), copies the MangoWM configuration into `$HOME/.config/mango`, installs the matugen `config.toml` (expanding `$HOME`), `templates/` and `scripts/`, installs the bundled app configs (`rofi`, `kitty`, `foot`, `yazi`, `luciole`, `snappy-switcher`, `swaync`, `quickpaper`, `quickSoundWave`, `telegram-desktop`, `spicetify`, `swayosd`, `cava`, `btop`, `fastfetch`, `prism-lock`, `Vencord`) into `$HOME/.config/` and copies the theme-only directories (`zapfast/themes`, `zed/themes`) without overwriting the rest of those configs, and makes all scripts executable. Paths stored as `$HOME/...` in `matugen/config.toml`, `spicetify/config-xpui.ini`, `swayosd/config.toml` and `prism-lock/config.toml` are expanded at install time.
 
 ### Manual Install
 
@@ -235,8 +235,8 @@ cp -a matugen/templates matugen/scripts "$HOME/.config/matugen/"
 sed "s|\$HOME|$HOME|g" matugen/config.toml > "$HOME/.config/matugen/config.toml"
 chmod +x "$HOME/.config/matugen/scripts/"*.sh
 
-# App configs (rofi, kitty, foot, yazi, luciole, snappy-switcher, swaync, quickpaper, telegram-desktop, spicetify, swayosd, cava, btop, fastfetch, prism-lock, Vencord)
-for app in rofi kitty foot yazi luciole snappy-switcher swaync quickpaper telegram-desktop spicetify swayosd cava btop fastfetch prism-lock Vencord; do
+# App configs (rofi, kitty, foot, yazi, luciole, snappy-switcher, swaync, quickpaper, quickSoundWave, telegram-desktop, spicetify, swayosd, cava, btop, fastfetch, prism-lock, Vencord)
+for app in rofi kitty foot yazi luciole snappy-switcher swaync quickpaper quickSoundWave telegram-desktop spicetify swayosd cava btop fastfetch prism-lock Vencord; do
   cp -a "$app" "$HOME/.config/$app"
 done
 chmod +x "$HOME/.config/rofi/scripts/"*.sh "$HOME/.config/rofi/scripts/"*.py

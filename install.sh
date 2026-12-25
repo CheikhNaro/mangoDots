@@ -29,7 +29,7 @@ sed "s|\$HOME|$HOME|g" "$here/matugen/config.toml" > "$matugen_target/config.tom
 chmod +x "$matugen_target/scripts/"*.sh 2>/dev/null || true
 
 # Install app configs used by keybindings in mango/modules/binds.conf
-for app in rofi kitty foot yazi luciole snappy-switcher swaync quickpaper telegram-desktop spicetify swayosd cava btop fastfetch prism-lock Vencord; do
+for app in rofi kitty foot yazi luciole snappy-switcher swaync quickpaper quickSoundWave telegram-desktop spicetify swayosd cava btop fastfetch prism-lock Vencord; do
     src="$here/$app"
     [ -d "$src" ] || continue
     target="$HOME/.config/$app"
@@ -63,7 +63,7 @@ sed "s|\$HOME|$HOME|g" "$here/noctalia/theme.toml" > "$noctalia_target/theme.tom
 echo "Installed mangoDots to $mango_target"
 echo "Installed matugen config to $matugen_target"
 echo "Installed shell config to $noctalia_target"
-echo "Installed app configs (rofi, kitty, foot, yazi, luciole, snappy-switcher, swaync, quickpaper, telegram-desktop, spicetify, swayosd, cava, btop, fastfetch, prism-lock, Vencord) to $HOME/.config"
+echo "Installed app configs (rofi, kitty, foot, yazi, luciole, snappy-switcher, swaync, quickpaper, quickSoundWave, telegram-desktop, spicetify, swayosd, cava, btop, fastfetch, prism-lock, Vencord) to $HOME/.config"
 echo "Requirements: patched MangoWM (https://github.com/CheikhNaro/mangoWM),"
 echo "  matugen, awww (+ awwwStart helper), jq, python3/PyGObject/Cairo/Pillow,"
 echo "  rofi + rofiDots, wl-clipboard, clipse, swayidle, wlr-randr, prism-lock,"
