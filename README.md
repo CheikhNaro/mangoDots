@@ -168,8 +168,20 @@ mango/
 
 matugen/
 ├── config.toml              # matugen hooks (template input/output paths, post-hooks)
-├── templates/               # Color templates (rofi, kitty, GTK, waybar, swaync, swayosd, quickSoundWave, prism-lock, spicetify, ...)
-└── scripts/                 # Post-hook helpers (restart-swayosd, gruvbox-plus-icons-apply, sddm-pixie-sync)
+├── templates/               # Color templates (rofi, kitty, GTK, waybar, swaync, swayosd, quickSoundWave, starship, prism-lock, spicetify, ...)
+└── scripts/                 # Post-hook helpers (restart-swayosdd, gruvbox-plus-icons-apply, sddm-pixie-sync)
+
+# Application configs for apps launched by keybindings in mango/modules/binds.conf
+kitty/                       # Terminal (Super + Return, Super + K, Super + Shift + E)
+foot/                        # Optional terminal config (foot binds are commented out in binds.conf)
+yazi/                        # File manager (Super + Shift + E)
+luciole/                     # File manager (Super + E)
+snappy-switcher/             # Alt + Tab window switcher
+swaync/                      # Notification center (Super + N)
+quickpaper/                  # Wallpaper picker (Super + W / Super + Shift + W)
+telegram-desktop/            # Telegram themes (Super + T)
+spicetify/                   # Spotify theme (Super + S)
+swayosd/                     # Volume/brightness OSD (media keys)
 
 # Installed separately from their own repositories (required by binds.conf & autostart.conf):
 quickpaper                   # ~/.local/bin/quickpaper (Super + W, from quickWidgets/quickPaper)
@@ -211,7 +223,7 @@ chmod +x install.sh
 ./install.sh
 ```
 
-The script backs up any existing `$HOME/.config/mango` and `$HOME/.config/matugen` directories (to `*.bak.<timestamp>`), copies the MangoWM configuration into `$HOME/.config/mango`, installs the matugen `config.toml` (expanding `$HOME`), `templates/` and `scripts/`, and makes all scripts executable.
+The script backs up any existing targeted directories (to `*.bak.<timestamp>`), copies the MangoWM configuration into `$HOME/.config/mango`, installs the matugen `config.toml` (expanding `$HOME`), `templates/` and `scripts/`, installs the bundled app configs (`kitty`, `foot`, `yazi`, `luciole`, `snappy-switcher`, `swaync`, `quickpaper`, `telegram-desktop`, `spicetify`, `swayosd`) into `$HOME/.config/`, and makes all scripts executable. Paths stored as `$HOME/...` in `matugen/config.toml`, `spicetify/config-xpui.ini` and `swayosd/config.toml` are expanded at install time.
 
 ### Manual Install
 
@@ -226,6 +238,13 @@ chmod +x "$HOME/.config/mango/scripts/"*.sh "$HOME/.config/mango/scripts/"*.py
 cp -a matugen/templates matugen/scripts "$HOME/.config/matugen/"
 sed "s|\$HOME|$HOME|g" matugen/config.toml > "$HOME/.config/matugen/config.toml"
 chmod +x "$HOME/.config/matugen/scripts/"*.sh
+
+# App configs (kitty, foot, yazi, luciole, snappy-switcher, swaync, quickpaper, telegram-desktop, spicetify, swayosd)
+for app in kitty foot yazi luciole snappy-switcher swaync quickpaper telegram-desktop spicetify swayosd; do
+  cp -a "$app" "$HOME/.config/$app"
+done
+sed -i "s|\$HOME|$HOME|g" "$HOME/.config/spicetify/config-xpui.ini" "$HOME/.config/swayosd/config.toml"
+chmod +x "$HOME/.config/kitty/scripts/"*.sh
 ```
 
 ### Companion Widgets & Rofi (Required)

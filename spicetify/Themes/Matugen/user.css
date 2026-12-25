@@ -1,0 +1,258 @@
+/* Matugen — Material You для Spotify.
+   Цвета — роли Material из matugen (color.ini + живой matugen-colors.json),
+   формы — скругления M3, шрифт — Google Sans Flex, как во всей системе.
+   Всё дорогое выключено: ни backdrop-filter, ни box-shadow на прокручиваемом, анимации только transform/opacity. */
+
+:root {
+    --matugen-xl: 28px;
+    --matugen-l: 20px;
+    --matugen-m: 16px;
+    --matugen-s: 12px;
+    --matugen-ease: cubic-bezier(0.2, 0, 0, 1);
+    --matugen-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+    --matugen-font: "Google Sans Flex", "Google Sans", "Roboto Flex", system-ui, sans-serif;
+    --encore-body-font-stack: var(--matugen-font) !important;
+    --encore-title-font-stack: var(--matugen-font) !important;
+    --encore-variable-font-stack: var(--matugen-font) !important;
+}
+
+body,
+button,
+input,
+textarea,
+.encore-text {
+    font-family: var(--matugen-font) !important;
+}
+
+.encore-dark-theme,
+.encore-dark-theme .encore-base-set,
+.encore-dark-theme .encore-inverted-dark-set,
+.encore-dark-theme .encore-bright-accent-set,
+.encore-dark-theme .encore-muted-accent-set,
+.encore-dark-theme .encore-over-media-set {
+    --essential-subdued: var(--spice-misc);
+    --decorative-subdued: var(--spice-outline-variant, var(--spice-button-disabled));
+    --background-tinted-base: rgba(var(--spice-rgb-text), 0.08);
+    --background-tinted-highlight: rgba(var(--spice-rgb-text), 0.12);
+    --background-tinted-press: rgba(var(--spice-rgb-text), 0.16);
+    --background-elevated-press: var(--spice-highlight);
+    --text-negative: var(--spice-notification-error);
+    --essential-negative: var(--spice-notification-error);
+    --text-announcement: var(--spice-button);
+    --essential-announcement: var(--spice-button);
+}
+.encore-dark-theme .encore-bright-accent-set {
+    --background-base: var(--spice-button);
+    --background-highlight: var(--spice-button-active);
+    --background-press: var(--spice-button);
+    --text-base: var(--spice-on-primary);
+    --essential-base: var(--spice-on-primary);
+}
+
+/* ───────── каркас: поверхность + панели-карточки ───────── */
+
+.Root__top-container {
+    background: var(--spice-sidebar) !important;
+}
+
+.Root__main-view,
+.Root__nav-bar > *,
+.Root__right-sidebar > * {
+    border-radius: var(--matugen-xl) !important;
+    overflow: hidden;
+    background-color: var(--spice-main) !important;
+}
+
+/* ───────── panneau principal ───────── */
+.Root__main-view {
+    position: relative;
+    isolation: isolate;
+}
+.main-view-container,
+.main-view-container__scroll-node,
+.main-view-container__scroll-node-child,
+.main-view-container__scroll-node-child-spacer {
+    background-color: transparent !important;
+}
+
+/* шапки страниц: без зелёно-цветных градиентов Spotify — тон от primary */
+.main-entityHeader-backgroundColor,
+.main-actionBarBackground-background {
+    background-color: var(--spice-primary-container, var(--spice-notification)) !important;
+    opacity: 0.55;
+}
+.main-entityHeader-overlay,
+.main-actionBarBackground-background {
+    background-image: linear-gradient(transparent, var(--spice-main)) !important;
+}
+.main-topBar-background {
+    background-color: var(--spice-main) !important;
+}
+
+/* ───────── верхняя строка: поиск-пилюля ───────── */
+
+.main-globalNav-searchInputContainer input,
+.main-globalNav-searchInputContainer form > div,
+.main-globalNav-searchInputContainer [role="combobox"] {
+    border-radius: 999px !important;
+    background-color: var(--spice-main-elevated) !important;
+    box-shadow: none !important;
+}
+
+/* ───────── карточки, строки, меню ───────── */
+
+.main-card-card {
+    border-radius: var(--matugen-l) !important;
+    background-color: transparent !important;
+    transition: background-color 0.2s var(--matugen-ease);
+}
+.main-card-card:hover {
+    background-color: var(--spice-highlight) !important;
+}
+.main-card-card img,
+.main-card-card [class*="cardImage"],
+.main-card-card [class*="CardImage"] {
+    border-radius: var(--matugen-m) !important;
+}
+
+.main-trackList-trackListRow {
+    border-radius: var(--matugen-s) !important;
+}
+.main-trackList-trackListRow:hover,
+.main-trackList-trackListRow[aria-selected="true"],
+.main-trackList-selected {
+    background-color: var(--spice-highlight) !important;
+}
+.main-trackList-trackListRow[aria-selected="true"] {
+    background-color: var(--spice-secondary-container, var(--spice-tab-active)) !important;
+}
+
+.main-yourLibraryX-libraryContainer [role="row"],
+.main-rootlist-wrapper [role="row"] > div,
+.main-yourLibraryX-libraryContainer li > div {
+    border-radius: var(--matugen-m) !important;
+}
+
+.main-contextMenu-menu,
+#context-menu ul,
+[data-tippy-root] .main-contextMenu-menu {
+    border-radius: var(--matugen-m) !important;
+    background-color: var(--spice-main-elevated) !important;
+    padding: 6px !important;
+}
+.main-contextMenu-menuItemButton,
+.main-contextMenu-menu button,
+.main-contextMenu-menu a {
+    border-radius: var(--matugen-s) !important;
+}
+
+/* чипы фильтров (Плейлисты / Исполнители / …) — тональные M3 */
+button[role="checkbox"] > span,
+.main-chips-chip,
+[class*="ChipInner"] {
+    border-radius: 999px !important;
+}
+button[role="checkbox"][aria-checked="true"] > span {
+    background-color: var(--spice-secondary-container, var(--spice-tab-active)) !important;
+    color: var(--spice-on-secondary-container, var(--spice-text)) !important;
+}
+
+/* всё, что круглое у Spotify, остаётся круглым; обложки — мягкие углы */
+.main-nowPlayingWidget-coverArt,
+.main-nowPlayingWidget-coverArt img,
+.main-coverSlotCollapsed-container img {
+    border-radius: var(--matugen-s) !important;
+}
+
+/* ───────── главные кнопки play: форма M3, квадрат ↔ круг ───────── */
+
+.main-playButton-PlayButton button > span,
+[data-testid="play-button"] > span {
+    background-color: var(--spice-button) !important;
+    color: var(--spice-on-primary) !important;
+    border-radius: var(--matugen-m) !important;
+    transition: border-radius 0.35s var(--matugen-spring), transform 0.2s var(--matugen-ease) !important;
+}
+[data-testid="play-button"]:hover > span {
+    transform: scale(1.04);
+}
+
+/* кнопка в плеере: квадратная на паузе, круглая когда играет */
+[data-testid="control-button-playpause"] {
+    background-color: var(--spice-button) !important;
+    color: var(--spice-on-primary) !important;
+    border-radius: var(--matugen-s) !important;
+    transition: border-radius 0.4s var(--matugen-spring), transform 0.15s var(--matugen-ease) !important;
+}
+.matugen-playing [data-testid="control-button-playpause"] {
+    border-radius: 50% !important;
+}
+[data-testid="control-button-playpause"]:active {
+    transform: scale(0.92);
+}
+[data-testid="control-button-playpause"] svg {
+    fill: var(--spice-on-primary) !important;
+    color: var(--spice-on-primary) !important;
+}
+
+/* активные кнопки (shuffle, repeat, лайк) — primary, без зелёной точки */
+.main-repeatButton-button[aria-checked="true"],
+.main-shuffleButton-button[aria-checked="true"],
+[data-testid="control-button-shuffle"][aria-checked="true"],
+[data-testid="control-button-repeat"][aria-checked="true"] {
+    color: var(--spice-button) !important;
+}
+
+/* ───────── плеер ───────── */
+
+.Root__now-playing-bar,
+.main-nowPlayingBar-container,
+footer[data-testid="now-playing-bar"] {
+    background: var(--spice-sidebar) !important;
+}
+
+/* полоса прогресса и громкость: толстый трек M3, бегунок-пилюля */
+.playback-progressbar,
+.volume-bar,
+[data-testid="progress-bar"] {
+    --progress-bar-height: 6px !important;
+    --progress-bar-radius: 3px !important;
+    --fg-color: var(--spice-button) !important;
+    --bg-color: var(--spice-secondary-container, rgba(var(--spice-rgb-text), 0.2)) !important;
+    --is-active-fg-color: var(--spice-button) !important;
+}
+[data-testid="progress-bar-background"] {
+    border-radius: 3px !important;
+    background-color: var(--spice-secondary-container, rgba(var(--spice-rgb-text), 0.2)) !important;
+}
+.x-progressBar-fillColor {
+    background-color: var(--spice-button) !important;
+}
+.progress-bar__slider,
+[data-testid="progress-bar-handle"] {
+    width: 4px !important;
+    height: 18px !important;
+    border-radius: 2px !important;
+    background-color: var(--spice-button) !important;
+    box-shadow: 0 0 0 3px var(--spice-sidebar) !important;
+    margin-left: -2px;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+}
+
+/* ───────── скроллбар, выделение ───────── */
+
+::selection {
+    background: rgba(var(--spice-rgb-button), 0.35);
+}
+.os-scrollbar-handle,
+::-webkit-scrollbar-thumb {
+    border-radius: 999px !important;
+    background-color: rgba(var(--spice-rgb-text), 0.22) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}

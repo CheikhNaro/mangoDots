@@ -1,4 +1,190 @@
+/* Style inspired by luyu-wu/Config — Matugen palette generated inline */
 @define-color nc_accent {{ colors.primary.default.hex }};
 @define-color nc_surface {{ colors.surface_container_high.default.rgba | set_alpha: 0.96 }};
 @define-color nc_on_surface {{ colors.on_surface.default.hex }};
 @define-color nc_outline {{ colors.outline_variant.default.rgba | set_alpha: 0.55 }};
+
+/* Fond Matugen rendu totalement opaque */
+@define-color nc_solid alpha(@nc_surface, 1.05);
+
+@keyframes cc-slide-in {
+    from { transform: translateX(520px); }
+    to   { transform: translateX(0); }
+}
+
+* { transition: background-color 200ms, border-color 200ms; }
+
+.blank-window, .floating-notifications { background: transparent; }
+
+/* ===== Panneau ===== */
+.control-center {
+    background: @nc_solid;
+    color: @nc_on_surface;
+    border: 3px solid alpha(@nc_on_surface, 0.85);
+    border-radius: 24px;
+    margin: 18px;
+    padding: 12px;
+    animation: cc-slide-in 0.15s ease-out;
+}
+
+.control-center .control-center-list { background: transparent; }
+
+.control-center .notification-row { outline: none; background: transparent; border-radius: 16px; }
+
+.control-center .notification-row .notification-background {
+    background: transparent;
+    border-radius: 16px;
+    margin: 4px 0;
+    padding: 0;
+}
+
+.control-center .notification-row .notification-background .notification {
+    background: @nc_solid;
+    border: 2px solid alpha(@nc_on_surface, 0.6);
+    border-radius: 16px;
+}
+
+.control-center .notification-row .notification-background .notification:hover {
+    border-color: @nc_accent;
+}
+
+/* ===== Pop-ups ===== */
+.floating-notifications .notification-row { outline: none; }
+
+.floating-notifications .notification-row .notification-background .notification {
+    background: @nc_solid;
+    border: 2px solid alpha(@nc_on_surface, 0.35);
+    border-radius: 12px;
+    padding: 6px;
+}
+
+.floating-notifications .notification-row .notification-background .notification.critical {
+    border: 2px solid @nc_accent;
+}
+
+/* ===== Contenu ===== */
+.notification-default-action,
+.notification-default-action:hover { background: transparent; border: none; box-shadow: none; }
+
+.notification-content { color: @nc_on_surface; padding: 8px; }
+.notification-content .image { border-radius: 16px; margin: 4px 12px 4px 0; }
+.notification-content .summary { font-size: 18px; font-weight: 800; color: @nc_on_surface; }
+.notification-content .body { font-size: 16px; color: @nc_on_surface; }
+.notification-content .time { font-size: 14px; color: alpha(@nc_on_surface, 0.6); }
+
+.notification-action > button { border-radius: 12px; margin: 4px; color: @nc_on_surface; }
+.notification-action > button:hover { background: @nc_accent; color: @nc_solid; }
+
+.close-button {
+    background: transparent;
+    color: @nc_on_surface;
+    border: none;
+    box-shadow: none;
+    border-radius: 100%;
+}
+.close-button:hover { background: @nc_accent; color: @nc_solid; }
+
+/* ===== Groupes ===== */
+.notification-group { margin: 8px 4px; border-radius: 16px; outline: none; }
+
+.notification-group .notification-group-headers,
+.notification-group .notification-group-header {
+    color: @nc_on_surface;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.notification-group-icon { color: @nc_on_surface; -gtk-icon-size: 16px; }
+
+.notification-group-collapse-button,
+.notification-group-close-all-button {
+    background: transparent;
+    color: @nc_on_surface;
+    border: none;
+    box-shadow: none;
+    border-radius: 6px;
+    margin: 4px;
+}
+.notification-group-collapse-button:hover,
+.notification-group-close-all-button:hover { background: @nc_accent; color: @nc_solid; }
+
+/* ===== Titre, DND ===== */
+.widget-title { font-size: 1.4em; font-weight: bold; margin: 12px; color: @nc_on_surface; }
+
+.widget-title > button {
+    background: alpha(@nc_on_surface, 0.15);
+    color: @nc_on_surface;
+    border: none;
+    box-shadow: none;
+    border-radius: 6px;
+    padding: 2px 12px;
+    font-size: 0.75em;
+}
+.widget-title > button:hover { background: @nc_accent; color: @nc_solid; }
+
+.widget-dnd { margin: 6px 12px; font-size: 1.1rem; color: alpha(@nc_on_surface, 0.6); }
+.widget-dnd > switch { background: alpha(@nc_on_surface, 0.2); border: none; border-radius: 16px; }
+.widget-dnd > switch:checked { background: @nc_accent; }
+.widget-dnd > switch slider { background: @nc_on_surface; border-radius: 16px; }
+
+/* ===== Lecteur média ===== */
+.widget-mpris { color: @nc_on_surface; margin: 8px 12px; }
+.widget-mpris .widget-mpris-player { border-radius: 16px; margin: 6px; }
+.widget-mpris .mpris-background { opacity: 0; }
+.widget-mpris-title { font-size: 1.2rem; font-weight: bold; }
+.widget-mpris-subtitle { font-size: 1rem; }
+.widget-mpris button { background: transparent; border: none; box-shadow: none; border-radius: 20px; }
+.widget-mpris button:hover { background: alpha(@nc_accent, 0.35); }
+
+/* Aucune ombre autour des pop-ups */
+.floating-notifications .notification-row,
+.floating-notifications .notification-background,
+.floating-notifications .notification {
+    box-shadow: none;
+}
+
+/* Groupes : fond élargi et aéré, teinté par l'accent */
+.control-center { padding: 12px 4px; }          /* 8px gagnés de chaque côté */
+.widget-title { margin: 12px 20px; }
+.widget-dnd { margin: 6px 20px; }
+
+.control-center .notification-group,
+.control-center .notification-group:hover,
+.control-center .notification-group:focus {
+    margin: 8px 0;
+    padding: 12px;                              /* largeur des notifications inchangée */
+    border-radius: 20px;
+}
+
+.control-center .notification-group:not(.collapsed),
+.control-center .notification-group:hover {
+    background: alpha(@nc_accent, 0.10);
+}
+
+/* Barre de décompte en haut des pop-ups */
+@keyframes notif-timeout {
+    from { background-size: 100% 4px; }
+    to   { background-size: 0% 4px; }
+}
+
+.floating-notifications .notification-row .notification-background .notification {
+    background-image: linear-gradient(@nc_accent, @nc_accent);
+    background-repeat: no-repeat;
+    background-position: top left;
+    background-size: 100% 4px;
+    animation: notif-timeout 4.8s linear forwards;   /* timeout 5 s - transition 0,2 s */
+}
+
+.floating-notifications .notification-row .notification-background .notification.low {
+    animation-duration: 2.8s;                        /* timeout-low 3 s */
+}
+
+.floating-notifications .notification-row .notification-background .notification.critical {
+    background-image: none;
+    animation: none;
+}
+
+.floating-notifications .notification-row:hover .notification-background .notification {
+    animation-play-state: paused;
+}

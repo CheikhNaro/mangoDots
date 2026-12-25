@@ -1,0 +1,275 @@
+// --- Window & Basic Colors ---
+windowBg: #141311;
+windowFg: #e6e2dd;
+windowBgOver: #1d1b19;
+windowBgRipple: #2b2a27;
+windowFgOver: #e6e2dd;
+windowSubTextFg: #cac6c1;
+windowSubTextFgOver: #e6e2dd;
+windowBoldFg: #e6e2dd;
+windowBoldFgOver: #e6e2dd;
+windowBgActive: #d0c6ab;
+windowFgActive: #36301d;
+windowActiveTextFg: #d0c6ab;
+windowShadowFg: #0000005c;
+windowShadowFgFallback: #141311;
+shadowFg: #e6e2dd33;
+slideFadeOutBg: #0000003c;
+slideFadeOutShadowFg: #0000005c;
+imageBg: #141311;
+imageBgTransparent: #ffffff;
+
+// --- Buttons ---
+activeButtonBg: #d0c6ab;
+activeButtonBgOver: #d0c6abe6;
+activeButtonBgRipple: #d0c6abcc;
+activeButtonFg: #36301d;
+activeButtonFgOver: #36301d;
+activeButtonSecondaryFg: #36301d;
+activeButtonSecondaryFgOver: #36301d;
+activeLineFg: #d0c6ab;
+activeLineFgError: #ffb4ab;
+lightButtonBg: #141311;
+lightButtonBgOver: #1d1b19;
+lightButtonBgRipple: #2b2a27;
+lightButtonFg: #d0c6ab;
+lightButtonFgOver: #d0c6ab;
+attentionButtonFg: #ffb4ab;
+attentionButtonFgOver: #690005;
+attentionButtonBgOver: #ffb4ab;
+attentionButtonBgRipple: #ffb4ab;
+outlineButtonBg: #141311;
+outlineButtonBgOver: #1d1b19;
+outlineButtonOutlineFg: #d0c6ab;
+outlineButtonBgRipple: #2b2a27;
+
+// --- Menus ---
+menuBg: #211f1d;
+menuBgOver: #2b2a27;
+menuBgRipple: #363432;
+menuIconFg: #cac6c1;
+menuIconFgOver: #d0c6ab;
+menuSubmenuArrowFg: #cac6c1;
+menuFgDisabled: #93908c;
+menuSeparatorFg: #484643;
+
+// --- Scrollbars & Inputs ---
+scrollBarBg: #d0c6ab66;
+scrollBarBgOver: #d0c6abaa;
+scrollBg: #0000001a;
+scrollBgOver: #0000002c;
+smallCloseIconFg: #cac6c1;
+smallCloseIconFgOver: #e6e2dd;
+radialFg: #ece2c6;
+radialBg: #00000056;
+placeholderFg: #cac6c1;
+placeholderFgActive: #d0c6ab;
+inputBorderFg: #484643;
+filterInputBorderFg: #d0c6ab;
+checkboxFg: #d0c6ab;
+sliderBgInactive: #2b2a27;
+sliderBgActive: #d0c6ab;
+tooltipBg: #363432;
+tooltipFg: #e6e2dd;
+tooltipBorderFg: #d0c6ab;
+
+// --- Title Bar & Trays ---
+titleBg: #141311;
+titleShadow: #00000003;
+titleButtonFg: #cac6c1;
+titleButtonBgOver: #1d1b19;
+titleButtonFgOver: #e6e2dd;
+titleButtonCloseBgOver: #e81123;
+titleButtonCloseFgOver: #ffffff;
+titleFgActive: #e6e2dd;
+titleFg: #cac6c1;
+trayCounterBg: #d0c6ab;
+trayCounterBgMute: #2b2a27;
+trayCounterFg: #36301d;
+trayCounterBgMacInvert: #ffffff;
+trayCounterFgMacInvert: #ffffff01;
+
+// --- Box & Overlays ---
+layerBg: #0000007f;
+cancelIconFg: #cac6c1;
+cancelIconFgOver: #e6e2dd;
+boxBg: #141311;
+boxTextFg: #e6e2dd;
+boxTextFgGood: #d0c6ab;
+boxTextFgError: #ffb4ab;
+boxTitleFg: #e6e2dd;
+boxSearchBg: #1d1b19;
+boxSearchCancelIconFg: #cac6c1;
+boxSearchCancelIconFgOver: #e6e2dd;
+boxTitleAdditionalFg: #cac6c1;
+boxTitleCloseFg: #cac6c1;
+boxTitleCloseFgOver: #e6e2dd;
+membersAboutLimitFg: #ffb4ab;
+
+// --- Contacts & Intro ---
+contactsBg: #141311;
+contactsBgOver: #1d1b19;
+contactsNameFg: #e6e2dd;
+contactsStatusFg: #cac6c1;
+contactsStatusFgOver: #cac6c1;
+contactsStatusFgOnline: #d0c6ab;
+photoCropFadeBg: #0000007f;
+photoCropPointFg: #ffffff7f;
+introBg: #141311;
+introTitleFg: #e6e2dd;
+introDescriptionFg: #cac6c1;
+introErrorFg: #ffb4ab;
+introCoverTopBg: #d0c6ab;
+introCoverBottomBg: #141311;
+introCoverIconsFg: #d0c6ab;
+introCoverPlaneTrace: #d0c6ab69;
+introCoverPlaneInner: #d0c6ab;
+introCoverPlaneOuter: #141311;
+introCoverPlaneTop: #ffffff;
+
+// --- Dialogs (Chat list) ---
+dialogsMenuIconFg: #cac6c1;
+dialogsMenuIconFgOver: #d0c6ab;
+dialogsBg: #141311;
+dialogsNameFg: #e6e2dd;
+dialogsChatIconFg: #e6e2dd;
+dialogsDateFg: #cac6c1;
+dialogsTextFg: #cac6c1;
+dialogsTextFgService: #d0c6ab;
+dialogsDraftFg: #ffb4ab;
+dialogsVerifiedIconBg: #d0c6ab;
+dialogsVerifiedIconFg: #36301d;
+dialogsSendingIconFg: #cac6c1;
+dialogsSentIconFg: #d0c6ab;
+dialogsUnreadBg: #d0c6ab;
+dialogsUnreadBgMuted: #484643;
+dialogsUnreadFg: #36301d;
+dialogsBgOver: #1d1b19;
+dialogsNameFgOver: #e6e2dd;
+dialogsChatIconFgOver: #e6e2dd;
+dialogsDateFgOver: #e6e2dd;
+dialogsTextFgOver: #e6e2dd;
+dialogsTextFgServiceOver: #d0c6ab;
+dialogsDraftFgOver: #ffb4ab;
+dialogsVerifiedIconBgOver: #d0c6ab;
+dialogsVerifiedIconFgOver: #36301d;
+dialogsSendingIconFgOver: #e6e2dd;
+dialogsSentIconFgOver: #d0c6ab;
+dialogsUnreadBgOver: #d0c6ab;
+dialogsUnreadBgMutedOver: #2b2a27;
+dialogsUnreadFgOver: #36301d;
+dialogsBgActive: #2b2a27;
+dialogsNameFgActive: #e6e2dd;
+dialogsChatIconFgActive: #e6e2dd;
+dialogsDateFgActive: #e6e2dd;
+dialogsTextFgActive: #e6e2dd;
+dialogsTextFgServiceActive: #e6e2dd;
+dialogsDraftFgActive: #e6e2dd;
+dialogsVerifiedIconBgActive: #e6e2dd;
+dialogsVerifiedIconFgActive: #2b2a27;
+dialogsSendingIconFgActive: #e6e2dd99;
+dialogsSentIconFgActive: #e6e2dd;
+dialogsUnreadBgActive: #ece2c6;
+dialogsUnreadBgMutedActive: #cac6c1;
+dialogsUnreadFgActive: #4d4732;
+dialogsForwardBg: #1d1b19;
+dialogsForwardFg: #e6e2dd;
+searchedBarBg: #1d1b19;
+searchedBarBorder: #141311;
+searchedBarFg: #cac6c1;
+topBarBg: #141311;
+emojiPanBg: #141311;
+emojiPanCategories: #1d1b19;
+emojiPanHeaderFg: #e6e2dd;
+emojiPanHeaderBg: #1d1b19;
+
+// --- History (Chat) ---
+historyTextInFg: #e6e2dd;
+historyTextOutFg: #36301d;
+historyCaptionInFg: #e6e2dd;
+historyCaptionOutFg: #36301d;
+historyFileNameInFg: #e6e2dd;
+historyFileNameOutFg: #36301d;
+historyOutIconFg: #36301d;
+historyOutIconFgSelected: #ffffff;
+historyIconFgInverted: #36301d;
+historySendingOutIconFg: #36301daa;
+historySendingInIconFg: #cac6c1;
+historySendingInvertedIconFg: #ffffffc8;
+historySystemBg: #2b2a277f;
+historySystemBgSelected: #d0c6aba2;
+historySystemFg: #ffffff;
+historyUnreadBarBg: #2b2a27;
+historyUnreadBarBorder: #2b2a27;
+historyUnreadBarFg: #d0c6ab;
+
+// Peer Colors (Multi-color names in groups)
+historyPeer1NameFg: #ffb4ab;
+historyPeer1UserpicBg: #ffb4ab;
+historyPeer2NameFg: #d0c6ab;
+historyPeer2UserpicBg: #d0c6ab;
+historyPeer3NameFg: #d2c6a1;
+historyPeer3UserpicBg: #d2c6a1;
+historyPeer4NameFg: #cdc6b4;
+historyPeer4UserpicBg: #cdc6b4;
+historyPeer5NameFg: #655e48;
+historyPeer5UserpicBg: #655e48;
+historyPeerUserpicFg: #141311;
+
+// Messages
+msgInBg: #2b2a27;
+msgInBgSelected: #363432;
+msgOutBg: #d0c6ab;
+msgOutBgSelected: #d0c6ab;
+msgSelectOverlay: #d0c6ab4c;
+msgInDateFg: #cac6c1;
+msgInDateFgSelected: #e6e2dd;
+msgOutDateFg: #36301d99;
+msgOutDateFgSelected: #36301d;
+msgServiceBg: #2b2a277f;
+msgServiceFg: #ffffff;
+msgInReplyBarColor: #d0c6ab;
+msgOutReplyBarColor: #36301d;
+msgInMonoFg: #d0c6ab;
+msgOutMonoFg: #36301d;
+
+// Files & Media
+msgFileInBg: #d0c6ab;
+msgFileInBgOver: #d0c6ab;
+msgFileOutBg: #141311;
+historyFileInRadialFg: #d0c6ab;
+historyFileOutRadialFg: #141311;
+msgWaveformInActive: #d0c6ab;
+msgWaveformInInactive: #363432;
+msgWaveformOutActive: #36301d;
+msgWaveformOutInactive: #36301d80;
+
+// --- Compose Area ---
+historyComposeAreaBg: #141311;
+historyComposeAreaFg: #e6e2dd;
+historyComposeIconFg: #cac6c1;
+historyComposeIconFgOver: #d0c6ab;
+historySendIconFg: #d0c6ab;
+historySendIconFgOver: #d0c6ab;
+historyReplyBg: #141311;
+historyReplyIconFg: #d0c6ab;
+historyReplyCancelFg: #cac6c1;
+
+// --- SideBar (Main Menu) ---
+sideBarBg: #141311;
+sideBarBgActive: #2b2a27;
+sideBarBgRipple: #d0c6ab33;
+sideBarTextFgActive: #d0c6ab;
+sideBarIconFgActive: #d0c6ab;
+sideBarTextFg: #cac6c1;
+sideBarIconFg: #cac6c1;
+
+// --- Media View ---
+mediaviewBg: #141311eb;
+mediaviewFileBg: #141311;
+mediaviewFileNameFg: #e6e2dd;
+mediaviewMenuBg: #211f1d;
+mediaviewMenuFg: #ffffff;
+mediaviewPlaybackActive: #d0c6ab;
+mediaviewPlaybackInactive: #2b2a27;
+

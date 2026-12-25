@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Gruvbox Plus folder icons — dynamic folder color for Noctalia.
+# Gruvbox Plus folder icons — dynamic folder color (Matugen).
 set -euo pipefail
 shopt -s nullglob
 

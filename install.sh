@@ -28,6 +28,24 @@ cp -a "$here/matugen/templates" "$here/matugen/scripts" "$matugen_target/"
 sed "s|\$HOME|$HOME|g" "$here/matugen/config.toml" > "$matugen_target/config.toml"
 chmod +x "$matugen_target/scripts/"*.sh 2>/dev/null || true
 
+# Install app configs used by keybindings in mango/modules/binds.conf
+for app in kitty foot yazi luciole snappy-switcher swaync quickpaper telegram-desktop spicetify swayosd; do
+    src="$here/$app"
+    [ -d "$src" ] || continue
+    target="$HOME/.config/$app"
+    if [ -e "$target" ]; then
+        backup="${target}.bak.$(date +%Y%m%d-%H%M%S)"
+        echo "Backing up existing $app config to $backup"
+        mv "$target" "$backup"
+    fi
+    mkdir -p "$target"
+    cp -a "$src/." "$target/"
+    for f in "$target/config-xpui.ini" "$target/config.toml"; do
+        [ -f "$f" ] && sed -i "s|\$HOME|$HOME|g" "$f"
+    done
+    chmod +x "$target/scripts/"*.sh 2>/dev/null || true
+done
+
 # Install bundled shell layout/templates (theming is handled by matugen)
 cp -a "$here/noctalia/templates" "$noctalia_target/"
 cp "$here/noctalia/shell.toml" "$noctalia_target/shell.toml"
@@ -36,6 +54,7 @@ sed "s|\$HOME|$HOME|g" "$here/noctalia/theme.toml" > "$noctalia_target/theme.tom
 echo "Installed mangoDots to $mango_target"
 echo "Installed matugen config to $matugen_target"
 echo "Installed shell config to $noctalia_target"
+echo "Installed app configs (kitty, foot, yazi, luciole, snappy-switcher, swaync, quickpaper, telegram-desktop, spicetify, swayosd) to $HOME/.config"
 echo "Requirements: patched MangoWM (https://github.com/CheikhNaro/mangoWM),"
 echo "  matugen, awww (+ awwwStart helper), jq, python3/PyGObject/Cairo/Pillow,"
 echo "  rofi + rofiDots, wl-clipboard, clipse, swayidle, wlr-randr, prism-lock,"

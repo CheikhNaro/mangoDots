@@ -1,0 +1,56 @@
+schema_version = 1
+
+[browser]
+accessed_column_width = 156
+always_show_tab_bar = false
+background_opacity = 0.75
+chooser_grid_icon_size = 64
+chooser_hidden_last = true
+chooser_show_hidden = true
+chooser_show_preview = false
+chooser_view_mode = "list"
+confirm_permanent_deletion = false
+corner_radius_scale = 0.8
+created_column_width = 156
+date_format = "friendly"
+drop_action = "move"
+grid_icon_size = 80
+group_column_width = 128
+items_column_width = 96
+list_icon_size = 64
+location_column_width = 260
+miller_column_width = 237
+miller_icon_size = 28
+modified_column_width = 156
+name_column_width = 321
+operations_button = "busy"
+owner_column_width = 128
+permissions_column_width = 112
+preview_width = 365
+remember_folder_views = true
+show_close_buttons = false
+show_folder_in_title = false
+show_hidden = true
+show_new_folder_button = false
+show_parent_button = true
+show_permanent_deletion = true
+show_preview = false
+show_sidebar = true
+show_sidebar_button = false
+show_size_caption = true
+show_view_switch = true
+sidebar_width = 190
+single_click_location_edit = true
+single_window = true
+size_column_width = 118
+terminal_command = "kitty"
+thumbnail_max_file_mib = 176
+type_column_width = 76
+typing_mode = "filter"
+view_mode = "list"
+
+    [browser.keybinds]
+    open_in_new_tab = []
+    terminal = [ "F4", "Ctrl+Return" ]
+    toggle_preview = [ "Ctrl+Alt+space" ]
+    validate = [ "Return" ]

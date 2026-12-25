@@ -1,0 +1,16 @@
+diff --git a/src/render.c b/src/render.c
+index d1444e1..d95b453 100644
+--- a/src/render.c
++++ b/src/render.c
+@@ -412,7 +412,10 @@ static void draw_card(cairo_t *cr, WindowInfo *win, double x, double y,
+   pango_layout_set_width(title, (w - 20) * PANGO_SCALE);
+   pango_layout_set_ellipsize(title, PANGO_ELLIPSIZE_END);
+   pango_layout_set_alignment(title, PANGO_ALIGN_CENTER);
+-  pango_layout_set_text(title, win->title, -1);
++  pango_layout_set_text(title,
++                        (win->class_name && win->class_name[0]) ? win->class_name
++                                                                : win->title,
++                        -1);
+ 
+   cairo_set_source_rgba(cr, txt_r, txt_g, txt_b, txt_a);
+   cairo_move_to(cr, (int)(x + 10), (int)(y + 10));
