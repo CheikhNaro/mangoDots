@@ -216,7 +216,7 @@ quickshell/                  # Optional QML runtime used by quickWidgets
 
 ```
 
-> **Required Companion Repositories:** `quickshell/` is not bundled directly in `mangoDots` — you **must install** **[CheikhNaro/quickWidgets](https://github.com/CheikhNaro/quickWidgets)** (into `$HOME/.config/quickshell/`) so the wallpaper carousel, screenshot overlay, and sound wave visualizer work. The `rofi/` configuration is bundled in `mangoDots` and also maintained standalone in **[CheikhNaro/rofiDots](https://github.com/CheikhNaro/rofiDots)**.
+> **Required Companion Repositories:** you **must install** **[CheikhNaro/quickWidgets](https://github.com/CheikhNaro/quickWidgets)** (into `$HOME/.config/`) so the wallpaper carousel and sound wave visualizer work. The `rofi/` configuration is bundled in `mangoDots` and also maintained standalone in **[CheikhNaro/rofiDots](https://github.com/CheikhNaro/rofiDots)**.
 
 ---
 
