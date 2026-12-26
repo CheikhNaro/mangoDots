@@ -106,7 +106,7 @@ sudo xbps-install -S matugen awww jq python3 python3-gobject python3-cairo pytho
   kitty yazi nautilus quickshell ImageMagick
 ```
 
-Other distributions: install the equivalent packages; `clipse`, `snappy-switcher`, the patched MangoWM and quickWidgets widgets are not packaged everywhere and must be installed from upstream/source. `prism-lock`, `quickpaper`, `iris` and the helper scripts (`awwwStart`, `gtk-theme-reload`, `adwaita-icon-sync`, `theme-switch`, `wallpaper-set`, `gen-fetes.py`) are bundled in `local-bin/` and installed to `~/.local/bin/`.
+Other distributions: install the equivalent packages; `clipse`, `snappy-switcher`, the patched MangoWM and quickWidgets widgets are not packaged everywhere and must be installed from upstream/source. `prism-lock`, `quickpaper`, `iris` and the helper scripts (`awwwStart`, `gtk-theme-reload`, `adwaita-icon-sync`, `wallpaper-set`, `gen-fetes.py`) are bundled in `local-bin/` and installed to `~/.local/bin/`.
 
 ### Applying a wallpaper
 
@@ -205,7 +205,6 @@ local-bin/
 ├── awwwStart                # Start awww-daemon and fade in the last wallpaper (autostart)
 ├── gen-fetes.py             # Generate French public holiday ICS calendar
 ├── gtk-theme-reload         # Hot-reload GTK after matugen color changes (matugen post-hook)
-├── theme-switch             # Apply a theme via quickshell/scripts/theme-system.sh
 ├── wallpaper-set            # Set wallpaper via quickpaper/theme.sh
 ├── iris                     # Color picker binary (rofiDots)
 ├── prism-lock               # Screen locker binary (swayidle.sh / rofi)

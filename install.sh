@@ -55,7 +55,7 @@ for app in zapfast zed; do
     cp -a "$src/." "$target/"
 done
 
-# Install bundled helper scripts/binaries into ~/.local/bin (awwwStart, gtk-theme-reload, adwaita-icon-sync, theme-switch, wallpaper-set, prism-lock, quickpaper, iris, gen-fetes.py)
+# Install bundled helper scripts/binaries into ~/.local/bin (awwwStart, gtk-theme-reload, adwaita-icon-sync, wallpaper-set, prism-lock, quickpaper, iris, gen-fetes.py)
 if [ -d "$here/local-bin" ]; then
     mkdir -p "$HOME/.local/bin"
     cp -a "$here/local-bin/." "$HOME/.local/bin/"
