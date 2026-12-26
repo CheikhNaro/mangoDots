@@ -67,21 +67,36 @@ listbox {
 /* ── Recherche ── */
 inputbar {
     spacing:                    10px;
-    children:                   [ "entry" ];
+    children:                   [ "textbox-prompt-colon", "entry" ];
+}
+
+textbox-prompt-colon {
+    enabled:                     true;
+    expand:                      false;
+    font:                        "JetBrainsMono Nerd Font Bold 12";
+    str:                         "";
+    width:                       44px;
+    border-radius:               8px;
+    background-color:            @bg;
+    text-color:                  @fg;
+    vertical-align:              0.5;
+    horizontal-align:            0.5;
 }
 
 entry {
+    expand:                     true;
     padding:                    10px 12px;
     border-radius:              5px;
     background-color:           @bg;
     text-color:                 @fg;
     cursor:                     text;
-    placeholder:                " Operation";
+    cursor-width:               0px;    
+    placeholder:                "Operation";
     placeholder-color:          @fg;
     vertical-align:             0.5;
     horizontal-align:           0.0;
-    blink:                      false;
-    cursor-width:               0px;
+    blink:                      true;
+    cursor-width:               2px;
 }
 
 /* ── Liste (historique des calculs) ── */
