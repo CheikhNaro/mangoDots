@@ -39,7 +39,10 @@ host="$(hostname)"
 
 # Rofi CMD
 rofi_cmd() {
-	rofi -dmenu \
+	# -sync : rofi lit toute la liste AVANT de mapper la fenêtre.
+	# Sans ça, la surface est mappée vide puis redimensionnée quand le pipe arrive
+	# (l'animation « grow » de Mango rejoue et le powermenu saute).
+	rofi -dmenu -sync \
 		-p " $USER@$host" \
 		-mesg " $(t "Last Login: %s" "$lastlogin") |   $(t "Uptime: %s" "$uptime")" \
 		-kb-custom-1 "l" \

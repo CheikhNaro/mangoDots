@@ -4,14 +4,14 @@
 
 [colors-dark]
 # Cursor Colors (Format: <text-color> <cursor-color>)
-cursor=cac6c1 e6e2dd
+cursor=c6c6c6 e2e2e2
 
 # Base UI Colors
-foreground=e6e2dd
-background=141311
-selection-foreground=343024
-selection-background=cdc6b4
-urls=d0c6ab
+foreground=e2e2e2
+background=131313
+selection-foreground=1b1b1b
+selection-background=ababab
+urls=ffffff
 
 # ===================================================================
 # 16-COLOR TERMINAL PALETTE
@@ -21,7 +21,7 @@ regular0=4c4c4c  # black
 regular1=ac8a8c  # red
 regular2=8aac8b  # green
 regular3=aca98a  # yellow
-regular4=d0c6ab  # blue (Matugen dynamically injected)
+regular4=ffffff  # blue (Matugen dynamically injected)
 regular5=ac8aac  # magenta
 regular6=8aacab  # cyan
 regular7=f0f0f0  # white

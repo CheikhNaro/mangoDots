@@ -24,7 +24,7 @@ cache_dir="${XDG_CACHE_HOME:-$HOME/.cache}/rofi-calendar"
 SYNC_INTERVAL=300   # seconds between two Google Calendar syncs
 
 months=("$(t "January")" "$(t "February")" "$(t "March")" "$(t "April")" "$(t "May")" "$(t "June")" "$(t "July")" "$(t "August")" "$(t "September")" "$(t "October")" "$(t "November")" "$(t "December")")
-days=("$(t "Mo")" "$(t "Tu")" "$(t "We")" "$(t "Th")" "$(t "Fr")" "$(t "Sa")" "$(t "Su")")
+days=("$(t "Mon")" "$(t "Tue")" "$(t "Wed")" "$(t "Thu")" "$(t "Fri")" "$(t "Sat")" "$(t "Sun")")
 
 # --- Pure bash helpers (no fork) -------------------------------------------
 

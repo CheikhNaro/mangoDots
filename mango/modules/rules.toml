@@ -1,0 +1,230 @@
+[global]
+
+[[rule.window_rule]]
+is_floating = 1
+no_force_center = 0
+offset_x = 0
+offset_y = 0
+width = 860
+height = 530
+app_id = '^mangomon-gui$'
+
+[[rule.window_rule]]
+is_floating = 1
+no_force_center = 0
+offset_x = 1
+offset_y = 1
+app_id = '^package$'
+
+[[rule.window_rule]]
+is_floating = 1
+is_global = 1
+no_force_center = 0
+offset_x = 1
+offset_y = 1
+app_id = '^Dialog$'
+
+[[rule.window_rule]]
+is_floating = 0
+width = 980
+height = 500
+app_id = '^dev\.noctalia\.Noctalia'
+
+[[rule.window_rule]]
+is_floating = 0
+app_id = '^dev\.noctalia\.Noctalia$'
+title = '^Paramètres Noctalia$'
+
+[[rule.window_rule]]
+is_fullscreen = 1
+is_floating = 1
+no_animation = 0
+app_id = '^com\.gabm\.satty$'
+
+[[rule.window_rule]]
+is_floating = 1
+width = 845
+height = 290
+app_id = 'org.kde.kdeconnect.daemon'
+
+[[rule.window_rule]]
+is_floating = 1
+width = 776
+height = 665
+app_id = 'mg.diary.linksy.Linksy'
+
+[[rule.window_rule]]
+is_floating = 1
+width = 1400
+height = 800
+app_id = '^(spotify|Spotify)$'
+
+[[rule.window_rule]]
+is_floating = 1
+no_size_hint = 1
+width = 377
+height = 643
+app_id = 'org.gnome.Calculator'
+
+[[rule.window_rule]]
+is_floating = 1
+no_size_hint = 1
+width = 377
+height = 643
+app_id = 'Impression'
+
+[[rule.window_rule]]
+is_floating = 1
+no_size_hint = 1
+width = 377
+height = 643
+app_id = '^org\.gnome\.clocks$'
+
+[[rule.window_rule]]
+is_floating = 1
+no_size_hint = 1
+width = 377
+height = 643
+app_id = '^io\.bassi\.Amberol$'
+
+[[rule.window_rule]]
+no_border = 1
+is_floating = 1
+is_global = 1
+width = 400
+height = 643
+app_id = 'clipse-gui'
+
+[[rule.window_rule]]
+is_floating = 1
+width = 1200
+height = 750
+app_id = '^chrome-jnpecgipniidlgicjocehkhajgdnjekh-Default$'
+
+[[rule.window_rule]]
+is_floating = 1
+width = 800
+height = 1000
+app_id = '^chrome-akpamiohjfcnimfljfndmaldlcfphjmp-Default$'
+
+[[rule.window_rule]]
+is_floating = 1
+width = 1200
+height = 750
+app_id = '^zapfast$'
+
+[[rule.window_rule]]
+is_floating = 1
+width = 1200
+height = 750
+app_id = '^thunderbird$'
+
+[[rule.window_rule]]
+is_floating = 1
+width = 1200
+height = 750
+app_id = '^org\.gnome\.SystemMonitor$'
+
+[[rule.window_rule]]
+is_floating = 1
+width = 1200
+height = 750
+app_id = '^io\.missioncenter\.MissionCenter$'
+
+[[rule.window_rule]]
+is_floating = 1
+width = 1140
+height = 720
+app_id = 'tlpui'
+
+[[rule.window_rule]]
+is_floating = 1
+width = 1200
+height = 750
+app_id = '^io\.github\.flattool\.Warehouse$'
+
+[[rule.window_rule]]
+is_floating = 1
+is_global = 1
+width = 500
+height = 200
+app_id = '^re\.sonny\.Junction$'
+
+[[rule.window_rule]]
+is_floating = 1
+width = 860
+height = 530
+app_id = '^org\.gnome\.Nautilus$'
+
+[[rule.window_rule]]
+is_floating = 1
+width = 860
+height = 530
+app_id = '^dev\.duxlabs\.files$'
+
+[[rule.window_rule]]
+is_floating = 1
+width = 860
+height = 530
+app_id = '^dev\.noctalia\.luciole(-chooser)?$'
+
+[[rule.window_rule]]
+is_floating = 1
+width = 860
+height = 530
+app_id = '^mpv$'
+
+[[rule.window_rule]]
+is_floating = 1
+width = 860
+height = 530
+app_id = '^nemo$'
+
+[[rule.window_rule]]
+is_floating = 1
+width = 860
+height = 530
+app_id = '^qimgv$'
+
+[[rule.window_rule]]
+is_floating = 1
+width = 860
+height = 890
+app_id = '^xdg-desktop-portal-gtk$'
+
+[[rule.window_rule]]
+is_floating = 1
+width = 860
+height = 530
+app_id = '^floatterm$'
+
+[[rule.window_rule]]
+is_floating = 1
+width = 860
+height = 530
+app_id = '^floatyazi$'
+
+[[rule.window_rule]]
+is_floating = 1
+is_unmanaged_global = 1
+is_overlay = 1
+no_force_center = 1
+no_blur = 1
+no_focus = 1
+app_id = '^(keyshow)$'
+title = '^Keyshow Overlay$'
+
+[[rule.window_rule]]
+is_floating = 1
+no_force_center = 1
+width = 469
+height = 806
+no_blur = 1
+app_id = '^(keyshow)$'
+title = '^Keyshow Settings$'
+
+[[rule.window_rule]]
+is_floating = 1
+is_fullscreen = 1
+is_open_silent = 1
+app_id = '^(at\.yrlf\.wl_mirror|wl-mirror)$'

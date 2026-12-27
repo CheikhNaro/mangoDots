@@ -22,7 +22,7 @@ location_column_width = 260
 miller_column_width = 237
 miller_icon_size = 28
 modified_column_width = 156
-name_column_width = 321
+name_column_width = 439
 operations_button = "busy"
 owner_column_width = 128
 permissions_column_width = 112
@@ -47,7 +47,7 @@ terminal_command = "kitty"
 thumbnail_max_file_mib = 176
 type_column_width = 76
 typing_mode = "filter"
-view_mode = "list"
+view_mode = "grid"
 
     [browser.keybinds]
     open_in_new_tab = []

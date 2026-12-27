@@ -28,7 +28,7 @@ cp -a "$here/matugen/templates" "$here/matugen/scripts" "$matugen_target/"
 sed "s|\$HOME|$HOME|g" "$here/matugen/config.toml" > "$matugen_target/config.toml"
 chmod +x "$matugen_target/scripts/"*.sh 2>/dev/null || true
 
-# Install app configs used by keybindings in mango/modules/binds.conf
+# Install app configs used by keybindings in mango/modules/binds.toml
 for app in rofi kitty foot yazi luciole snappy-switcher swaync quickpaper quickSoundWave telegram-desktop spicetify swayosd cava btop fastfetch prism-lock Vencord; do
     src="$here/$app"
     [ -d "$src" ] || continue

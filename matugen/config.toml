@@ -33,6 +33,11 @@ post_hook = '''sh -c 'f="$HOME/.cache/matugen/mango-border.conf"; mmsg dispatch 
 input_path = '~/.config/matugen/templates/kitty-colors.conf'
 output_path = '~/.config/kitty/themes/matugen.conf'
 
+[templates.monstar]
+input_path = '~/.config/matugen/templates/monstar-colors.conf'
+output_path = '~/.config/monstar/colors.conf'
+post_hook = 'pkill -USR1 -x monstar || true'
+
 [templates.yazi]
 input_path = '~/.config/matugen/templates/yazi-theme.toml'
 output_path = '~/.config/yazi/flavors/matugen.yazi/flavor.toml'
@@ -141,7 +146,6 @@ input_path = '~/.config/matugen/templates/cava-colors.ini'
 output_path = '~/.config/cava/themes/matugen'
 post_hook = 'pkill -USR2 -x cava || true'
 
-# [templates.quickscreenshot-colors]
-# input_path = '~/.config/matugen/templates/quickscreenshot-colors.json'
-# output_path = '~/.cache/matugen/quickscreenshot-colors.json'
-# post_hook = 'setsid -f python3 $HOME/.config/quickshell/quickScreenShot/scripts/sync_theme.py >/dev/null 2>&1 </dev/null'
+[templates.quickscreenshot-colors]
+input_path = '~/.config/matugen/templates/quickscreenshot-colors.json'
+output_path = '~/.cache/matugen/quickscreenshot-colors.json'

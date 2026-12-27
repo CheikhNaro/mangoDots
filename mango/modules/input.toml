@@ -1,10 +1,11 @@
-# ─────────────────────────── MangoWM — entrées ───────────────────────────
-# Traduction de modules/input.toml
+[global]
 
 # ── Clavier (US QWERTY + accents AltGr, rate 150, delay 300) ──
-xkb_rules_layout = us
+xkb_rules_layout = 'us'
+
 # AltGr (Alt droit) : e→é, ,→ç, 6→ê (mort), `→è (mort), '→é (mort)
-xkb_rules_variant = altgr-intl
+xkb_rules_variant = 'altgr-intl'
+
 # Alternative « compose » (3 touches) au lieu des touches mortes :
 # xkb_rules_options = compose:ralt
 repeat_rate = 175
@@ -20,16 +21,17 @@ mouse_accel_speed = 0.5
 
 # ── Périphérique spécifique (input.toml : epic-mouse-v1 sensitivity -0.5) ──
 # ⚠ Vérifie le nom exact avec `mmsg get all-devices` sous MangoWM et ajuste.
-device_rule=name:epic-mouse-v1,accel_speed:-0.5
-
 # ── Focus (follows_mouse=true, warp) ──
 focus_on_activate = 1
 sloppy_focus = 1
 warp_cursor = 1
-cursor_hide_on_keypress = 1
-cursor_hide_timeout = 0
+cursor_hide_on_keypress = 0
+cursor_hide_timeout = 5
 drag_warp_cursor = 1
 drag_corner = 3
 drag_tile_to_tile = 1
 axis_bind_apply_timeout = 100
 
+[[rule.device_rule]]
+name = 'epic-mouse-v1'
+accel_speed = -0.5

@@ -1,3 +1,4 @@
+[global]
 # ─────────────────────────── MangoWM — layer rules ───────────────────────────
 # Traduction de modules/layer_rules.toml (voir aussi animations.conf : layer_animations=1)
 #
@@ -5,71 +6,140 @@
 # et pour chaque paramètre c'est la DERNIÈRE règle qui le définit qui gagne.
 # Il n'y a pas de « premier match prioritaire ».
 # → Règles générales en haut, exceptions et cas particuliers en bas.
-
 # ── Défauts généraux ──────────────────────────────────────────────────────────
-
 # Toutes les surfaces Noctalia : blur activé, pas d'animation par défaut.
-layer_rule=no_blur:0,no_animation:1,layer_name:^noctalia
-
 # Waybar : blur activé, pas d'animation.
-layer_rule=no_blur:0,no_animation:1,layer_name:^waybar
-
 # ── Surfaces à ne jamais flouter ─────────────────────────────────────────────
-
 # Sélection de capture d'écran / OCR.
-layer_rule=no_animation:1,no_blur:1,layer_name:^noctalia-screenshot
-
 # Sélection slurp (évite le fantôme dans les screenshots).
-layer_rule=no_animation:1,no_blur:1,layer_name:selection
-
 # Le wallpaper reste net pour ne pas flouter tout l'arrière-plan.
-layer_rule=no_animation:1,no_blur:1,layer_name:^noctalia-wallpaper
-
 # quickshell : surface plein écran transparente, blur inutile et coûteux.
-layer_rule=no_blur:1,no_animation:0,layer_name:^quickshell$
-
 # Switcher de fenêtres : pas de blur.
-layer_rule=no_blur:0,layer_name:^snappy-switcher
-
 # Type d'animation pour le centre de contrôle swaync
 #layer_rule=animation_type_open:slide,animation_type_close:fade,layer_name:swaync-control-center
-layer_rule=no_blur:1,no_animation:0,layer_name:swaync-control-center
-
-# ── quickPaper ───────────────────────────────────────────────────────────────
-
+# QuickSoundWave
 # Ouverture / fermeture en fondu.
-layer_rule=no_blur:1,animation_type_open:fade,animation_type_close:fade,layer_name:^quickPaper$
-
 # Variante sans blur (blur_enabled=false dans son config.json).
-layer_rule=no_blur:1,animation_type_open:fade,animation_type_close:fade,layer_name:^quickPaper-noblur$
-layer_rule=no_blur:1,no_animation:1,layer_name:^quickscreenshot$
-layer_rule=no_blur:1,no_animation:1,layer_name:^quicksoundwave$
-
 # ── Widgets du bureau ────────────────────────────────────────────────────────
-
 # Widgets desktop : 
-layer_rule=no_blur:0,no_animation:1,layer_name:^noctalia-desktop-widget
-
 # Éditeur de widgets : même chose, mais après la règle générale des widgets.
-layer_rule=no_blur:1,no_animation:1,layer_name:^noctalia-desktop-widgets-editor
-layer_rule=no_blur:1,no_animation:1,layer_name:^noctalia-lockscreen-widgets-editor
-
 # Lockscreen : blur activé, pas d'animation.
-layer_rule=no_blur:1,no_animation:1,layer_name:^noctalia-lock
-
 # ── Barres et panneaux ───────────────────────────────────────────────────────
-
 # Noctalia anime ses propres surfaces : on désactive les animations Mango,
 # mais on garde le blur derrière les barres et panneaux.
-layer_rule=no_blur:0,no_animation:1,layer_name:^noctalia-panel
-layer_rule=no_blur:0,no_animation:1,layer_name:^noctalia-attached-panel
-layer_rule=no_blur:0,no_animation:1,layer_name:^noctalia-backdrop
-layer_rule=no_blur:0,no_animation:1,layer_name:^noctalia-bar
-
 # ── Lanceurs et overlays ─────────────────────────────────────────────────────
-
 # Rofi : croissance verticale depuis une barre, fermeture en fondu.
-layer_rule=no_blur:0,animation_type_open:grow,animation_type_close:fade,layer_name:^rofi$
-
 # wlogout : animations conservées (décommenter si utilisé).
 # layer_rule=no_animation:0,animation_type_open:zoom,animation_type_close:fade,layer_name:^logout_dialog$
+
+[[rule.layer_rule]]
+no_blur = 0
+no_animation = 1
+layer_name = '^noctalia'
+
+[[rule.layer_rule]]
+no_blur = 0
+no_animation = 1
+layer_name = '^waybar'
+
+[[rule.layer_rule]]
+no_animation = 1
+no_blur = 1
+layer_name = '^noctalia-screenshot'
+
+[[rule.layer_rule]]
+no_animation = 1
+no_blur = 1
+layer_name = 'selection'
+
+[[rule.layer_rule]]
+no_animation = 1
+no_blur = 1
+layer_name = '^noctalia-wallpaper'
+
+[[rule.layer_rule]]
+no_blur = 1
+no_animation = 0
+layer_name = '^quickshell$'
+
+[[rule.layer_rule]]
+no_blur = 0
+layer_name = '^snappy-switcher'
+
+[[rule.layer_rule]]
+no_blur = 1
+no_animation = 0
+layer_name = 'swaync-control-center'
+
+[[rule.layer_rule]]
+no_blur = 1
+no_shadow = 1
+layer_name = 'quickSoundWave'
+
+[[rule.layer_rule]]
+no_blur = 1
+animation_type_open = 'fade'
+animation_type_close = 'fade'
+layer_name = '^quickPaper$'
+
+[[rule.layer_rule]]
+no_blur = 1
+animation_type_open = 'fade'
+animation_type_close = 'fade'
+layer_name = '^quickPaper-noblur$'
+
+[[rule.layer_rule]]
+no_blur = 1
+no_animation = 1
+layer_name = '^quickscreenshot$'
+
+[[rule.layer_rule]]
+no_blur = 1
+no_animation = 1
+layer_name = '^quicksoundwave$'
+
+[[rule.layer_rule]]
+no_blur = 0
+no_animation = 1
+layer_name = '^noctalia-desktop-widget'
+
+[[rule.layer_rule]]
+no_blur = 1
+no_animation = 1
+layer_name = '^noctalia-desktop-widgets-editor'
+
+[[rule.layer_rule]]
+no_blur = 1
+no_animation = 1
+layer_name = '^noctalia-lockscreen-widgets-editor'
+
+[[rule.layer_rule]]
+no_blur = 1
+no_animation = 1
+layer_name = '^noctalia-lock'
+
+[[rule.layer_rule]]
+no_blur = 0
+no_animation = 1
+layer_name = '^noctalia-panel'
+
+[[rule.layer_rule]]
+no_blur = 0
+no_animation = 1
+layer_name = '^noctalia-attached-panel'
+
+[[rule.layer_rule]]
+no_blur = 0
+no_animation = 1
+layer_name = '^noctalia-backdrop'
+
+[[rule.layer_rule]]
+no_blur = 0
+no_animation = 1
+layer_name = '^noctalia-bar'
+
+[[rule.layer_rule]]
+no_blur = 0
+animation_type_open = 'grow'
+animation_type_close = 'fade'
+layer_name = '^rofi$'

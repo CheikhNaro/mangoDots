@@ -151,7 +151,7 @@ textbox-current-entry {
 message {
     enabled:                     true;
     expand:                      true;
-    margin:                      0px 0px 0px -20px;
+    margin:                      0px 0px 0px -30px;
     padding:                     4px;
     border:                      0px solid;
     border-radius:               10px;

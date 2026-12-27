@@ -69,10 +69,10 @@ dummy {
 textbox-prompt-colon {
     enabled:                     true;
     expand:                      false;
-    font:                        "JetBrainsMono Nerd Font Bold 12";
+    font:                        "JetBrainsMono Nerd Font Bold 14";
     str:                         "";
     width:                       44px;
-    padding:                     10px 8px 10px 0px;
+    padding:                     10px 6px 10px 0px;
     border-radius:               10px;
     background-color:            @urgent;
     text-color:                  @bg;
@@ -97,7 +97,7 @@ prompt {
     font:                        "JetBrainsMono Nerd Font Bold 12";
     padding:                     10px 10px;
     border-radius:               10px;
-    background-color:            @urgent;
+    background-color:            white;
     text-color:                  @bg;
     vertical-align:              0.5;
     horizontal-align:            0.5;

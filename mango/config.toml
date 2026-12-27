@@ -1,0 +1,18 @@
+[global]
+
+focus_on_activate = 1
+auto_reload_config = 1
+
+source = [
+    './modules/autostart.toml', 
+    './modules/monitors.toml', 
+    './modules/env.toml', 
+    './modules/layout.toml', 
+    './modules/appearance.toml', 
+    '~/.cache/matugen/mango-border.conf', 
+    './modules/animations.toml',
+    './modules/input.toml',
+    './modules/rules.toml',
+    './modules/layer_rules.toml', 
+    './modules/binds.toml'
+]

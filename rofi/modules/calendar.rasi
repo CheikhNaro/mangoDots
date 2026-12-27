@@ -48,7 +48,7 @@ inputbar {
     background-color:            transparent;
     background-image:            url("~/.config/rofi/assets/powermenu.jpg", width);
     text-color:                  @fg;
-    children:                    [ "textbox-prompt-colon",  "textbox-prompt-colons", "prompt" ];
+    children:                    [ "textbox-prompt-colon", "textbox-prompt-colons", "dummy", "prompt" ];
 }
 
 textbox-prompt-colon {

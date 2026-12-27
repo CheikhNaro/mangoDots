@@ -1,0 +1,111 @@
+/* Surcharges de control-center.rasi pour la disposition bento */
+mainbox   { spacing: 12px; children: [ "inputbar", "bento", "toprow", "bottom" ]; }
+
+/* Bannière : bouton power en haut à droite */
+inputbar  { children: [ "icon-userimage", "prompt", "powerbox" ]; }
+powerbox  { orientation: vertical; expand: false; width: 40px; children: [ "button-power", "dummy" ]; background-color: transparent; }
+prompt    { expand: true; }
+button-power { expand: false; padding: 11px 0px; border-radius: 10px; background-color: @urgent; }
+
+bento     { orientation: horizontal; expand: false; spacing: 12px; children: [ "mediabox", "sidebox" ]; background-color: transparent; }
+
+/* Tuile média : 3 cases, la pochette couvre toute la tuile */
+mediabox  { orientation: vertical; expand: false; width: 335px; spacing: 8px; padding: 10px; border-radius: 14px; background-color: @bg-alt; children: [ "dummy", "messagebar", "progressline", "controls" ]; }
+messagebar { expand: false; padding: 0px; children: [ "message" ]; background-color: transparent; }
+message   { margin: 0px; padding: 0px; background-color: transparent; text-color: white; }
+textbox   { horizontal-align: 0.5; background-color: transparent; }
+progressline { expand: false; padding: 2px 0px; border-radius: 2px; background-color: @bg; }
+controls  { orientation: horizontal; expand: false; spacing: 8px; children: [ "button-prev", "button-play", "button-next", "button-open" ]; background-color: transparent; }
+button-prev, button-play, button-next, button-open {
+    expand: true; padding: 7px 0px; border: 2px solid; border-color: transparent; border-radius: 8px;
+    font: "JetBrainsMono Nerd Font 14";
+    background-color: @bg; text-color: @fg; horizontal-align: 0.5; vertical-align: 0.5; cursor: pointer;
+}
+
+/* Colonne de droite (2 cases) : Wi-Fi, puis Bluetooth + Caffeine */
+sidebox   { orientation: vertical; expand: true; spacing: 12px; children: [ "button-wifi", "sidebottom" ]; background-color: transparent; }
+sidebottom { orientation: horizontal; expand: true; spacing: 12px; children: [ "button-bluetooth", "button-caffeine" ]; background-color: transparent; }
+button-wifi, button-bluetooth, button-caffeine {
+    expand: true; padding: 36px 0px; border-radius: 14px; font: "JetBrainsMono Nerd Font 10";
+    background-color: @bg-alt; cursor: pointer;
+}
+
+/* Rangée du haut : 5 boutons */
+toprow    { orientation: horizontal; expand: false; spacing: 12px; children: [ "button-brightness", "button-volume", "button-profile", "button-airplane", "button-dnd" ]; background-color: transparent; }
+button-brightness, button-volume, button-profile, button-airplane, button-dnd {
+    expand: true; padding: 26px 0px; border-radius: 10px; font: "JetBrainsMono Nerd Font 10";
+    background-color: @bg-alt; cursor: pointer;
+}
+
+/* Bas : petites tuiles (3 cases), puis heure au-dessus de la date (2 cases) */
+bottom    { orientation: horizontal; expand: false; spacing: 12px; children: [ "gridbox", "timecol" ]; background-color: transparent; }
+gridbox   { expand: false; width: 335px; children: [ "listview" ]; background-color: transparent; }
+listview  { columns: 3; lines: 2; flow: horizontal; }
+element   { padding: 20px 0px; }
+timecol   { orientation: vertical; expand: true; spacing: 12px; children: [ "button-clock", "button-date" ]; background-color: transparent; }
+button-clock, button-date {
+    expand: true; padding: 26px 0px; border-radius: 10px; font: "JetBrainsMono Nerd Font 10";
+    background-color: @bg-alt; cursor: pointer;
+}
+
+button-prev {
+    str: " ";
+    action: "kb-custom-5";
+}
+button-play {
+    str: " ";
+    action: "kb-custom-6";
+}
+button-next {
+    str: " ";
+    action: "kb-custom-7";
+}
+button-open {
+    str: "󰝚";
+    action: "kb-custom-8";
+}
+button-wifi {
+    str: " ";
+    action: "kb-custom-3";
+}
+button-bluetooth {
+    str: " ";
+    action: "kb-custom-4";
+}
+button-caffeine {
+    str: " ";
+    action: "kb-custom-10";
+}
+button-power {
+    str: " ";
+    action: "kb-custom-11";
+    font: "JetBrainsMono Nerd Font 10";
+}
+button-clock {
+    str: " ";
+    action: "kb-custom-12";
+}
+button-date {
+    str: " ";
+    action: "kb-custom-18";
+}
+button-brightness {
+    str: " ";
+    action: "kb-custom-13";
+}
+button-volume {
+    str: " ";
+    action: "kb-custom-14";
+}
+button-profile {
+    str: " ";
+    action: "kb-custom-15";
+}
+button-airplane {
+    str: " ";
+    action: "kb-custom-16";
+}
+button-dnd {
+    str: " ";
+    action: "kb-custom-17";
+}

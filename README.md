@@ -64,7 +64,7 @@ The raw patch file is also tracked in [`mango/patches/mangowm.patch`](mango/patc
 ## Theming & Wallpaper (`matugen` + `awww`)
 
 - **[matugen](https://github.com/InioX/matugen)** generates all color files from the current wallpaper, using `matugen/config.toml`, `matugen/templates/` and the post-hooks in `matugen/scripts/`.
-- **[awww](https://codeberg.org/LGFae/awww)** is the Wayland wallpaper daemon (`awww-daemon`). `mango/modules/autostart.conf` runs `awwwStart` (a small helper installed in `~/.local/bin/awwwStart`, equivalent to `mango/scripts/awww-autostart.sh`) which starts `awww-daemon --no-cache` and fades in the last wallpaper.
+- **[awww](https://codeberg.org/LGFae/awww)** is the Wayland wallpaper daemon (`awww-daemon`). `mango/modules/autostart.toml` runs `awwwStart` (a small helper installed in `~/.local/bin/awwwStart`, equivalent to `mango/scripts/awww-autostart.sh`) which starts `awww-daemon --no-cache` and fades in the last wallpaper.
 
 ### Installing the dependencies
 
@@ -79,8 +79,8 @@ The configuration is **MangoWM + bash/Python + matugen**. Core requirements:
 | **python3** + PyGObject + Cairo + Pillow | `mangomon_gui.py`, `polkit-agent-rofi.py`, `polkit-eye-overlay.py` | `python3` `python3-gobject` `python3-cairo` `python3-Pillow` |
 | GTK3 + layer-shell + polkit GIR | Polkit agent and monitor GUI | `gtk+3` `gtk-layer-shell` `polkit` |
 | **rofi** (+ `rofiDots`) | Polkit prompt, launcher, menus, screenshot/clipboard applets | `rofi` |
-| **wl-clipboard** (`wl-paste`) | Clipboard watchers in `autostart.conf` | `wl-clipboard` |
-| **clipse** / `clipse-gui` | Clipboard daemon from `autostart.conf` | upstream/source |
+| **wl-clipboard** (`wl-paste`) | Clipboard watchers in `autostart.toml` | `wl-clipboard` |
+| **clipse** / `clipse-gui` | Clipboard daemon from `autostart.toml` | upstream/source |
 | **swayidle** + **wlr-randr** | Idle/lock/suspend and DPMS control | `swayidle` `wlr-randr` |
 | **prism-lock** | Screen locker (`swayidle.sh`) | bundled in `local-bin/` → `~/.local/bin/prism-lock` |
 | **SwayOSD** (`swayosd-server`, `swayosd-client`) + PipeWire (`pw-play`) | Volume/brightness/media OSD | `swayosd` `pipewire` |
@@ -138,18 +138,18 @@ awww img /path/to/wallpaper --transition-type any --transition-duration 1.5
 
 ```text
 mango/
-├── config.conf              # Main entry point sourcing all modules
+├── config.toml              # Main entry point listing the modules
 ├── modules/
-│   ├── animations.conf      # Window, tag, layer, overview, and grow animations
-│   ├── appearance.conf      # Borders, gaps, blur, shadows, corner radius
-│   ├── autostart.conf       # Session services (awwwStart, waybar, swayosd, cliphist watchers, etc.)
-│   ├── binds.conf           # Keybindings and mouse bindings
-│   ├── env.conf             # Wayland / toolkit environment variables
-│   ├── input.conf           # Keyboard, touchpad, and pointer settings
-│   ├── layer_rules.conf     # Layer-shell rules (rofi, quickPaper, quickSoundWave, etc.)
-│   ├── layout.conf          # Dwindle, scroller, master-stack, and tag layouts
-│   ├── monitors.conf        # Monitor layout, scale, and refresh rates
-│   └── rules.conf           # Per-app window rules
+│   ├── animations.toml      # Window, tag, layer, overview, and grow animations
+│   ├── appearance.toml      # Borders, gaps, blur, shadows, corner radius
+│   ├── autostart.toml       # Session services (awwwStart, waybar, swayosd, cliphist watchers, etc.)
+│   ├── binds.toml           # Keybindings and mouse bindings
+│   ├── env.toml             # Wayland / toolkit environment variables
+│   ├── input.toml           # Keyboard, touchpad, and pointer settings
+│   ├── layer_rules.toml     # Layer-shell rules (rofi, quickPaper, quickSoundWave, etc.)
+│   ├── layout.toml          # Dwindle, scroller, master-stack, and tag layouts
+│   ├── monitors.toml        # Monitor layout, scale, and refresh rates
+│   └── rules.toml           # Per-app window rules
 ├── patches/
 │   └── mangowm.patch        # Custom patch maintained against upstream MangoWM
 └── scripts/
@@ -168,10 +168,10 @@ mango/
 
 matugen/
 ├── config.toml              # matugen hooks (template input/output paths, post-hooks)
-├── templates/               # Color templates (rofi, kitty, GTK, waybar, swaync, swayosd, quickSoundWave, starship, prism-lock, spicetify, ...)
+├── templates/               # Color templates (rofi, kitty, GTK, waybar, swaync, swayosd, quickSoundWave, starship, prism-lock, spicetify, monstar, ...)
 └── scripts/                 # Post-hook helpers (restart-swayosdd, gruvbox-plus-icons-apply, sddm-pixie-sync)
 
-# Application configs for apps launched by keybindings in mango/modules/binds.conf
+# Application configs for apps launched by keybindings in mango/modules/binds.toml
 faces/                       # Avatar images installed to ~/.faces (control center avatar)
 rofi/                        # Rofi menus, scripts and assets (also available standalone in rofiDots)
 ├── config.rasi              # Main Rofi config (rofiLauncher)
@@ -181,7 +181,7 @@ rofi/                        # Rofi menus, scripts and assets (also available st
 ├── assets/                  # Side/powermenu artwork, feather icons & emoji category lists
 └── scripts/                 # launcher.sh, control-center.sh, clipboard.sh, screenshot.sh, etc.
 kitty/                       # Terminal (Super + Return, Super + K, Super + Shift + E)
-foot/                        # Optional terminal config (foot binds are commented out in binds.conf)
+foot/                        # Optional terminal config (foot binds are commented out in binds.toml)
 yazi/                        # File manager (Super + Shift + E)
 luciole/                     # File manager (Super + E)
 snappy-switcher/             # Alt + Tab window switcher
@@ -199,7 +199,7 @@ Vencord/                     # Discord mod config (settings + themes)
 zapfast/                     # Zapfast themes only (themes/)
 zed/                         # Zed editor themes only (themes/)
 
-# Helpers and binaries installed to ~/.local/bin (required by binds.conf, autostart.conf, matugen)
+# Helpers and binaries installed to ~/.local/bin (required by binds.toml, autostart.toml, matugen)
 local-bin/
 ├── adwaita-icon-sync        # Adwaita folder icon theme sync (matugen/adwaita)
 ├── awwwStart                # Start awww-daemon and fade in the last wallpaper (autostart)
@@ -210,7 +210,7 @@ local-bin/
 ├── prism-lock               # Screen locker binary (swayidle.sh / rofi)
 └── quickpaper               # Wallpaper picker binary (Super + W)
 
-# Installed separately from their own repositories (required by binds.conf & autostart.conf):
+# Installed separately from their own repositories (required by binds.toml & autostart.toml):
 quickshell/                  # Optional QML runtime used by quickWidgets
 
 ```
@@ -288,7 +288,7 @@ rm -rf /tmp/rofiDots
 
 ## Essential Keybindings
 
-All bindings are defined in [`mango/modules/binds.conf`](mango/modules/binds.conf).
+All bindings are defined in [`mango/modules/binds.toml`](mango/modules/binds.toml).
 
 ### Applications & Tools
 | Keybind | Action |
@@ -369,7 +369,7 @@ All bindings are defined in [`mango/modules/binds.conf`](mango/modules/binds.con
 | **quickWidgets** | [CheikhNaro/quickWidgets](https://github.com/CheikhNaro/quickWidgets) | Hub repository for all Quickshell widgets below |
 | **quickScreenShot** | [CheikhNaro/quickScreenShot](https://github.com/CheikhNaro/quickScreenShot) | Legacy Quickshell screenshot overlay (current `Print` uses rofiDots `screenshot.sh`) |
 | **quickPaper** | [CheikhNaro/quickPaper](https://github.com/CheikhNaro/quickPaper) | Slanted wallpaper carousel bound to `Super + W` |
-| **quickSoundWave** | [CheikhNaro/quickSoundWave](https://github.com/CheikhNaro/quickSoundWave) | Audio-reactive bottom wave visualizer launched in `autostart.conf` |
+| **quickSoundWave** | [CheikhNaro/quickSoundWave](https://github.com/CheikhNaro/quickSoundWave) | Audio-reactive bottom wave visualizer launched in `autostart.toml` |
 | **matugen** | [InioX/matugen](https://github.com/InioX/matugen) | Generates every color file from the current wallpaper (config + templates in `matugen/`) |
 | **awww** | [LGFae/awww](https://codeberg.org/LGFae/awww) | Wayland wallpaper daemon (`awww-daemon`), started by `mango/scripts/awww-autostart.sh` |
 | **prism-lock** | [Hellcat5011/prism-lock](https://github.com/Hellcat5011/prism-lock) | Lockscreen using the matugen-generated palette |

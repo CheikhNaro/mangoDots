@@ -80,15 +80,29 @@ hex_to_formats() {
 	}'
 }
 
-# Toggle / switch: close this menu or another open rofi
-rofi_toggle 'colorpicker.rasi'
+freeze_pid=""
 
-if [[ ${1:-} != history ]]; then
-	picked="$(iris -z 2 -r 145 --pick --copy  2>/dev/null)" || exit 0
-	[[ $picked =~ ^#[[:xdigit:]]{6}$ ]] || exit 1
-	hex_upper="${picked^^}"
-	save_history "$hex_upper"
-fi
+# Fige l'écran (control center compris) et attend que l'image soit en place.
+freeze_screen() {
+	command -v wayfreeze >/dev/null 2>&1 || {
+		command -v notify-send >/dev/null 2>&1 && notify-send -u low "wayfreeze introuvable : écran non figé"
+		return 0
+	}
+	local fifo="${XDG_RUNTIME_DIR:-/tmp}/colorpicker-freeze.$$"
+	mkfifo "$fifo" || return 0
+	exec 9<>"$fifo"
+	wayfreeze --after-freeze-timeout 100 --after-freeze-cmd "echo > '$fifo'" >/dev/null 2>&1 9>&- &
+	freeze_pid=$!
+	read -r -t 2 -u 9 _
+	exec 9>&-
+	rm -f -- "$fifo"
+}
+
+unfreeze_screen() {
+	[[ -n $freeze_pid ]] && kill "$freeze_pid" 2>/dev/null
+	freeze_pid=""
+}
+trap unfreeze_screen EXIT
 
 # Close the control center (or any other open rofi),
 # otherwise the format menu cannot show up. The script itself continues.
@@ -100,10 +114,32 @@ rofi_gone() {
 	done
 	return 1
 }
-if pgrep -x rofi >/dev/null 2>&1; then
-	pkill -x rofi
-	rofi_gone || { pkill -KILL -x rofi; rofi_gone; }
+close_rofi() {
+	if pgrep -x rofi >/dev/null 2>&1; then
+		pkill -x rofi
+		rofi_gone || { pkill -KILL -x rofi; rofi_gone; }
+	fi
+}
+
+# Toggle : si le menu du color picker est déjà ouvert, on le ferme.
+if pgrep -f 'rofi .*colorpicker\.rasi' >/dev/null 2>&1; then
+	close_rofi
+	exit 0
 fi
+
+if [[ ${1:-} != history ]]; then
+	# L'ordre compte : figer, puis fermer rofi (il reste visible dans
+	# l'image figée et ne capte plus le clavier), puis choisir la couleur.
+	freeze_screen
+	[[ -n ${COLORPICKER_READY:-} ]] && : >"$COLORPICKER_READY"
+	close_rofi
+	picked="$(iris -z 2 -r 145 --pick --copy  2>/dev/null)" || exit 0
+	unfreeze_screen
+	[[ $picked =~ ^#[[:xdigit:]]{6}$ ]] || exit 1
+	hex_upper="${picked^^}"
+	save_history "$hex_upper"
+fi
+close_rofi
 
 show_history() {
 	if [[ ! -s $history_file ]]; then

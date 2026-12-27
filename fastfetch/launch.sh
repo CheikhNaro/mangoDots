@@ -8,8 +8,8 @@ STATE_FILE="$CONFIG_DIR/current_state"
 FIXED_FLAG="$CONFIG_DIR/.fixed_logo"
 
 # ─── Thème par défaut si inexistant ───
-[ ! -f "$THEME_FILE" ] && echo "JujutsuKaisen" > "$THEME_FILE"
-THEME=$(cat "$THEME_FILE" 2>/dev/null || echo "JujutsuKaisen")
+[ ! -f "$THEME_FILE" ] && echo "JJK" > "$THEME_FILE"
+THEME=$(cat "$THEME_FILE" 2>/dev/null || echo "JJK")
 
 # ─── Fonction de détection du type de logo et lancement ───
 run_fastfetch() {
@@ -33,6 +33,8 @@ run_fastfetch() {
         if [[ -n "$KITTY_WINDOW_ID" || "$TERM" == "xterm-kitty" ]]; then
             logo_type="kitty-direct"
         elif [[ "$TERM_PROGRAM" == "WezTerm" || -n "$WEZTERM_PANE" || "$TERM" == "wezterm" ]]; then
+            logo_type="kitty-direct"
+        elif [[ "$TERM_PROGRAM" == "ghostty" || "$TERM" == "xterm-ghostty" ]]; then
             logo_type="kitty-direct"
         elif [[ "$TERM" == "foot" || "$TERM" == foot-* ]]; then
             logo_type="sixel"

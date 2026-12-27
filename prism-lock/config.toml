@@ -22,7 +22,7 @@ alignment = "right"
 
 # Picture behind the design ("~/" is your home folder). Empty: the background colour only.
 # Most designs are built from the picture and look best with one.
-wallpaper = "~/Images/Wallpaper/oil_painting2.jpg"
+wallpaper = "~/Images/Wallpaper/wallhaven-ogg3em.png"
 
 # Font family of the text.
 font = "The Last Shuriken"
