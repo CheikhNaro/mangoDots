@@ -165,41 +165,38 @@ os_pretty_name() {
 	printf '%s' "${pretty:-${name:-unknown}}"
 }
 
-# Static header lines (user, host, compositor, distro) cached on disk:
-# they do not change between openings, so avoid querying the compositor and
-# /etc/passwd every time.
+# Header lines (user, host, compositor, distro). User/account and hostname are
+# read live on every run (so `chfn`/hostname changes show up immediately); the
+# slow compositor/distro lookup is cached, keyed on the live values.
 static_info_cache="$cache_icons/.static"
 static_info_load() {
 	local host_key="" cached key
+	local account_name user_name host_name desktop_name os_name gecos
 	IFS= read -r host_key < /proc/sys/kernel/hostname 2>/dev/null || true
-	key="${XDG_CURRENT_DESKTOP:-}:${USER:-$(id -un)}:${host_key}"
-	local account_name user_name host_name desktop_name os_name line ver
-	if [ -r "$static_info_cache" ]; then
-		{ IFS= read -r cached; IFS= read -r account_name; IFS= read -r user_name
-		  IFS= read -r host_name; IFS= read -r desktop_name; IFS= read -r os_name; } <"$static_info_cache"
-		if [ "$cached" = "$key" ] && [ -n "$host_name" ]; then
-			static_user="${user_name:-$account_name}"
-			static_host="$host_name"
-			static_desktop="$desktop_name"
-			static_os="$os_name"
-			static_account="$account_name"
-			return 0
-		fi
-	fi
+	host_key="${host_key:-$(hostname 2>/dev/null)}"
 	account_name="${USER:-$(id -un)}"
 	user_name=""
 	if IFS=: read -r _ _ _ _ gecos _ _ < <(getent passwd "$account_name" 2>/dev/null); then
 		user_name="${gecos%%,*}"
 	fi
-	host_name="$(< /proc/sys/kernel/hostname)"
+	key="${XDG_CURRENT_DESKTOP:-}:${account_name}:${user_name}:${host_key}"
+	static_account="$account_name"
+	static_user="${user_name:-$account_name}"
+	static_host="$host_key"
+	if [ -r "$static_info_cache" ]; then
+		{ IFS= read -r cached; IFS= read -r _; IFS= read -r _
+		  IFS= read -r _; IFS= read -r desktop_name; IFS= read -r os_name; } <"$static_info_cache"
+		if [ "$cached" = "$key" ] && [ -n "$desktop_name" ]; then
+			static_desktop="$desktop_name"
+			static_os="$os_name"
+			return 0
+		fi
+	fi
 	desktop_name="$(compositor_label)"
 	os_name="$(os_pretty_name)"
-	printf '%s\n%s\n%s\n%s\n%s\n%s\n' "$key" "$account_name" "$user_name" "$host_name" "$desktop_name" "$os_name" >"$static_info_cache" 2>/dev/null || true
-	static_user="${user_name:-$account_name}"
-	static_host="$host_name"
+	printf '%s\n%s\n%s\n%s\n%s\n%s\n' "$key" "$account_name" "$user_name" "$host_key" "$desktop_name" "$os_name" >"$static_info_cache" 2>/dev/null || true
 	static_desktop="$desktop_name"
 	static_os="$os_name"
-	static_account="$account_name"
 }
 
 launch_applet() {
