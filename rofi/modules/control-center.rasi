@@ -26,7 +26,6 @@ window {
     width:                       600px;    /* 6 x 80px + 5 x 17px + margins */
     x-offset:                    0px;
     y-offset:                    0px;
-
     margin:                      0px;
     padding:                     0px;
     border:                      3px solid;
@@ -50,15 +49,31 @@ mainbox {
 inputbar {
     enabled:                     true;
     spacing:                     15px;
-    padding:                     10px 10px;
+    padding:                     10px 0px;
     border:                      0px;
     border-radius:               15px;
     border-color:                @accent;
     background-color:            transparent;
     background-image:            url("~/.config/rofi/assets/powermenu.jpg", width);
     text-color:                  @fg;
-    children:                    [ "icon-userimage", "prompt", "powerbox" ];
+    children:                    [ "icon-userimage", "button-wallpaper", "powerbox" ];
     fixed-height:                true;     
+}
+
+/* Bannière cliquable : ouvre ROFI_WALLPAPER_CMD (settings.conf).
+ * Le texte d'info (utilisateur, bureau, OS, uptime) est dessiné par
+ * control-center.sh dans l'image de fond SVG de ce bouton. */
+button-wallpaper {
+    expand:                      true;
+    border:                      0px;
+    border-radius:                0px;
+    padding:                     0px;
+    margin:                      0px;
+    background-color:            transparent;
+    background-image:            none;
+    text-color:                  transparent;
+    cursor:                      pointer;
+    action:                      "kb-custom-19";   /* ROFI_RETV=28 : wallpaper picker */
 }
 
 icon-userimage {
@@ -66,6 +81,7 @@ icon-userimage {
     size:                        135px;      /* 102px + 2×3px border = 108px (proportional to the old 650px width) */
     fixed-height:                true; 
     padding:                     0px;
+    margin: 0 0 0 10;
     border:                      3px solid;
     border-radius:               100%;       /* 100% = circle | 16px = rounded square */
     border-color:                @accent;
@@ -79,29 +95,21 @@ dummy {
     background-color:            transparent;
 }
 
-prompt {
-    enabled:                     true;
-    font:                        "The Last Shuriken 16";
-    markup:                      true;
-    margin:                      0px;
-    padding:                     0px;
-    border-radius:               10px;
-    background-color:            transparent;
-    text-color:                  white;
-    horizontal-align:            0.0;
-    vertical-align:              0.5;
-}
-
 /* Bannière : bouton power en haut à droite */
-prompt    { expand: true; }
-powerbox  { orientation: vertical; expand: false; width: 40px; children: [ "powerrow", "dummy" ]; background-color: transparent; }
-powerrow  { orientation: horizontal; expand: false; children: [ "dummy", "button-power" ]; background-color: transparent; }
+powerbox  { orientation: vertical; expand: false; width: 59px; padding: 0px 15px 0px 0px; children: [ "powerrow", "dummy" ]; background-color: transparent; }
+powerrow  { orientation: horizontal; expand: false; spacing: 0px; children: [ "dummy", "button-power" ]; background-color: transparent; }
+
 button-power {
-    expand: false; width: 40px; padding: 11px 0px; border-radius: 10px;
-    background-color: @urgent; cursor: pointer;
-    font: "JetBrainsMono Nerd Font 10";
-    str: " ";
-    action: "kb-custom-11";   /* ROFI_RETV=20 : powermenu */
+    expand:            false;
+    width:             44px;
+    padding:           14px 0px;
+    margin:            0px;
+    background-color:  transparent;
+    border-radius:     15px;
+    cursor:            pointer;
+    font:              "JetBrainsMono Nerd Font 10";
+    str:               " ";
+    action:            "kb-custom-11";
 }
 
 /*****----- Clock bar + hover pill -----*****/

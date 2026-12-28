@@ -425,5 +425,6 @@ declare -gA ROFI_TRANSLATIONS=(
   ["powertop is not installed"]="powertop غير مثبت"
   ["request failed"]="فشل الطلب"
   ["swayidle is not running"]="swayidle لا يعمل"
+  ["swayidle.sh not found"]="swayidle.sh غير موجود"
   ["… (see Read in full)"]="… (انظر قراءة كاملة)"
 )

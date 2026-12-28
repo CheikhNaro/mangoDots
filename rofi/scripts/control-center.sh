@@ -90,6 +90,15 @@ pango_set() {
 	P="$s"
 }
 
+# XML-escape $1 into the global variable XML (no fork).
+xml_set() {
+	local s="$1"
+	s="${s//&/\&amp;}"
+	s="${s//</\&lt;}"
+	s="${s//>/\&gt;}"
+	XML="$s"
+}
+
 # Readable compositor name, derived from XDG_CURRENT_DESKTOP (dynamic).
 compositor_name() {
 	local raw="${XDG_CURRENT_DESKTOP:-}"
@@ -169,11 +178,10 @@ static_info_load() {
 		{ IFS= read -r cached; IFS= read -r account_name; IFS= read -r user_name
 		  IFS= read -r host_name; IFS= read -r desktop_name; IFS= read -r os_name; } <"$static_info_cache"
 		if [ "$cached" = "$key" ] && [ -n "$host_name" ]; then
-			pango_set " ${user_name:-$account_name}"
-			static_user="$P"
-			pango_set "$host_name"; static_host="$P"
-			pango_set "$desktop_name"; static_desktop="$P"
-			pango_set "$os_name"; static_os="$P"
+			static_user="${user_name:-$account_name}"
+			static_host="$host_name"
+			static_desktop="$desktop_name"
+			static_os="$os_name"
 			static_account="$account_name"
 			return 0
 		fi
@@ -187,10 +195,10 @@ static_info_load() {
 	desktop_name="$(compositor_label)"
 	os_name="$(os_pretty_name)"
 	printf '%s\n%s\n%s\n%s\n%s\n%s\n' "$key" "$account_name" "$user_name" "$host_name" "$desktop_name" "$os_name" >"$static_info_cache" 2>/dev/null || true
-	pango_set " ${user_name:-$account_name}"; static_user="$P"
-	pango_set "$host_name"; static_host="$P"
-	pango_set "$desktop_name"; static_desktop="$P"
-	pango_set "$os_name"; static_os="$P"
+	static_user="${user_name:-$account_name}"
+	static_host="$host_name"
+	static_desktop="$desktop_name"
+	static_os="$os_name"
 	static_account="$account_name"
 }
 
@@ -274,6 +282,9 @@ do_action() {
 		monitor)      launch_external "$HOME/.config/mango/scripts/mangomon_gui.py" ;;
 		notifications) (sleep 0.1; env -u ROFI_RETV swaync-client -t -sw) >/dev/null 2>&1 & exit 0 ;;
 		wallhaven)    (sleep 0.1; quickpaper wallhaven) >/dev/null 2>&1 & exit 0 ;;
+		wallpaper)    if [ -n "$ROFI_WALLPAPER_CMD" ]; then
+			(sleep 0.1; env -u ROFI_RETV bash -c "$ROFI_WALLPAPER_CMD") >/dev/null 2>&1 & exit 0
+		fi ;;
 		qrcode)       launch_applet "qrcode.sh" ;;
 		clock)     launch_applet "clock.sh" ;;
 		avatar)       (sleep 0.1; env -u ROFI_RETV xdg-open "$ROFI_AVATAR_DIR") >/dev/null 2>&1 & exit 0 ;;
@@ -444,6 +455,29 @@ tile() {
 	printf '\0theme\x1f%s { background-image: url("%s", width); }\n' "$1" "$file"
 }
 
+# Bannière cliquable de l'inputbar : dessine les infos en SVG dans le bouton
+# (326x141 = zone entre l'avatar et le bouton power). Définit $banner_file.
+banner_svg() {
+	local svg key file u d o up
+	xml_set "$1"; u="$XML"
+	xml_set "$2"; d="$XML"
+	xml_set "$3"; o="$XML"
+	xml_set "$4"; up="$XML"
+	svg="<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"652\" height=\"282\" viewBox=\"0 0 326 141\">"
+	svg+="<text x=\"2\" y=\"44\" font-family=\"The Last Shuriken\" font-size=\"21.33\" fill=\"#ffffff\">&#xEA00; ${u}</text>"
+	svg+="<text x=\"2\" y=\"74\" font-family=\"JetBrainsMono Nerd Font\" font-weight=\"bold\" font-size=\"16\" fill=\"#ffffff\">${d}</text>"
+	svg+="<text x=\"2\" y=\"97\" font-family=\"JetBrainsMono Nerd Font\" font-weight=\"bold\" font-size=\"16\" fill=\"#ffffff\">${o}</text>"
+	svg+="<text x=\"2\" y=\"120\" font-family=\"JetBrainsMono Nerd Font\" font-weight=\"bold\" font-size=\"16\" fill=\"#ffffff\">${up}</text>"
+	svg+="</svg>"
+	key="$(printf '%s' "$svg" | md5sum)"
+	file="$cache_icons/cc-banner-${key%% *}.svg"
+	if [ ! -s "$file" ]; then
+		rm -f -- "$cache_icons"/cc-banner-*.svg
+		printf '%s' "$svg" >"$file"
+	fi
+	banner_file="$file"
+}
+
 # Actually stops the displayed player (mpv closes completely).
 media_control() {
 	local player
@@ -512,7 +546,7 @@ cc_uptime() {
 }
 
 print_menu() {
-	local label prompt_text message_text account_name user_name host_name desktop_name os_name dnd_state power_profile profile_icon recording=0 airplane_on=0 volume_muted=0 active_idx=() urgent_idx=() on=() i active="" entry name svg bluetooth_powered status_dir pid wifi_state caffeine_state recorder_state player_state brightness_state clock_state track_data track_line now line
+	local label message_text account_name user_name host_name desktop_name os_name dnd_state power_profile profile_icon recording=0 airplane_on=0 volume_muted=0 active_idx=() urgent_idx=() on=() i active="" entry name svg bluetooth_powered status_dir pid wifi_state caffeine_state recorder_state player_state brightness_state clock_state track_data track_line now line
 	[ -d "$cache_icons" ] || mkdir -p "$cache_icons" 2>/dev/null || true
 	static_info_load
 	account_name="$static_account"
@@ -523,8 +557,7 @@ print_menu() {
 	local up_text up_label
 	cc_uptime
 	tvar up_label "Up : %s" "$up_text"
-	# line_height (Pango >= 1.50): line spacing of prompt lines (factor, 1.0 = normal).
-	prompt_text="<span line_height='1.3'>${user_name}&#10;<span font_desc='JetBrainsMono Nerd Font Bold 12'>${desktop_name}</span>&#10;<span font_desc='JetBrainsMono Nerd Font Bold 12'>${os_name}</span>&#10;<span font_desc='JetBrainsMono Nerd Font Bold 12'>${up_label}</span></span>"
+	banner_svg "$user_name" "$desktop_name" "$os_name" "$up_label"
 	if [ "$ROFI_LANG" = en ]; then
 		LC_TIME=C printf -v now '%(%I:%M %p ~ %a %d %B)T' -1
 	else
@@ -762,8 +795,9 @@ print_menu() {
 			printf '\0theme\x1f%s\n' 'button-stop { background-color: transparent; text-color: transparent; }'
 		fi
 	fi
-	tile button-power 40 40 "$(svg_icon power 9 9 22 '#000000')"
-	printf '\0prompt\x1f%s\n' "$prompt_text"
+	local power_radius=100   # 18 = cercle, 10 = carré arrondi, 0 = carré
+	tile button-power 44 44 "<rect x=\"4\" y=\"4\" width=\"36\" height=\"36\" rx=\"$power_radius\" fill=\"$(theme_color urgent '#ffb4ab')\"/>$(svg_icon power 13 13 18 '#000000')"
+	printf '\0theme\x1fbutton-wallpaper { background-image: url("%s", both); }\n' "$banner_file"
 	printf '\0message\x1f%s\n' "$message_text"
 	printf '\0active\x1f%s\n' "$active"
 	if [ "${#urgent_idx[@]}" -gt 0 ]; then
@@ -839,6 +873,7 @@ if [ -n "$ROFI_RETV" ]; then
 		25) do_action airplane ;;
 		26) do_action dnd ;;
 		27) do_action calendar ;;
+		28) do_action wallpaper ;;
 	esac
 	print_menu
 	exit 0

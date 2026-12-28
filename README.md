@@ -177,7 +177,7 @@ rofi/                        # Rofi menus, scripts and assets (also available st
 ├── config.rasi              # Main Rofi config (rofiLauncher)
 ├── colors.rasi              # matugen-generated color palette
 ├── modules/                 # flat theme modules (launcher, control-center, clipboard, powermenu, screenshot, ...)
-├── locales/                 # Rofi locale catalogues (7 languages, 425 keys each; en built-in fallback)
+├── locales/                 # Rofi locale catalogues (7 languages, 426 keys each; en built-in fallback)
 ├── assets/                  # Side/powermenu artwork, feather icons & emoji category lists
 └── scripts/                 # launcher.sh, control-center.sh, clipboard.sh, screenshot.sh, etc.
 kitty/                       # Terminal (Super + Return, Super + K, Super + Shift + E)

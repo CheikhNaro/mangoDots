@@ -425,5 +425,6 @@ declare -gA ROFI_TRANSLATIONS=(
   ["powertop is not installed"]="powertop n'est pas installé"
   ["request failed"]="échec de la requête"
   ["swayidle is not running"]="swayidle n'est pas en cours d'exécution"
+  ["swayidle.sh not found"]="swayidle.sh introuvable"
   ["… (see Read in full)"]="… (voir Lire en entier)"
 )

@@ -7,6 +7,7 @@ ROFI_CONFIG_DIR="${ROFI_CONFIG_DIR:-$HOME/.config/rofi}"
 source "$ROFI_CONFIG_DIR/scripts/lib/settings.sh"
 
 OSD_CLIENT="$ROFI_OSD_CLIENT"
+SWAYIDLE_SCRIPT="${XDG_CONFIG_HOME:-$HOME/.config}/mango/scripts/swayidle.sh"
 
 notify() {
     "$OSD_CLIENT" --custom-message "$1" --custom-icon preferences-system-power-management
@@ -18,17 +19,17 @@ is_on() { [[ -f "$STATE" ]] && ! pgrep -x -u "$UID" swayidle >/dev/null; }
 
 on() {
     is_on && return
-    pid=$(pgrep -x -u "$UID" swayidle | head -n1)
-    [[ -n "$pid" ]] || { notify "$(t "swayidle is not running")"; return 1; }
-    cp "/proc/$pid/cmdline" "$STATE"    # keep the exact command
+    pgrep -x -u "$UID" swayidle >/dev/null || { notify "$(t "swayidle is not running")"; return 1; }
+    : > "$STATE"
     pkill -x -u "$UID" swayidle
     notify "$(t "Enabled: no sleep")"
 }
 
 off() {
     is_on || { rm -f "$STATE"; return; }
-    mapfile -d '' -t cmd < "$STATE"
-    setsid -f "${cmd[@]}" >/dev/null 2>&1
+    # relance le script : les délais modifiés sont pris en compte
+    [[ -r "$SWAYIDLE_SCRIPT" ]] || { notify "$(t "swayidle.sh not found")"; return 1; }
+    setsid -f bash "$SWAYIDLE_SCRIPT" >/dev/null 2>&1
     rm -f "$STATE"
     notify "$(t "Disabled: sleep restored")"
 }
