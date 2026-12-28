@@ -19,9 +19,10 @@ configuration {
     font:                       "JetBrainsMono Nerd Font Bold 12";
 
     matching:                   "fuzzy";
-    /* true = alphabetical sorting (A-Z) of desktop entries */
-    sort:                       true;
-    sorting-method:             "fzf";
+    /* false = keep strict alphabetical order (A-Z) even while filtering.
+     * true would re-sort filtered results by score (fzf/levenshtein). */
+    sort:                       false;
+    sorting-method:             "normal";
     drun-match-fields:          "name,generic";
     hover-select:               false;
 }

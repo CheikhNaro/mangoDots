@@ -73,10 +73,21 @@ if [ "${ROFI_PREVIEW:-on}" = "off" ]; then
 fi
 
 # (side.jpg is updated by side-image.sh after a wallpaper change)
-LC_COLLATE_VAL="C.UTF-8"
-if [ "$ROFI_LANG" != en ]; then
-    LC_COLLATE_VAL="$(locale -a 2>/dev/null | grep -i -m1 "^${ROFI_LANG}.*utf" || printf 'C.UTF-8')"
-fi
+# Collation for rofi's g_utf8_collate(): must be a case-insensitive UTF-8
+# locale with accents near their base letter. C/C.UTF-8 would sort lowercase
+# app names after uppercase ones ("Z" before "btop++").
+LC_COLLATE_VAL=""
+for loc in \
+    "$(locale -a 2>/dev/null | grep -i -m1 "^${ROFI_LANG}_[a-z]*\.utf" || true)" \
+    "$(locale -a 2>/dev/null | grep -i -m1 "^en_US\.utf" || true)" \
+    "$(locale -a 2>/dev/null | grep -i -m1 "^fr_FR\.utf" || true)" \
+    "C.UTF-8"
+do
+    if [ -n "$loc" ]; then
+        LC_COLLATE_VAL="$loc"
+        break
+    fi
+done
 LC_COLLATE="$LC_COLLATE_VAL" rofi -show drun \
      -show-icons \
      -drun-use-desktop-cache \
