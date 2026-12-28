@@ -87,7 +87,7 @@ The configuration is **MangoWM + bash/Python + matugen**. Core requirements:
 | **waybar** | Status bar | `waybar` |
 | **snappy-switcher** | Alt+Tab window switcher | external binary |
 | **libnotify** (`notify-send`) | Layout/monitor notifications | `libnotify` |
-| **grim** + **wtype** | Polkit eye-overlay capture and input forwarding | `grim` `wtype` |
+| **grim** + **wtype** + **wayfreeze** | Polkit eye-overlay capture, input forwarding and rofi screenshot freeze | `grim` `wtype` `wayfreeze` |
 | **gnome-keyring** | Secret service / SSH agent | `gnome-keyring` |
 | **dbus** (`dbus-update-activation-environment`) | Session activation environment | `dbus` |
 | **xdg-desktop-portal** (+ GTK backend) | File pickers / portals | `xdg-desktop-portal` `xdg-desktop-portal-gtk` |
@@ -101,7 +101,7 @@ One-liner for the common session packages on Void Linux:
 ```bash
 sudo xbps-install -S matugen awww jq python3 python3-gobject python3-cairo python3-Pillow \
   gtk+3 gtk-layer-shell polkit rofi wl-clipboard swayidle wlr-randr swayosd \
-  pipewire waybar libnotify grim wtype gnome-keyring dbus \
+  pipewire waybar libnotify grim wtype wayfreeze gnome-keyring dbus \
   xdg-desktop-portal xdg-desktop-portal-gtk xorg-xhost xorg-xrdb \
   kitty yazi nautilus quickshell ImageMagick
 ```
@@ -295,8 +295,8 @@ All bindings are defined in [`mango/modules/binds.toml`](mango/modules/binds.tom
 |---|---|
 | `Super + Return` | Open `kitty` terminal |
 | `Super + K` | Open floating `kitty` terminal (`860x530`) |
-| `Super + E` | Open `luciole` file manager |
-| `Super + Shift + E` | Open `yazi` in floating `kitty` |
+| `Super + E` | Open the current directory with `xdg-open` |
+| `Super + Shift + E` | Open `yazi` in floating `monstar` |
 | `Super + 2` | Open Zen Browser |
 | `Super + C` | Open rofi calculator (`rofi-calc`, live result) |
 | `Super + G` | Open rofi Google Lens (`google-lens.sh`) |
@@ -314,7 +314,7 @@ All bindings are defined in [`mango/modules/binds.toml`](mango/modules/binds.tom
 | `Super + .` | Toggle `rofiMojiPicker` ([rofiDots](https://github.com/CheikhNaro/rofiDots)) |
 | `Super + W` | Open `quickpaper` wallpaper picker |
 | `Super + Shift + W` | Open `quickpaper wallhaven` |
-| `Print` | Open rofi screenshot menu (`screenshot.sh`, [rofiDots](https://github.com/CheikhNaro/rofiDots)) |
+| `Print` | Open screenshot tool (`quickScreenShot`, or rofi `screenshot.sh` — see `binds.toml`) |
 | `Super + V` | Open rofi clipboard history (`clipboard.sh`, [rofiDots](https://github.com/CheikhNaro/rofiDots)) |
 | `Super + ;` | Open rofi QR-code menu (`qrcode.sh`, [rofiDots](https://github.com/CheikhNaro/rofiDots)) |
 

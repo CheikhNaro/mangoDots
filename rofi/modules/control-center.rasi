@@ -23,7 +23,7 @@ window {
     location:                    center;
     anchor:                      center;
     fullscreen:                  false;
-    width:                       600px;
+    width:                       600px;    /* 6 x 80px + 5 x 17px + margins */
     x-offset:                    0px;
     y-offset:                    0px;
 
@@ -39,7 +39,7 @@ window {
 /*****----- Main Box -----*****/
 mainbox {
     enabled:                     true;
-    spacing:                     15px;
+    spacing:                     17px;
     margin:                      0px;
     padding:                     14px;
     background-color:            transparent;
@@ -49,7 +49,7 @@ mainbox {
 /*****----- Inputbar (bandeau wallpaper) -----*****/
 inputbar {
     enabled:                     true;
-    spacing:                     30px;
+    spacing:                     20px;
     padding:                     10px 10px;
     border:                      0px;
     border-radius:               15px;
@@ -181,7 +181,7 @@ listview {
     reverse:                     false;
     fixed-height:                true;
     fixed-columns:               true;
-    spacing:                     12px;
+    spacing:                     17px;
     background-color:            transparent;
     cursor:                      "default";
 }
@@ -189,14 +189,15 @@ listview {
 /*****----- Elements -----*****/
 element {
     enabled:                     true;
-    padding:                     25px 0px;
+    padding:                     25px 0px;    /* 30px icon + 2x25px = 80px, same as the column width */
     border:                      0px solid;
     border-radius:               10px;
     border-color:                @accent;
     background-color:            transparent;
     text-color:                  @fg;
     cursor:                      pointer;
-    children:                    [ "dummy", "element-icon", "dummy" ];
+    orientation:                 vertical;
+    children:                    [ "element-icon" ];
 }
 
 element-icon {
@@ -215,17 +216,16 @@ element alternate.normal {
 
 element normal.urgent,
 element alternate.urgent {
-    background-color:            @bg-alt;
-    border:                      2px solid;
-    border-color:                @urgent;
+    background-color:            @selected;
+    border:                      0px solid;
     text-color:                  @fg;
 }
 
 element selected.urgent {
-    background-color:            @urgent;
+    background-color:            @selected;
     border:                      2px solid;
     border-color:                @accent;
-    text-color:                  @bg;
+    text-color:                  @fg;
 }
 
 element normal.active,

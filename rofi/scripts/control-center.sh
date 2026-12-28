@@ -32,25 +32,25 @@ items=(
 	"lens:google-lens.svg"
 	"downloads:download.svg"
 	"notifications:message-notification.svg"
-	"brightness:sun.svg"
+	"brightness:moon.svg"
 	"ocr:ocr-doc.svg"
 	"linksy:smartphone.svg"
 	"qrcode:qr-code.svg"
 	"powerprofile:battery-half.svg"
 	"recorder:video-off.svg"
 	"sysmon:health-outline.svg"
-	"pomodoro:timers.svg"
+	"clock:timers.svg"
 )
 # Disposition : "classic" ou "bento" (ROFI_CC_LAYOUT dans settings.conf)
 layout="${ROFI_CC_LAYOUT:-classic}"
 bento_theme="$HOME/.config/rofi/modules/control-center-bento.rasi"
 if [ "$layout" = bento ]; then
-	# Ordre ligne par ligne (grille 5x3). Wi-Fi, Bluetooth et Média sont de grandes tuiles.
-	# La rangée du haut est faite de boutons (voir control-center-bento.rasi) :
-	# la liste ne garde que les 3 cases à gauche de l'heure et de la date.
+	# Ordre ligne par ligne (grille 3x3, lignes 3 à 5). Les autres cases sont
+	# des boutons (voir control-center-bento.rasi).
 	items=(
 		"recorder:video-off.svg" "colorpicker:color-picker.svg" "monitor:monitor.svg"
-		"translate:translate.svg" "qrcode:qr-code.svg" "linksy:smartphone.svg"
+		"translate:translate.svg" "qrcode:qr-code.svg" "calculator:calculator.svg"
+		"linksy:smartphone.svg" "ocr:ocr-doc.svg" "lens:google-lens.svg"
 	)
 fi
 profile_icons=(feather.svg balanced.svg performance.svg)
@@ -74,6 +74,9 @@ build_icons() {
 	done
 	if [ "$cached" != "$fg" ] || [ ! -f "$cache_icons/video.svg" ]; then
 		sed "s/currentColor/$fg/g" "$src_icons/video.svg" > "$cache_icons/video.svg"
+	fi
+	if [ "$cached" != "$fg" ] || [ ! -f "$cache_icons/volume-x.svg" ]; then
+		sed "s/currentColor/$fg/g" "$src_icons/volume-x.svg" > "$cache_icons/volume-x.svg"
 	fi
 	[ "$cached" != "$fg" ] && printf '%s' "$fg" > "$cache_icons/.color"
 }
@@ -272,7 +275,7 @@ do_action() {
 		notifications) (sleep 0.1; env -u ROFI_RETV swaync-client -t -sw) >/dev/null 2>&1 & exit 0 ;;
 		wallhaven)    (sleep 0.1; quickpaper wallhaven) >/dev/null 2>&1 & exit 0 ;;
 		qrcode)       launch_applet "qrcode.sh" ;;
-		pomodoro)     launch_applet "pomodoro.sh" ;;
+		clock)     launch_applet "clock.sh" ;;
 		avatar)       (sleep 0.1; env -u ROFI_RETV xdg-open "$ROFI_AVATAR_DIR") >/dev/null 2>&1 & exit 0 ;;
 	esac
 }
@@ -339,13 +342,13 @@ track_info() {
 fallback_cover="$HOME/.config/rofi/assets/powermenu.jpg"
 cover_dir="${XDG_CACHE_HOME:-$HOME/.cache}/rofi"
 
-# $1 = lecteur ; définit $cover (670x384, soit 2x la tuile), assombrie.
+# $1 = lecteur ; définit $cover (548x354, soit 2x la tuile), assombrie.
 # Un nom de fichier par pochette : rofi met les images en cache par chemin.
 cc_cover() {
 	local url="" key tmp src
 	[ -n "$1" ] && url="$(timeout 0.5s playerctl -p "$1" metadata mpris:artUrl 2>/dev/null)"
 	key="$(printf '%s' "${url:-$(stat -c '%Y:%s' "$fallback_cover" 2>/dev/null)}" | md5sum)"
-	cover="$cover_dir/cc-tilecover-${key%% *}.png"
+	cover="$cover_dir/cc-tilecover-548-${key%% *}.png"
 	[ -s "$cover" ] && return
 	mkdir -p "$cover_dir"
 	tmp="$(mktemp "$cover_dir/.cc-art.XXXXXX")" || { cover="$fallback_cover"; return; }
@@ -357,9 +360,27 @@ cc_cover() {
 	esac
 	src="$tmp"; [ -s "$tmp" ] || src="$fallback_cover"
 	rm -f -- "$cover_dir"/cc-cover-*.png "$cover_dir"/cc-tilecover-*.png
-	magick "${src}[0]" -resize '670x384^' -gravity center -extent 670x384 -fill black -colorize 45% "$cover" 2>/dev/null ||
+	magick "${src}[0]" -resize '548x354^' -gravity center -extent 548x354 -fill black -colorize 45% "$cover" 2>/dev/null ||
 		cover="$fallback_cover"
 	rm -f -- "$tmp"
+}
+
+# Fond d'écran actuel au format de la tuile, assombri comme les pochettes.
+# Définit $cover ; échoue si awww ne donne pas d'image lisible.
+cc_wallpaper() {
+	local wall key
+	wall="$(timeout 0.5s awww query 2>/dev/null | sed -n 's/.*image: //p' | head -n 1)"
+	[ -r "$wall" ] || return 1
+	key="$(printf '%s:%s' "$wall" "$(stat -c '%Y:%s' "$wall")" | md5sum)"
+	cover="$cover_dir/cc-wallcover-548-${key%% *}.png"
+	[ -s "$cover" ] && return 0
+	mkdir -p "$cover_dir"
+	rm -f -- "$cover_dir"/cc-wallcover-*.png
+	magick "${wall}[0]" -resize '548x354^' -gravity center -extent 548x354 -fill black -colorize 45% "$cover" 2>/dev/null
+}
+
+is_sink_muted() {
+	wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null | grep -q '\[MUTED\]'
 }
 
 theme_color() {
@@ -390,8 +411,8 @@ cc_progress() {
 build_control_icons() {
 	local name
 	for name in play pause skip-back skip-forward; do
-		printf '<svg xmlns="http://www.w3.org/2000/svg" width="146" height="86" viewBox="0 0 73 43">%s</svg>' \
-			"$(svg_icon "$name" 26.5 11.5 20)" >"$cache_icons/cc-$name.svg"
+		printf '<svg xmlns="http://www.w3.org/2000/svg" width="116" height="86" viewBox="0 0 58 43">%s</svg>' \
+			"$(svg_icon "$name" 19 11.5 20)" >"$cache_icons/cc-$name.svg"
 	done
 }
 
@@ -445,7 +466,7 @@ stop_media() {
 }
 
 print_menu() {
-	local label prompt_text message_text account_name user_name host_name desktop_name os_name dnd_state power_profile profile_icon recording=0 airplane_on=0 active_idx=() on=() i active="" entry name svg bluetooth_powered status_dir pid wifi_state caffeine_state recorder_state player_state brightness_state pomodoro_state track_data track_line now line
+	local label prompt_text message_text account_name user_name host_name desktop_name os_name dnd_state power_profile profile_icon recording=0 airplane_on=0 volume_muted=0 active_idx=() urgent_idx=() on=() i active="" entry name svg bluetooth_powered status_dir pid wifi_state caffeine_state recorder_state player_state brightness_state clock_state track_data track_line now line
 	[ -d "$cache_icons" ] || mkdir -p "$cache_icons" 2>/dev/null || true
 	static_info_load
 	account_name="$static_account"
@@ -456,7 +477,7 @@ print_menu() {
 	# line_height (Pango >= 1.50): line spacing of prompt lines (factor, 1.0 = normal).
 	prompt_text="<span line_height='1.3'>${user_name}&#10;<span font_desc='JetBrainsMono Nerd Font Bold 12'>${account_name}@${host_name}</span>&#10;<span font_desc='JetBrainsMono Nerd Font Bold 12'>${desktop_name}</span>&#10;<span font_desc='JetBrainsMono Nerd Font Bold 12'>${os_name}</span></span>"
 	LC_TIME=C printf -v now '%(%I:%M %p ~ %a %d %B)T' -1
-	tvar message_text "It is %s" "$now"
+	tvar message_text "%s" "$now"
 
 	status_dir="${XDG_RUNTIME_DIR:-/tmp}/rofi-cc-status-$UID"
 	if ! mkdir -p "$status_dir"; then
@@ -474,12 +495,17 @@ print_menu() {
 	timeout 0.5s bluetoothctl show >"$status_dir/bluetooth" 2>/dev/null & status_pids+=("$!")
 	timeout 0.5s "$scripts_dir/screen-recorder.sh" status >"$status_dir/recorder" 2>/dev/null & status_pids+=("$!")
 	timeout 0.5s playerctl -a status >"$status_dir/player" 2>/dev/null & status_pids+=("$!")
-	timeout 0.5s "$scripts_dir/brightness.sh" status >"$status_dir/brightness" 2>/dev/null & status_pids+=("$!")
-	timeout 0.5s "$scripts_dir/pomodoro.sh" state >"$status_dir/pomodoro" 2>/dev/null & status_pids+=("$!")
-	(timeout 0.5s swaync-client --get-dnd 2>/dev/null || echo off) >"$status_dir/dnd" &
-	status_pids+=("$!")
+	# Fond du bouton lune : uniquement quand wlsunset tourne.
+	{ pgrep -x wlsunset >/dev/null && echo on || echo off; } >"$status_dir/brightness" & status_pids+=("$!")
+	timeout 0.5s "$scripts_dir/clock.sh" state >"$status_dir/clock" 2>/dev/null & status_pids+=("$!")
 	LC_ALL=C timeout 0.5s rfkill -rno SOFT >"$status_dir/rfkill" 2>/dev/null & status_pids+=("$!")
 	fi
+
+	# Le mute clavier change hors de rofi : relu à chaque tic.
+	if is_sink_muted; then echo 1; else echo 0; fi >"$status_dir/mute" & status_pids+=("$!")
+	# DND change depuis le bouton ou une notification : relu à chaque tic.
+	(timeout 0.5s swaync-client --get-dnd 2>/dev/null || echo off) >"$status_dir/dnd" &
+	status_pids+=("$!")
 
 	for pid in "${status_pids[@]}"; do
 		wait "$pid" || true
@@ -497,7 +523,8 @@ print_menu() {
 	recorder_state=$(<"$status_dir/recorder")
 	player_state=$(<"$status_dir/player")
 	brightness_state=$(<"$status_dir/brightness")
-	pomodoro_state=$(<"$status_dir/pomodoro")
+	clock_state=$(<"$status_dir/clock")
+	volume_muted=$(<"$status_dir/mute")
 	dnd_state=$(<"$status_dir/dnd")
 	rfkill_state=$(<"$status_dir/rfkill")
 	track_data=$(<"$status_dir/track")
@@ -539,8 +566,8 @@ print_menu() {
 		on+=(brightness)
 	fi
 
-	if [ "$pomodoro_state" = "on" ]; then
-		on+=(pomodoro)
+	if [ "$clock_state" = "on" ]; then
+		on+=(clock)
 	fi
 
 	case "$dnd_state" in
@@ -556,6 +583,7 @@ print_menu() {
 
 	for i in "${!items[@]}"; do
 		[[ " ${on[*]} " == *" ${items[i]%%:*} "* ]] && active_idx+=("$i")
+		[[ ${items[i]%%:*} == volume && $volume_muted == 1 ]] && urgent_idx+=("$i")
 	done
 
 	if [ "${#active_idx[@]}" -gt 0 ]; then
@@ -567,21 +595,24 @@ print_menu() {
 	if [ "$layout" = bento ]; then
 		# L'heure passe dans la bannière, le message devient la tuile média
 		local m_icon="" m_title m_artist="" name_on name_btn name_svg name_state player="" play_icon=play cover
-		tvar m_title "No media"
+		tvar m_title "No media playing :("
 		if [ -n "$track_line" ]; then
 			IFS=$'\x1f' read -r m_icon m_title m_artist <<<"$(now_playing "$track_data" full)"
 			player="$(now_playing "$track_data" target)"
 			[ "$m_icon" = "󰝚" ] && play_icon=pause
-			(( ${#m_title} > 26 )) && m_title="${m_title:0:25}…"
-			(( ${#m_artist} > 30 )) && m_artist="${m_artist:0:29}…"
+			(( ${#m_title} > 22 )) && m_title="${m_title:0:21}…"
+			(( ${#m_artist} > 28 )) && m_artist="${m_artist:0:27}…"
 			pango_set "$m_title"; m_title="$P"
 			pango_set "$m_artist"; m_artist="$P"
 		fi
 		message_text="<span font_desc='JetBrainsMono Nerd Font Bold 13'>${m_title}</span>&#10;<span font_desc='JetBrainsMono Nerd Font 10'>${m_artist:- }</span>"
-		# Pas d'image de fond sans média. "none" est envoyé explicitement car
+		# Sans média : le fond d'écran actuel. L'état est toujours envoyé, car
 		# rofi garde le dernier thème reçu quand la lecture s'arrête.
 		if [ -n "$player" ]; then
 			cc_cover "$player"
+			printf '\0theme\x1fmediabox { background-image: url("%s", width); }\n' "$cover"
+			printf '\0theme\x1f%s\n' 'message { text-color: white; }'
+		elif cc_wallpaper; then
 			printf '\0theme\x1fmediabox { background-image: url("%s", width); }\n' "$cover"
 			printf '\0theme\x1f%s\n' 'message { text-color: white; }'
 		else
@@ -591,8 +622,14 @@ print_menu() {
 		printf '\0theme\x1fprogressline { background-image: %s; }\n' "$(cc_progress "$player")"
 		# bordure de sélection sur le dernier bouton utilisé (play au départ)
 		local btn line_ssid ssid="" clock date_text
+		# Sans média, seul le bouton média reste visible. Les deux états sont
+		# envoyés, car rofi garde le dernier thème reçu.
 		for btn in prev:skip-back play:"$play_icon" next:skip-forward; do
-			printf '\0theme\x1fbutton-%s { background-image: url("%s/cc-%s.svg", width); }\n' "${btn%%:*}" "$cache_icons" "${btn#*:}"
+			if [ -n "$player" ]; then
+				printf '\0theme\x1fbutton-%s { background-color: @bg; background-image: url("%s/cc-%s.svg", width); }\n' "${btn%%:*}" "$cache_icons" "${btn#*:}"
+			else
+				printf '\0theme\x1fbutton-%s { background-color: transparent; background-image: none; }\n' "${btn%%:*}"
+			fi
 		done
 
 		# Wi-Fi : nom du réseau connecté, tronqué à 20 caractères
@@ -603,32 +640,42 @@ print_menu() {
 		if [ "$wifi_state" != enabled ]; then tvar ssid "Wi-Fi off"
 		elif [ -z "$ssid" ]; then tvar ssid "Not connected"
 		fi
-		(( ${#ssid} > 20 )) && ssid="${ssid:0:19}…"
+		(( ${#ssid} > 17 )) && ssid="${ssid:0:16}…"
 		pango_set "$ssid"
-		tile button-wifi 219 90 "$(svg_icon wifi 94.5 17)$(svg_text 109.5 72 14 "$P")"
-		tile button-bluetooth 103 90 "$(svg_icon bluetooth 36.5 30)"
-		tile button-caffeine 103 90 "$(svg_icon coffee 36.5 30)"
+		tile button-wifi 177 80 "$(svg_icon wifi 73.5 14)$(svg_text 88.5 65 13 "$P")"
+		tile button-bluetooth 80 80 "$(svg_icon bluetooth 25 25)"
+		tile button-caffeine 80 80 "$(svg_icon coffee 25 25)"
 
 		LC_TIME=C printf -v clock '%(%I : %M %p)T' -1
 		LC_TIME=C printf -v date_text '%(%a %d %B)T' -1
-		tile button-clock 219 70 "$(svg_text 109.5 47 34 "$clock" Anton normal)"
-		# icône calendrier + date, centrées ensemble (Anton : ~0,47em par caractère)
-		local date_size=25
-		(( ${#date_text} > 15 )) && date_size=23
-		local date_w=$(( ${#date_text} * date_size * 45 / 100 ))
-		local date_x=$(( (219 - 34 - date_w) / 2 ))
-		tile button-date 219 70 "$(svg_icon calendar "$date_x" 23 24)$(svg_text $(( date_x + 34 + date_w / 2 )) 44 "$date_size" "$date_text" Anton normal)"
+		# icône d'alarme à gauche de l'heure si au moins une alarme est activée
+		if grep -qE '^[^|]*\|1\|' "${XDG_STATE_HOME:-$HOME/.local/state}/rofi-clock/alarms" 2>/dev/null; then
+		local clock_w=$(( ${#clock} * 34 * 45 / 100 ))
+		local clock_x=$(( (274 - 34 - clock_w) / 2 ))
+		tile button-clock 274 80 "$(svg_text $(( clock_x + clock_w / 2 )) 52 34 "$clock" Anton normal)$(svg_icon alarm $(( clock_x + clock_w + 10 )) 28 24)"
+		else
+			tile button-clock 274 80 "$(svg_text 137 52 34 "$clock" Anton normal)"
+		fi
+		# Date centrée (Anton : ~0,47em par caractère)
+		local date_size=28
+		(( ${#date_text} > 15 )) && date_size=25
+		tile button-date 274 80 "$(svg_text 137 49 "$date_size" "$date_text" Anton normal)"
 
-		# Rangée du haut : icône et couleur suivent l'état
-		for btn in brightness:sun:brightness volume:volume-2:volume profile:"${profile_icon%.svg}":powerprofile airplane:airplane:airplane dnd:bell-off:dnd; do
+		# Boutons d'état : icône et couleur suivent l'état
+		for btn in brightness:moon:brightness volume:volume-2:volume profile:"${profile_icon%.svg}":powerprofile airplane:airplane:airplane dnd:bell-off:dnd; do
 			IFS=: read -r name_btn name_svg name_state <<<"$btn"
-			tile "button-$name_btn" 104 70 "$(svg_icon "$name_svg" 37 20)"
 			name_on='@bg-alt'
-			[[ " ${on[*]} " == *" $name_state "* ]] && name_on='@selected'
+			if [ "$name_btn" = volume ] && [ "$volume_muted" = 1 ]; then
+				name_svg=volume-x
+				name_on='@selected'
+			elif [[ " ${on[*]} " == *" $name_state "* ]]; then
+				name_on='@selected'
+			fi
+			tile "button-$name_btn" 80 80 "$(svg_icon "$name_svg" 25 25)"
 			printf '\0theme\x1fbutton-%s { background-color: %s; }\n' "$name_btn" "$name_on"
 		done
 		tile button-power 40 40 "$(svg_icon power 9 9 22 '#000000')"
-		for btn in wifi bluetooth caffeine clock:pomodoro; do
+		for btn in wifi bluetooth caffeine clock:clock; do
 			name_on='@bg-alt'
 			[[ " ${on[*]} " == *" ${btn#*:} "* ]] && name_on='@selected'
 			printf '\0theme\x1fbutton-%s { background-color: %s; }\n' "${btn%%:*}" "$name_on"
@@ -648,6 +695,11 @@ print_menu() {
 	printf '\0prompt\x1f%s\n' "$prompt_text"
 	printf '\0message\x1f%s\n' "$message_text"
 	printf '\0active\x1f%s\n' "$active"
+	if [ "${#urgent_idx[@]}" -gt 0 ]; then
+		local __ifs="$IFS"; IFS=,
+		printf '\0urgent\x1f%s\n' "${urgent_idx[*]}"
+		IFS="$__ifs"
+	fi
 	printf '\0keep-selection\x1ftrue\n'
 	printf '\0no-custom\x1ftrue\n'
 	printf '\0use-hot-keys\x1ftrue\n'
@@ -657,6 +709,7 @@ print_menu() {
 		svg="${entry#*:}"
 		[[ $name == powerprofile ]] && svg=$profile_icon
 		[[ $name == recorder && $recording == 1 ]] && svg=video.svg
+		[[ $name == volume && $volume_muted == 1 ]] && svg=volume-x.svg
 		# Label shown in the tile; $1 remains the internal name.
 		# tvar avoids forking a subshell per label.
 		case "$name" in
@@ -683,7 +736,7 @@ print_menu() {
 			powerprofile) tvar label "Power Profile" ;;
 			recorder)     tvar label "Recorder" ;;
 			sysmon)       tvar label "System Monitor" ;;
-			pomodoro)     tvar label "Pomodoro" ;;
+			clock)     tvar label "Clock" ;;
 			*)            label="${name^}" ;;
 		esac
 		printf '%s\0icon\x1f%s/%s\x1fdisplay\x1f%s\n' "$name" "$cache_icons" "$svg" "$label"
@@ -708,7 +761,7 @@ if [ -n "$ROFI_RETV" ]; then
 		18) tick=1 ;;
 		19) do_action caffeine ;;
 		20) launch_powermenu ;;
-		21) launch_applet "pomodoro.sh" ;;
+		21) launch_applet "clock.sh" ;;
 		22) do_action brightness ;;
 		23) do_action volume ;;
 		24) do_action powerprofile ;;
@@ -730,14 +783,15 @@ printf -v avatar_theme 'icon-userimage { background-image: url("%s/avatar.jpg", 
 extra=()
 if [ "$layout" = bento ]; then
 	build_control_icons
-	rm -f -- "$focus_file"
-	extra=(-theme-str "$(cat "$bento_theme")" -kb-custom-9 F24)
-	# tic chaque seconde : progression et play/pause ($$ devient rofi après exec)
-	if command -v wtype >/dev/null; then
-		( while sleep 1; [ "$(cat "/proc/$$/comm" 2>/dev/null)" = rofi ]; do
-			wtype -k F24
-		done ) >/dev/null 2>&1 &
-	fi
+	extra=(-theme-str "$(cat "$bento_theme")")
+fi
+rm -f -- "$focus_file"
+extra+=(-kb-custom-9 F24)
+# tic chaque seconde : progression, play/pause et état mute ($$ devient rofi après exec)
+if command -v wtype >/dev/null; then
+	( while sleep 1; [ "$(cat "/proc/$$/comm" 2>/dev/null)" = rofi ]; do
+		wtype -k F24
+	done ) >/dev/null 2>&1 &
 fi
 exec rofi -show control-center -modes "control-center:$src" \
 	-show-icons -theme "$theme" \

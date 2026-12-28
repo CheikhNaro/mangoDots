@@ -1,5 +1,5 @@
 /* Surcharges de control-center.rasi pour la disposition bento */
-mainbox   { spacing: 12px; children: [ "inputbar", "bento", "toprow", "bottom" ]; }
+mainbox   { spacing: 17px; children: [ "inputbar", "bento", "bottom" ]; }
 
 /* Bannière : bouton power en haut à droite */
 inputbar  { children: [ "icon-userimage", "prompt", "powerbox" ]; }
@@ -7,46 +7,42 @@ powerbox  { orientation: vertical; expand: false; width: 40px; children: [ "butt
 prompt    { expand: true; }
 button-power { expand: false; padding: 11px 0px; border-radius: 10px; background-color: @urgent; }
 
-bento     { orientation: horizontal; expand: false; spacing: 12px; children: [ "mediabox", "sidebox" ]; background-color: transparent; }
+bento     { orientation: horizontal; expand: false; spacing: 17px; children: [ "mediabox", "sidebox" ]; background-color: transparent; }
 
-/* Tuile média : 3 cases, la pochette couvre toute la tuile */
-mediabox  { orientation: vertical; expand: false; width: 335px; spacing: 8px; padding: 10px; border-radius: 14px; background-color: @bg-alt; children: [ "dummy", "messagebar", "progressline", "controls" ]; }
+/* Grille 6 x 5 : cases de 80 x 80px, espaces de 17px */
+/* Tuile média : 3 x 2 cases, la pochette couvre toute la tuile */
+mediabox  { orientation: vertical; expand: false; width: 274px; spacing: 8px; padding: 10px; border-radius: 14px; background-color: @bg-alt; children: [ "dummy", "messagebar", "progressline", "controls" ]; }
 messagebar { expand: false; padding: 0px; children: [ "message" ]; background-color: transparent; }
 message   { margin: 0px; padding: 0px; background-color: transparent; text-color: white; }
 textbox   { horizontal-align: 0.5; background-color: transparent; }
 progressline { expand: false; padding: 2px 0px; border-radius: 2px; background-color: @bg; }
-controls  { orientation: horizontal; expand: false; spacing: 8px; children: [ "button-prev", "button-play", "button-next", "button-open" ]; background-color: transparent; }
+controls  { orientation: horizontal; expand: false; spacing: 8px; children: [ "button-open", "button-prev", "button-play", "button-next" ]; background-color: transparent; }
 button-prev, button-play, button-next, button-open {
     expand: true; padding: 7px 0px; border: 2px solid; border-color: transparent; border-radius: 8px;
     font: "JetBrainsMono Nerd Font 14";
     background-color: @bg; text-color: @fg; horizontal-align: 0.5; vertical-align: 0.5; cursor: pointer;
 }
 
-/* Colonne de droite (2 cases) : Wi-Fi, puis Bluetooth + Caffeine */
-sidebox   { orientation: vertical; expand: true; spacing: 12px; children: [ "button-wifi", "sidebottom" ]; background-color: transparent; }
-sidebottom { orientation: horizontal; expand: true; spacing: 12px; children: [ "button-bluetooth", "button-caffeine" ]; background-color: transparent; }
-button-wifi, button-bluetooth, button-caffeine {
-    expand: true; padding: 36px 0px; border-radius: 14px; font: "JetBrainsMono Nerd Font 10";
-    background-color: @bg-alt; cursor: pointer;
-}
+/* Lignes 1 et 2, à droite : Wi-Fi + Bluetooth, puis Caffeine, Mode nuit, Avion */
+sidebox   { orientation: vertical; expand: true; spacing: 17px; children: [ "sidetop", "sidebottom" ]; background-color: transparent; }
+sidetop   { orientation: horizontal; expand: false; spacing: 17px; children: [ "button-wifi", "button-bluetooth" ]; background-color: transparent; }
+sidebottom { orientation: horizontal; expand: false; spacing: 17px; children: [ "button-caffeine", "button-brightness", "button-airplane" ]; background-color: transparent; }
 
-/* Rangée du haut : 5 boutons */
-toprow    { orientation: horizontal; expand: false; spacing: 12px; children: [ "button-brightness", "button-volume", "button-profile", "button-airplane", "button-dnd" ]; background-color: transparent; }
-button-brightness, button-volume, button-profile, button-airplane, button-dnd {
-    expand: true; padding: 26px 0px; border-radius: 10px; font: "JetBrainsMono Nerd Font 10";
-    background-color: @bg-alt; cursor: pointer;
-}
+/* Lignes 3 à 5 : grille 3 x 3 à gauche ; DND, profil, volume, heure et date à droite */
+bottom    { orientation: horizontal; expand: false; spacing: 17px; children: [ "gridbox", "timecol" ]; background-color: transparent; }
+gridbox   { expand: false; width: 274px; children: [ "listview" ]; background-color: transparent; }
+listview  { columns: 3; lines: 3; flow: horizontal; }
+element   { padding: 25px 0px; }
+timecol   { orientation: vertical; expand: true; spacing: 17px; children: [ "statusrow", "button-clock", "button-date" ]; background-color: transparent; }
+statusrow { orientation: horizontal; expand: false; spacing: 17px; children: [ "button-dnd", "button-profile", "button-volume" ]; background-color: transparent; }
 
-/* Bas : petites tuiles (3 cases), puis heure au-dessus de la date (2 cases) */
-bottom    { orientation: horizontal; expand: false; spacing: 12px; children: [ "gridbox", "timecol" ]; background-color: transparent; }
-gridbox   { expand: false; width: 335px; children: [ "listview" ]; background-color: transparent; }
-listview  { columns: 3; lines: 2; flow: horizontal; }
-element   { padding: 20px 0px; }
-timecol   { orientation: vertical; expand: true; spacing: 12px; children: [ "button-clock", "button-date" ]; background-color: transparent; }
-button-clock, button-date {
-    expand: true; padding: 26px 0px; border-radius: 10px; font: "JetBrainsMono Nerd Font 10";
+/* Hauteur de 80px : 2 x 31px + une ligne de texte */
+button-wifi, button-bluetooth, button-caffeine, button-brightness, button-airplane,
+button-dnd, button-profile, button-volume, button-clock, button-date {
+    expand: true; padding: 31px 0px; border-radius: 10px; font: "JetBrainsMono Nerd Font 10";
     background-color: @bg-alt; cursor: pointer;
 }
+button-bluetooth { expand: false; width: 80px; }
 
 button-prev {
     str: " ";
@@ -61,7 +57,7 @@ button-next {
     action: "kb-custom-7";
 }
 button-open {
-    str: "󰝚";
+    str: "󰝚 ";
     action: "kb-custom-8";
 }
 button-wifi {

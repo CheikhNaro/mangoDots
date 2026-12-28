@@ -285,7 +285,12 @@ start_mpv() {	# plays the playlist, replacing the previously launched mpv
 			[ -e "$p" ] && { plugin=(--script="$p"); break; }
 		done
 	fi
-	setsid mpv "${plugin[@]}" --input-ipc-server="$sock" --no-video --force-window=no --no-terminal --playlist="$playlist" >/dev/null 2>&1 &
+	# play only what was checked: stop mpv from adding the rest of the folder
+	# (autoload.lua script, or the autocreate-playlist option of recent mpv)
+	local only=(--script-opts-append=autoload-disabled=yes)
+	mpv --list-options 2>/dev/null | grep -q -- '--autocreate-playlist' &&
+		only+=(--autocreate-playlist=no)
+	setsid mpv "${plugin[@]}" "${only[@]}" --input-ipc-server="$sock" --no-video --force-window=no --no-terminal --playlist="$playlist" >/dev/null 2>&1 &
 	printf '%s' "$!" > "$pid_file"
 	for i in {1..20}; do
 		sleep 0.2
@@ -333,6 +338,20 @@ toggle_folder() {
 	mv -f -- "$sel_file.tmp" "$sel_file"
 }
 
+# Labels of the three pinned buttons. rofi reads a button's text only once,
+# when the window opens: the count is shown next to the folder path instead.
+button_labels() {
+	local up play mark
+	up="󰁭  $(t "Parent folder")"
+	if [ "${ROFI_media_ENQUEUE:-}" = 1 ]; then play="󰐒  $(t "Add to queue (%s)" "")"
+	else play="▶  $(t "Play selection (%s)" "")"; fi
+	play="${play% ()}"
+	mark="󰝣  $(t "Check this entire folder")"
+	up="${up//\"/\\\"}"; play="${play//\"/\\\"}"; mark="${mark//\"/\\\"}"
+	# one rule per line: rofi misreads several strings on the same line
+	printf 'button-up { str: "%s"; }\nbutton-play { str: "%s"; }\nbutton-mark { str: "%s"; }\n' "$up" "$play" "$mark"
+}
+
 # label, action or path ; mémorise le numéro de la ligne cliquée
 entry() {
 	printf '%s\0info\x1f%s\n' "$1" "$2"
@@ -341,19 +360,12 @@ entry() {
 }
 
 print_browser() {
-	local dir p label box count row_nb=0 target="${1:-}" target_row=""
+	local dir p label box row_nb=0 target="${1:-}" target_row=""
 	dir="$(cat "$dir_file")"
-	count="$(grep -c . "$sel_file" 2>/dev/null)"
 
 	# la liste est préparée d’abord pour connaître le numéro de la ligne cliquée
 	local list="$sel_file.list"
 	{
-	entry "󰁭  $(t "Parent folder")" up
-	if [ "${ROFI_media_ENQUEUE:-}" = 1 ]; then entry "󰐒  $(t "Add to queue (%s)" "${count:-0}")" play
-	else entry "▶  $(t "Play selection (%s)" "${count:-0}")" play; fi
-	if folder_checked "$dir"; then entry "  $(t "All this folder (checked)")" mark
-	else entry "󰝣  $(t "Check this entire folder")" mark; fi
-
 	shopt -s nullglob nocasematch
 	for p in "${dir%/}"/*/; do
 		p="${p%/}"; label="󰉋  ${p##*/}/"
@@ -369,8 +381,14 @@ print_browser() {
 	} > "$list"
 
 	printf '\0prompt\x1f%s\n' "$(t "Media")"
-	printf '\0message\x1f%s\n' "$(printf '%s' "$dir" | sed 's/&/\&amp;/g; s/</\&lt;/g')"
+	# folder path, number of checked tracks, and a tick if the folder is complete
+	local info
+	info="$dir    ·    $(grep -c . "$sel_file" 2>/dev/null) ✓"
+	folder_checked "$dir" && info="$info    ·    $(t "All this folder (checked)")"
+	printf '\0message\x1f%s\n' "$(printf '%s' "$info" | sed 's/&/\&amp;/g; s/</\&lt;/g')"
 	printf '\0no-custom\x1ftrue\n'
+	# the buttons trigger kb-custom-1/2/3
+	printf '\0use-hot-keys\x1ftrue\n'
 	# rofi applique le keep-selection de la liste précédente : toujours à true,
 	# puis new-selection choisit la ligne (0 quand on change de dossier)
 	printf '\0keep-selection\x1ftrue\n'
@@ -382,7 +400,14 @@ print_browser() {
 browse_action() {
 	local dir
 	dir="$(cat "$dir_file")"
-	case "$ROFI_INFO" in
+	# a pinned button was used (ROFI_INFO then holds the highlighted row)
+	local action="$ROFI_INFO" keep=""
+	case "$ROFI_RETV" in
+		10) action=up ;;
+		11) action=play; keep="$ROFI_INFO" ;;
+		12) action=mark; keep="$ROFI_INFO" ;;
+	esac
+	case "$action" in
 		play)
 			if [ -s "$sel_file" ]; then
 				# no output: rofi closes, playback starts separately
@@ -391,8 +416,9 @@ browse_action() {
 				env -u ROFI_RETV -u ROFI_INFO -u ROFI_DATA -u ROFI_media_BROWSE -u ROFI_media_ENQUEUE \
 					setsid -f "$self" "$mode" >/dev/null 2>&1
 				return
-			fi ;;
-		mark) toggle_folder "$dir" ;;
+			fi
+			ROFI_INFO="$keep" ;;
+		mark) toggle_folder "$dir"; ROFI_INFO="$keep" ;;
 		up)   dirname "$dir" > "$dir_file"; ROFI_INFO="" ;;
 		*)    if [ -d "$ROFI_INFO" ]; then
 		          printf '%s\n' "$ROFI_INFO" > "$dir_file"; ROFI_INFO=""
@@ -422,6 +448,25 @@ list_theme='mainbox { children: [ "inputbar", "message", "listview" ]; }
 			element-text { font: "JetBrainsMono Nerd Font Bold 14"; background-color: transparent; text-color: inherit; }
 			scrollbar { handle-width: 2px; handle-color: @accent; background-color: @bg-alt; border-radius: 999px; margin: 0px 0px 0px 8px; }'
 
+# adds the pinned buttons between the folder path and the list (browser only)
+# rofi under-estimates each button by about 1px. Left directly in mainbox, that
+# costs the list a whole row (empty space at the bottom): the buttons are grouped
+# in "pinned", and dummy-slack gives the group the few pixels it lacks.
+button_theme='mainbox { spacing: 4px; children: [ "inputbar", "message", "pinned", "listview" ]; }
+			pinned { orientation: vertical; expand: false; spacing: 4px; background-color: transparent; children: [ "dummy-slack", "button-up", "button-play", "button-mark" ]; }
+			dummy-slack { expand: true; padding: 4px 0px; background-color: transparent; }
+			inputbar { margin: 0px 0px 10px 0px; }
+			message { margin: 0px; }
+			button-up, button-play, button-mark { expand: false; padding: 6px 10px; border-radius: 10px;
+				margin: 0px 14px 0px 0px; border: 2px solid; border-color: transparent; font: "JetBrainsMono Nerd Font Bold 14";
+				background-color: @bg-alt; text-color: @fg; horizontal-align: 0; cursor: pointer; }
+			element { padding: 6px 10px 7px 10px; border-radius: 10px; border: 2px solid; }
+			element normal.normal, element alternate.normal { border-color: transparent; }
+			listview { lines: 10; }
+			button-up { action: "kb-custom-1"; }
+			button-play { action: "kb-custom-2"; }
+			button-mark { action: "kb-custom-3"; }'
+
 open_browser() {
 	local dir
 	dir="$(find_media_dir)"
@@ -429,7 +474,8 @@ open_browser() {
 	: > "$sel_file"
 	ROFI_media_BROWSE=1 exec rofi -show media -modes "media:$self" -i \
 		hover-select -me-select-entry '' -me-accept-entry MousePrimary -theme "$theme" \
-		-theme-str "$list_theme" "${list_keys[@]}"
+		-theme-str "$list_theme" -theme-str "$button_theme" \
+		-theme-str "$(button_labels "$dir")" "${list_keys[@]}"
 }
 
 # audio files of the selection, one per line, without duplicates
@@ -658,7 +704,7 @@ self="$(readlink -f "$0")"
 # Called by rofi (initial display then each click)
 if [ -n "$ROFI_RETV" ]; then
 	if [ "${ROFI_media_BROWSE:-}" = 1 ]; then
-		if [ "$ROFI_RETV" = 1 ]; then browse_action; else print_browser; fi
+		if [ "$ROFI_RETV" != 0 ]; then browse_action; else print_browser; fi
 		exit 0
 	fi
 	if [ "${ROFI_media_QUEUE:-}" = 1 ]; then

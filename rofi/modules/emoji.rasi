@@ -23,6 +23,11 @@ configuration {
     /* Shift+Enter accumulates the highlighted emoji without closing */
     kb-custom-2:                 "Shift+Return,Shift+KP_Enter";
 
+    /* Tabs: Ctrl+F = search tab, Tab / Shift+Tab = next / previous */
+    kb-custom-3:                 "Control+f";
+    kb-custom-4:                 "Tab";
+    kb-custom-5:                 "ISO_Left_Tab";
+
     /* Simple keyboard confirm if needed */
     kb-accept-entry:             "Return,KP_Enter";
     kb-accept-custom:            "";
@@ -37,12 +42,11 @@ configuration {
     kb-row-up:                   "Up,Control+p";
     kb-row-down:                 "Down,Control+n";
     kb-move-char-back:           "Control+b";
-    kb-move-char-forward:        "Control+f";
+    kb-move-char-forward:        "";
     kb-element-next:             "";
     kb-element-prev:             "";
-    /* Tab / Shift+Tab switch category */
-    kb-mode-next:                "Tab";
-    kb-mode-previous:            "ISO_Left_Tab";
+    kb-mode-next:                "";
+    kb-mode-previous:            "";
 }
 
 * {
@@ -67,7 +71,7 @@ window {
 mainbox {
     spacing:          8px;
     background-color: transparent;
-    children:         [ inputbar, mode-switcher, message, listview ];
+    children:         [ inputbar, tabs, message, listview ];
 }
 
 inputbar {
@@ -88,13 +92,13 @@ prompt {
 }
 
 entry {
-    font:                       "JetBrainsMono Nerd Font 12";
+    font:                       "JetBrainsMono Nerd Font Bold 13";
     enabled:                    true;
     padding:                    0px;
     background-color:           inherit;
     text-color:                 @fg;
     cursor:                     text;
-    placeholder:                " Search...";
+    placeholder:                "Search ...";
     placeholder-color:          #a08c8a;
     vertical-align:             0.5;
     blink:                      false;
@@ -120,16 +124,17 @@ listview {
 }
 
 /* ===== Category bar ===== */
-mode-switcher {
-    enabled:          true;
+tabs {
+    orientation:      horizontal;
     expand:           false;
     spacing:          5px;
     margin:           0px 0px 4px 0px;
-    padding:          0px;
     background-color: transparent;
+    children:         [ button-people, button-animals, button-nature, button-food, button-activity, button-travel, button-objects, button-symbols, button-flags, button-all ];
 }
 
-button {
+button-people, button-animals, button-nature, button-food, button-activity, button-travel, button-objects, button-symbols, button-flags, button-all {
+    expand:           true;
     padding:          4px 6px 4px 0px;
     border-radius:    8px;
     border:           2px solid;
@@ -138,12 +143,48 @@ button {
     text-color:       @fg;
     cursor:           pointer;
     font:             "JetBrainsMono Nerd Font 16";
+    horizontal-align: 0.5;
 }
 
-button selected {
-    background-color: @selected;
-    border-color:     @accent;
-    text-color:       @fg;
+button-people {
+    str:    "";
+    action: "kb-custom-6";
+}
+button-animals {
+    str:    "󰏩";
+    action: "kb-custom-7";
+}
+button-nature {
+    str:    "󰾢";
+    action: "kb-custom-8";
+}
+button-food {
+    str:    "󰶟";
+    action: "kb-custom-9";
+}
+button-activity {
+    str:    "󰒸";
+    action: "kb-custom-10";
+}
+button-travel {
+    str:    "󰄋";
+    action: "kb-custom-11";
+}
+button-objects {
+    str:    "󰌵";
+    action: "kb-custom-12";
+}
+button-symbols {
+    str:    "";
+    action: "kb-custom-13";
+}
+button-flags {
+    str:    "";
+    action: "kb-custom-14";
+}
+button-all {
+    str:    "󰍉";
+    action: "kb-custom-15";
 }
 
 /* ===== Message showing accumulated emojis ===== */

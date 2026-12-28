@@ -105,7 +105,7 @@ textbox {
     text-color:                  inherit;
     vertical-align:              0.5;
     horizontal-align:            0.5;
-    font:                        "JetBrainsMono Nerd Font Bold 12";  
+    font:                        "JetBrainsMono Nerd Font Bold 11";  
 }
 
 /*****----- Listview -----*****/

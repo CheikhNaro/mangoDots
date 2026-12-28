@@ -39,8 +39,8 @@ fi
 
 # Launch rofi
 rofi \
-    -modes ":${SCRIPT} people,󰏩:${SCRIPT} animals,󰾢:${SCRIPT} nature,󰶟:${SCRIPT} food,󰒸:${SCRIPT} activity,󰄋:${SCRIPT} travel,󰌵:${SCRIPT} objects,:${SCRIPT} symbols,:${SCRIPT} flags,󰍉:${SCRIPT} all" \
-    -show "" \
+    -modes "emoji:${SCRIPT}" \
+    -show emoji \
     -theme "$THEME" \
     -click-to-exit \
     -p ""

@@ -37,8 +37,8 @@ title = '^Paramètres Noctalia$'
 
 [[rule.window_rule]]
 is_fullscreen = 1
-is_floating = 1
-no_animation = 0
+is_floating = 0
+no_animation = 1
 app_id = '^com\.gabm\.satty$'
 
 [[rule.window_rule]]

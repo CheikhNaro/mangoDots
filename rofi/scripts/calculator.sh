@@ -6,7 +6,7 @@
 
 ROFI_CONFIG_DIR="${ROFI_CONFIG_DIR:-$HOME/.config/rofi}"
 # shellcheck source=/dev/null
-source "$ROFI_CONFIG_DIR/scripts/lib/rofi-toggle.sh"
+source "$ROFI_CONFIG_DIR/scripts/lib/settings.sh"
 
 # Toggle / switch: close this menu or another open rofi
 rofi_toggle 'calculator.rasi'
@@ -17,9 +17,10 @@ trap 'rm -f "$CALC_STATE"' EXIT
 
 view=grid
 while :; do
-    extra=()
+    placeholder="$(t "Operation")"
+    extra=(-theme-str "entry { placeholder: \"$placeholder\"; }")
     if [ "$view" = grid ]; then
-        extra=(-theme-str "$(cat "$ROFI_CONFIG_DIR/modules/calculator-grid.rasi")")
+        extra=(-theme-str "$(cat "$ROFI_CONFIG_DIR/modules/calculator-grid.rasi") entry { placeholder: \"$placeholder\"; }")
     fi
     : > "$CALC_STATE"
 

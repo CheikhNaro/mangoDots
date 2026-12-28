@@ -109,7 +109,7 @@ message {
 }
 
 textbox {
-    font:                        "JetBrainsMono Nerd Font Bold 12";
+    font:                        "JetBrainsMono Nerd Font Bold 11";
     background-color:            inherit;
     text-color:                  inherit;
     vertical-align:              0.5;

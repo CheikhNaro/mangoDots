@@ -14,20 +14,20 @@
 # Notifications-Center
 'SUPER+N' = 'spawn,swaync-client -t -sw'
 
-# KITTY terminal
-# 'SUPER+Return' = 'spawn,kitty -1'
-# 'SUPER+K' = 'spawn,kitty -1 --class floatterm -o initial_window_width=860 -o initial_window_height=530'
-# 'SUPER+SHIFT+E' = 'spawn,monstar --window-size-pixels 860x530 -o app-id=floatyazi -e yazi'
-
-# Monstar terminal
-'SUPER+Return' = 'spawn,monstar'
-'SUPER+K' = 'spawn,monstar --window-size-pixels 860x530 -o app-id=floatterm'
-'SUPER+SHIFT+E' = 'spawn,kitty -1 --class floatyazi -o initial_window_width=860 -o initial_window_height=530 -e yazi'
-
 # FOOT terminal
 # 'SUPER+Return' = 'spawn,footclient'
 # 'SUPER+K' = 'spawn,footclient --app-id floatterm --window-size-pixels=860x530'
-#'SUPER+SHIFT+E' = 'spawn,foot --app-id floatyazi --window-size-pixels=860x530 -e yazi'
+# 'SUPER+SHIFT+E' = 'spawn,foot --app-id floatyazi --window-size-pixels=860x530 -e yazi'
+
+# KITTY terminal
+'SUPER+Return' = 'spawn,kitty -1'
+'SUPER+K' = 'spawn,kitty -1 --class floatterm -o initial_window_width=860 -o initial_window_height=530'
+'SUPER+SHIFT+E' = 'spawn,monstar --window-size-pixels 860x530 -o app-id=floatyazi -e yazi'
+
+# Monstar terminal
+# 'SUPER+Return' = 'spawn,monstar'
+# 'SUPER+K' = 'spawn,monstar --window-size-pixels 860x530 -o app-id=floatterm'
+# 'SUPER+SHIFT+E' = 'spawn,kitty -1 --class floatyazi -o initial_window_width=860 -o initial_window_height=530 -e yazi'
 
 # File-Manager
 'SUPER+E' = 'spawn,xdg-open .'

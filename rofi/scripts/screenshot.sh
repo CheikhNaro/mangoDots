@@ -3,7 +3,7 @@
 ## Usage: screenshot.sh                        opens the menu
 ##        screenshot.sh region|window|screen   captures with the saved toggle
 ##        screenshot.sh --record               screen recording menu (again to stop)
-## Dependencies: rofi, wtype, grim, slurp, jq, wl-copy, the editor set in ROFI_SCREENSHOT_EDITOR,
+## Dependencies: rofi, wayfreeze, wtype, grim, slurp, jq, wl-copy, notify-send, dbus-send, the editor set in ROFI_SCREENSHOT_EDITOR,
 ##               quickshell (only for the window picker, see window-picker.qml)
 
 ROFI_CONFIG_DIR="${ROFI_CONFIG_DIR:-$HOME/.config/rofi}"
@@ -22,6 +22,8 @@ mode_file="${XDG_STATE_HOME:-$HOME/.local/state}/rofi-screenshot.mode"   # edit 
 hover_file="${XDG_RUNTIME_DIR:-/tmp}/rofi-screenshot.hover"
 editor="${ROFI_SCREENSHOT_EDITOR:-satty}"
 delay=5 # seconds, when the clock button is on
+choice_file="${XDG_RUNTIME_DIR:-/tmp}/rofi-screenshot.choice"   # button clicked in the menu
+freeze_pid=""
 
 notify() { notify-send -a screenshot "$@" 2>/dev/null || true; }
 color() {
@@ -30,6 +32,26 @@ color() {
 	printf '%s' "${c:-$2}"
 }
 mode() { cat "$mode_file" 2>/dev/null; }
+
+# Shows the file $1 selected in the file manager (falls back to opening its folder)
+show_in_files() {
+	local uri
+	uri="file://$(jq -rn --arg p "$(realpath "$1")" '$p | split("/") | map(@uri) | join("/")')"
+	dbus-send --session --print-reply --dest=org.freedesktop.FileManager1 \
+		/org/freedesktop/FileManager1 org.freedesktop.FileManager1.ShowItems \
+		array:string:"$uri" string:"" >/dev/null 2>&1 ||
+		xdg-open "$(dirname "$1")"
+}
+
+# "Screenshot saved" notification with an Open button.
+# notify-send waits for the click, so it runs in the background.
+notify_saved() {	# $1 = saved file
+	(
+		action="$(notify -i "$1" -A "default=$(t "Open")" -A "open=$(t "Open")" \
+			"$(t "Screenshot")" "$1")"
+		[[ $action == open || $action == default ]] && show_in_files "$1"
+	) >/dev/null 2>&1 &
+}
 
 build_icons() {
 	local fg svg
@@ -123,6 +145,28 @@ print_menu() {	# $1 = highlighted button
 	row delay clock
 }
 
+# Freezes the screen with wayfreeze; returns once the frozen picture is shown
+freeze() {
+	local flag
+	command -v wayfreeze >/dev/null || { notify "$(t "Screenshot")" "wayfreeze not found"; return 0; }
+	flag="$(mktemp -u "${XDG_RUNTIME_DIR:-/tmp}/rofi-screenshot.frozen.XXXXXX")"
+	wayfreeze --hide-cursor --after-freeze-cmd "touch $(printf '%q' "$flag")" >/dev/null 2>&1 &
+	freeze_pid=$!
+	for _ in {1..40}; do	# 2 s maximum
+		[[ -e $flag ]] || ! kill -0 "$freeze_pid" 2>/dev/null && break
+		sleep 0.05
+	done
+	rm -f "$flag"
+}
+
+# Safe to call several times, or when the screen was never frozen
+unfreeze() {
+	[[ -n $freeze_pid ]] || return 0
+	kill "$freeze_pid" 2>/dev/null
+	wait "$freeze_pid" 2>/dev/null
+	freeze_pid=""
+}
+
 # Visible windows as [{x,y,w,h}], bottom to top (same order as quickScreenShot)
 list_windows() {
 	if [[ -n ${MANGO_INSTANCE_SIGNATURE:-} || ${XDG_CURRENT_DESKTOP:-} == *mango* ]]; then
@@ -201,9 +245,14 @@ flameshot_capture() {	# $1 = region | window | screen
 	esac
 	mkdir -p "$save_dir"
 	file="$save_dir/screenshot-$(date +%Y-%m-%d_%H-%M-%S).png"
+	delay_on && unfreeze
 	wait_delay
+	unfreeze
 	flameshot gui "${args[@]}" --path "$file"
-	[[ -f $file ]] && wl-copy --type image/png < "$file"
+	if [[ -f $file ]]; then
+		wl-copy --type image/png < "$file"
+		notify_saved "$file"
+	fi
 }
 
 capture() {	# $1 = region | window | screen
@@ -229,10 +278,13 @@ capture() {	# $1 = region | window | screen
 			[[ -n $output ]] && target=(-o "$output") ;;
 		*) return 1 ;;
 	esac
+	# with a delay, the screen must be live again during the countdown
+	delay_on && unfreeze
 	wait_delay
 
 	if [[ $(mode) == temp ]]; then
 		if grim -l 1 "${target[@]}" - | wl-copy --type image/png; then
+			unfreeze
 			notify "$(t "Screenshot")" "$(t "Copied to clipboard")"
 		fi
 		return
@@ -243,12 +295,19 @@ capture() {	# $1 = region | window | screen
 	if [[ $(mode) == edit ]]; then
 		raw="$(mktemp --suffix=.png)"
 		# -l 0: temporary file, no PNG compression (much faster to write and open)
-		grim -l 0 "${target[@]}" "$raw" && edit_image "$raw" "$file"
+		if grim -l 0 "${target[@]}" "$raw"; then
+			unfreeze	# otherwise the editor opens under the frozen picture
+			edit_image "$raw" "$file"
+		fi
 		rm -f "$raw"
-		[[ -f $file ]] && wl-copy --type image/png < "$file"
+		if [[ -f $file ]]; then
+			wl-copy --type image/png < "$file"
+			notify_saved "$file"
+		fi
 	elif grim -l 1 "${target[@]}" "$file"; then
+		unfreeze
 		wl-copy --type image/png < "$file"
-		notify -i "$file" "$(t "Screenshot")" "$file"
+		notify_saved "$file"
 	else
 		notify "$(t "Screenshot")" "grim failed"
 	fi
@@ -272,7 +331,8 @@ if [[ -n ${ROFI_RETV:-} ]]; then
 				mkdir -p "$(dirname "$(delay_file)")"
 				if delay_on; then rm -f "$(delay_file)"; else : > "$(delay_file)"; fi ;;
 			region|window|screen)
-				env -u ROFI_RETV -u ROFI_INFO -u ROFI_DATA setsid -f bash "$self" --after-menu "$1" >/dev/null 2>&1
+				# the script that froze the screen captures once rofi is closed
+				printf '%s' "$1" > "$choice_file"
 				exit 0 ;;	# no output: rofi closes
 		esac
 	fi
@@ -281,11 +341,6 @@ if [[ -n ${ROFI_RETV:-} ]]; then
 fi
 
 case ${1:-} in
-	--after-menu)	# wait for the menu to be gone before capturing
-		for _ in {1..30}; do pgrep -x rofi >/dev/null || break; sleep 0.05; done
-		sleep 0.2
-		if recording_mode; then record "$2"; else capture "$2"; fi
-		exit ;;
 	region|window|screen) capture "$1"; exit ;;
 	--record)
 		if [[ $("$recorder" status 2>/dev/null) == recording ]]; then
@@ -299,7 +354,27 @@ rofi_toggle '-show screenshot'
 
 build_icons
 printf 'region' > "$hover_file"
+: > "$choice_file"
 recording_mode && theme="$ROFI_CONFIG_DIR/modules/screen-recorder.rasi"
-exec rofi -show screenshot -modes "screenshot:$self" -show-icons -theme "$theme" \
+
+wait_menu_gone() {
+	for _ in {1..30}; do pgrep -x rofi >/dev/null || break; sleep 0.05; done
+	sleep 0.2
+}
+
+# Screenshots only: a recording needs a live screen
+if ! recording_mode; then
+	trap unfreeze EXIT	# cancelled menu or selection, error...
+	trap 'exit 1' INT TERM HUP
+	wait_menu_gone	# keeps a menu that is closing out of the picture
+	freeze
+fi
+
+rofi -show screenshot -modes "screenshot:$self" -show-icons -theme "$theme" \
 	-hover-select -me-select-entry '' -me-accept-entry MousePrimary \
 	-kb-custom-1 F24 -on-selection-changed "$self --hover {entry}"
+
+choice="$(cat "$choice_file" 2>/dev/null)"
+[[ -n $choice ]] || exit 0	# menu closed without choosing
+wait_menu_gone
+if recording_mode; then record "$choice"; else capture "$choice"; fi

@@ -1,0 +1,181 @@
+/**
+ * clock — alarm / timer / stopwatch (Matugen)
+ * message = big display + gauge, listview = 3x3 action grid,
+ * entrybar = free input, tabs = bottom bar (Alt+1 / 2 / 3).
+ **/
+
+@import "~/.config/rofi/colors.rasi"
+
+configuration {
+    show-icons:                 true;
+    hover-select:               true;
+    me-select-entry:            "";
+    me-accept-entry:            "MousePrimary";
+}
+
+* {
+    font:                       "JetBrainsMono Nerd Font Bold 12";
+    background-color:           transparent;
+    text-color:                 @fg;
+}
+
+window {
+    transparency:               "real";
+    location:                   center;
+    anchor:                     center;
+    width:                      560px;
+    border:                     3px solid;
+    border-radius:              24px;
+    border-color:               @accent;
+    background-color:           @bg;
+    cursor:                     "default";
+}
+
+mainbox {
+    spacing:                    14px;
+    padding:                    22px;
+    children:                   [ "message", "listview", "entrybar", "tabs" ];
+}
+
+message {
+    /* extra bottom room: rofi underestimates the height of the big digits */
+    padding:                    14px 18px 48px 18px;
+    border-radius:              15px;
+    background-color:           @bg-alt;
+}
+
+textbox {
+    background-color:           transparent;
+    horizontal-align:           0.5;
+}
+
+listview {
+    columns:                    3;
+    lines:                      4;
+    flow:                       horizontal;
+    fixed-height:               false;
+    fixed-columns:              true;
+    spacing:                    12px;
+    scrollbar:                  false;
+    cycle:                      true;
+}
+
+element {
+    orientation:                vertical;
+    /* spacing négatif : icône et texte superposés, chaque bouton n'a que l'un des deux */
+    spacing:                    -33px;
+    children:                   [ "element-icon", "element-text" ];
+    padding:                    17px 10px;
+    border:                     2px solid;
+    border-radius:              10px;
+    border-color:               transparent;
+    background-color:           @bg-alt;
+    text-color:                 @fg;
+    cursor:                     pointer;
+}
+
+element-icon {
+    size:                       40px;
+    expand:                     false;
+    background-color:           transparent;
+    cursor:                     inherit;
+    vertical-align:             0.5;
+    horizontal-align:           0.5;
+}
+
+element normal.active, element alternate.active {
+    background-color:           @selected;
+}
+
+/* désactivé : aucun fond, seulement un contour discret */
+element normal.urgent, element alternate.urgent {
+    background-color:           transparent;
+    border-color:               @bg-alt;
+    text-color:                 @fg;
+}
+
+element selected.urgent {
+    background-color:           transparent;
+    border-color:               @accent;
+    text-color:                 @fg;
+}
+
+element selected.normal {
+    background-color:           @bg-alt;
+    border-color:               @accent;
+}
+
+element selected.active {
+    background-color:           @selected;
+    border-color:               @accent;
+}
+
+element-text {
+    font:                       "JetBrainsMono Nerd Font Bold 15";
+    background-color:           transparent;
+    text-color:                 inherit;
+    cursor:                     inherit;
+    vertical-align:             0.5;
+    horizontal-align:           0.5;
+}
+
+entrybar {
+    expand:                     false;
+    orientation:                horizontal;
+    spacing:                    8px;
+    children:                   [ "entry", "button-go" ];
+}
+
+entry {
+    expand:                     true;
+    padding:                    15px 20px;
+    border-radius:              10px;
+    background-color:           @bg-alt;
+    placeholder:                "25 · 10s · 07:30";
+    placeholder-color:          @fg;
+    cursor:                     text;
+}
+
+button-go {
+    expand:                     false;
+    width:                      70px;
+    content:                    "";
+    font:                       "JetBrainsMono Nerd Font Bold 20";
+    horizontal-align:           0.5;
+    vertical-align:             0.5;
+    padding:                    0px 8px 0px 0px;
+    border-radius:              10px;
+    background-color:           @accent;
+    text-color:                 @bg;
+    cursor:                     pointer;
+    action:                     "kb-accept-custom";
+}
+
+tabs {
+    expand:                     false;
+    orientation:                horizontal;
+    spacing:                    12px;
+    children:                   [ "button-alarm", "button-timer", "button-watch" ];
+}
+
+button-alarm, button-timer, button-watch {
+    expand:                     true;
+    padding:                    15px 8px;
+    border-radius:              10px;
+    background-color:           @bg-alt;
+    cursor:                     pointer;
+    horizontal-align:           0.5;
+}
+
+button-alarm {
+    content: " ";
+    action: "kb-custom-1";
+}
+button-timer {
+    content: " ";
+    action: "kb-custom-2";
+}
+button-watch {
+    content: " ";
+    action: "kb-custom-3";
+}

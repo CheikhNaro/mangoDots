@@ -18,10 +18,10 @@ workspace_overview_drag_scroll_speed = 6
 
 # Keep the selected workspace clear and dim the other previews
 workspace_overview_focused_dim_opacity = 0.0
-workspace_overview_unfocused_dim_opacity = 0.0
+workspace_overview_unfocused_dim_opacity = 0.3
 overcircle_center_ratio = 0.6
-title_message_bar_height = 25
-title_message_bar_gap = 8
+title_message_bar_height = 22
+title_message_bar_gap = 5
 exchange_cross_monitor = 1
 focus_cross_monitor = 1
 focus_direction_only_zone_overlap = 1

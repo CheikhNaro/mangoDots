@@ -17,7 +17,6 @@ osd_client="$ROFI_OSD_CLIENT"
 notify() {
 	local osd_message="${1:-}"
 	[[ $osd_message == "-u" ]] && osd_message="${2:-}"
-	"$osd_client" --custom-message "$osd_message" --custom-icon media-record
 	pgrep -x swaync >/dev/null 2>&1 || return 0
 	command -v notify-send >/dev/null 2>&1 || return 0
 	notify-send -a "$(t "Screen Recording")" "$@" >/dev/null 2>&1 || true
@@ -26,7 +25,6 @@ notify() {
 # End notification with button: notify-send waits for the click.
 notify_saved() {
 	local out="$1" action
-	"$osd_client" --custom-message "$(t "Recording saved")" --custom-icon media-record
 	pgrep -x swaync >/dev/null 2>&1 || return 0
 	command -v notify-send >/dev/null 2>&1 || return 0
 	action="$(notify-send -a "$(t "Screen Recorder")" -A "open=$(t "Open folder")" \

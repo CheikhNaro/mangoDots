@@ -21,7 +21,7 @@ STAMP="$ROFI_CONFIG_DIR/assets/.side.src"
 
 # Targets: file:width:height:darkening (in %, 0 = none, 100 = black)
 TARGETS=(
-    "$ROFI_CONFIG_DIR/assets/side.jpg:346:470:20"
+    "$ROFI_CONFIG_DIR/assets/side.jpg:346:580:20"
     "$ROFI_CONFIG_DIR/assets/powermenu.jpg:800:238:40"
 )
 
@@ -87,7 +87,7 @@ for i in "${!TARGETS[@]}"; do
     fi
 done
 
-if "$CONVERT_CMD" -limit thread 1 -define jpeg:size=800x470 "$SRC" "${ARGS[@]}" 2>/dev/null; then
+if "$CONVERT_CMD" -limit thread 1 -define jpeg:size=800x580 "$SRC" "${ARGS[@]}" 2>/dev/null; then
     for i in "${!TMPS[@]}"; do
         if [ -s "${TMPS[$i]}" ]; then
             mv -f "${TMPS[$i]}" "${OUTS[$i]}"

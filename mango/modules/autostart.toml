@@ -20,7 +20,8 @@ exec_once = [
     '/usr/bin/clipse -listen', 
     'wl-paste --type text --watch ~/.config/rofi/scripts/clipboard.sh --store', 
     'wl-paste --type image --watch ~/.config/rofi/scripts/clipboard.sh --store', 
-    'nautilus --gapplication-service'
+    'nautilus --gapplication-service',
+    'bash ~/.config/rofi/scripts/clock.sh daemon'
 ]
 # exec_once=env LC_TIME=en_US.UTF-8 noctalia
 # exec_once=foot --server
