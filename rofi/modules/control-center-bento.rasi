@@ -1,12 +1,6 @@
 /* Surcharges de control-center.rasi pour la disposition bento */
 mainbox   { spacing: 17px; children: [ "inputbar", "bento", "bottom" ]; }
 
-/* Bannière : bouton power en haut à droite */
-inputbar  { children: [ "icon-userimage", "prompt", "powerbox" ]; }
-powerbox  { orientation: vertical; expand: false; width: 40px; children: [ "button-power", "dummy" ]; background-color: transparent; }
-prompt    { expand: true; }
-button-power { expand: false; padding: 11px 0px; border-radius: 10px; background-color: @urgent; }
-
 bento     { orientation: horizontal; expand: false; spacing: 17px; children: [ "mediabox", "sidebox" ]; background-color: transparent; }
 
 /* Grille 6 x 5 : cases de 80 x 80px, espaces de 17px */
@@ -71,11 +65,6 @@ button-bluetooth {
 button-caffeine {
     str: " ";
     action: "kb-custom-10";
-}
-button-power {
-    str: " ";
-    action: "kb-custom-11";
-    font: "JetBrainsMono Nerd Font 10";
 }
 button-clock {
     str: " ";

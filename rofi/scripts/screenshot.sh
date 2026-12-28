@@ -148,7 +148,7 @@ print_menu() {	# $1 = highlighted button
 # Freezes the screen with wayfreeze; returns once the frozen picture is shown
 freeze() {
 	local flag
-	command -v wayfreeze >/dev/null || { notify "$(t "Screenshot")" "wayfreeze not found"; return 0; }
+	command -v wayfreeze >/dev/null || { notify "$(t "Screenshot")" "$(t "Command not found: %s" "wayfreeze")"; return 0; }
 	flag="$(mktemp -u "${XDG_RUNTIME_DIR:-/tmp}/rofi-screenshot.frozen.XXXXXX")"
 	wayfreeze --hide-cursor --after-freeze-cmd "touch $(printf '%q' "$flag")" >/dev/null 2>&1 &
 	freeze_pid=$!
@@ -184,9 +184,9 @@ list_windows() {
 
 pick_window() {
 	local result windows cursor
-	command -v qs >/dev/null || { notify "Window capture" "quickshell (qs) not found"; return 1; }
+	command -v qs >/dev/null || { notify "$(t "Window capture")" "$(t "Command not found: %s" "quickshell (qs)")"; return 1; }
 	windows="$(list_windows)"
-	[[ -n $windows && $windows != "[]" ]] || { notify "Window capture" "No window found"; return 1; }
+	[[ -n $windows && $windows != "[]" ]] || { notify "$(t "Window capture")" "$(t "No window found")"; return 1; }
 	cursor="$(mmsg get cursorpos 2>/dev/null)"
 	result="$(mktemp)"
 	SHOT_WINDOWS="$windows" SHOT_CURSOR="$cursor" SHOT_RESULT="$result" \
@@ -259,7 +259,7 @@ capture() {	# $1 = region | window | screen
 	local geom output target=() file raw
 	if [[ $(mode) == edit ]]; then
 		if ! command -v "${editor%% *}" >/dev/null; then
-			notify "$(t "Screenshot")" "Editor not found: ${editor%% *}"
+			notify "$(t "Screenshot")" "$(t "Command not found: %s" "${editor%% *}")"
 			return 1
 		fi
 		if [[ $editor == flameshot ]]; then flameshot_capture "$1"; return; fi
@@ -309,7 +309,7 @@ capture() {	# $1 = region | window | screen
 		wl-copy --type image/png < "$file"
 		notify_saved "$file"
 	else
-		notify "$(t "Screenshot")" "grim failed"
+		notify "$(t "Screenshot")" "$(t "Capture failed (grim)")"
 	fi
 }
 

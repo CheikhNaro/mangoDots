@@ -83,7 +83,7 @@ entry {
     border-radius:               5px;
     background-color:            @bg-alt;
     text-color:                  @fg;
-    placeholder:                 "Filter devices...";
+    placeholder:                 "Search for devices";
     placeholder-color:           @fg;
     cursor:                      text;
     vertical-align:              0.5;

@@ -11,12 +11,13 @@ lang_file="${XDG_CACHE_HOME:-$HOME/.cache}/rofi/translate-lang"
 # Pour ajouter une langue : son code DeepL dans langs, son nom dans names
 langs=(FR EN-US EN-GB AR ES DE IT PT-BR PT-PT NL TR RU ZH JA KO PL ID SV)
 declare -A names=(
-	[FR]="Français" [EN-US]="Anglais (US)" [EN-GB]="Anglais (UK)" [AR]="Arabe"
-	[ES]="Espagnol" [DE]="Allemand" [IT]="Italien" [PT-BR]="Portugais (Brésil)"
-	[PT-PT]="Portugais (Portugal)" [NL]="Néerlandais" [TR]="Turc" [RU]="Russe"
-	[ZH]="Chinois" [JA]="Japonais" [KO]="Coréen" [PL]="Polonais"
-	[ID]="Indonésien" [SV]="Suédois"
+	[FR]="French" [EN-US]="English (US)" [EN-GB]="English (UK)" [AR]="Arabic"
+	[ES]="Spanish" [DE]="German" [IT]="Italian" [PT-BR]="Portuguese (Brazil)"
+	[PT-PT]="Portuguese (Portugal)" [NL]="Dutch" [TR]="Turkish" [RU]="Russian"
+	[ZH]="Chinese" [JA]="Japanese" [KO]="Korean" [PL]="Polish"
+	[ID]="Indonesian" [SV]="Swedish"
 )
+lname() { t "${names[$1]:-$1}"; }
 
 # seulement au lancement, pas quand rofi rappelle le script
 [ -n "${ROFI_RETV:-}" ] || rofi_toggle 'modules/translate.rasi'
@@ -43,7 +44,7 @@ quote() {
 preview() {
 	local lines
 	mapfile -t lines < <(wrap "$1")
-	(( ${#lines[@]} > 8 )) && lines=("${lines[@]:0:7}" "… (voir « Lire en entier »)")
+	(( ${#lines[@]} > 8 )) && lines=("${lines[@]:0:7}" "$(t "… (see Read in full)")")
 	printf '%s\n' "${lines[@]}"
 }
 
@@ -71,7 +72,7 @@ wrap() {
 	done <<<"$1"
 }
 
-notify() { notify-send "Traduction" "$1" 2>/dev/null || true; }
+notify() { notify-send "$(t "Translation")" "$1" 2>/dev/null || true; }
 
 open_web() {
 	local code="${target%%-*}" encoded
@@ -96,7 +97,7 @@ translate() {
 		-H @<(printf 'Authorization: DeepL-Auth-Key %s\n' "$key") \
 		-H 'Content-Type: application/json' \
 		--data-binary "$body" "https://$host/v2/translate" 2>/dev/null)"; then
-		info="Pas de réponse de DeepL (vérifie la connexion)"
+		tvar info "No response from DeepL (check connection)"
 		return
 	fi
 	code="${response##*$'\n'}"
@@ -105,10 +106,10 @@ translate() {
 		200) result="$(jq -r '.translations[0].text' <<<"$response")"
 		     detected="$(jq -r '.translations[0].detected_source_language' <<<"$response")"
 		     info="" ;;
-		403) info="Clé API refusée" ;;
-		456) info="Quota de caractères épuisé" ;;
-		429) info="Trop de requêtes, réessaie" ;;
-		*)   info="Erreur DeepL (HTTP $code)" ;;
+		403) tvar info "API key rejected" ;;
+		456) tvar info "Character quota exhausted" ;;
+		429) tvar info "Too many requests, try again" ;;
+		*)   tvar info "DeepL error (HTTP %s)" "$code" ;;
 	esac
 }
 
@@ -126,10 +127,11 @@ esc() {
 row() { printf '%s\0info\x1f%s\x1fpermanent\x1ftrue\n' "$2" "$1"; }
 
 print_menu() {	# $1 = ligne sélectionnée
-	local from="Texte d'origine" code i n accent
+	local from code i n accent src_hint dst_hint src_view dst_view target_name
+	tvar from "Original text"
 	if [ -n "$detected" ]; then
 		code="$(as_target "$detected")"
-		from="${names[$code]:-$detected}"
+		from="$(lname "$code")"
 	fi
 	accent="$(sed -n 's/^[[:space:]]*accent:[[:space:]]*\(#[0-9a-fA-F]\{6\}\).*/\1/p' "$ROFI_CONFIG_DIR/colors.rasi" | head -n1)"
 	accent="${accent:-#ffb3b3}"
@@ -137,36 +139,44 @@ print_menu() {	# $1 = ligne sélectionnée
 	printf '\0use-hot-keys\x1ftrue\n'
 	printf '\0keep-selection\x1ftrue\n'
 	printf '\0new-selection\x1f%s\n' "${1:-0}"
+	tvar src_hint "Type text then Enter (empty = clipboard)"
+	tvar dst_hint "Translation appears here"
+	target_name="$(lname "$target")"
+	src_view="$(preview "${source_text:-$src_hint}")"
+	dst_view="$(preview "${result:-${info:-$dst_hint}}")"
 	printf '\0prompt\x1fDeepL\n'
+	printf '\0theme\x1fentry { placeholder: "%s"; }\n' "$(t "Translate text")"
+	printf '\0theme\x1fbutton-copy { str: "󰆏 %s"; }\n' "$(t "Copy")"
+	printf '\0theme\x1fbutton-swap { str: "󰯎 %s"; }\n' "$(t "Invert")"
 	printf '\0message\x1f<span foreground="%s">%s</span>&#10;%s&#10;&#10;<span foreground="%s">%s</span>&#10;%s\n' \
 		"$accent" "$(esc "$from")" \
-		"$(esc "$(preview "${source_text:-Tape un texte puis Entrée (vide = presse-papiers)}")")" \
-		"$accent" "$(esc "${names[$target]}")" \
-		"$(esc "$(preview "${result:-${info:-La traduction s’affiche ici}}")")"
+		"$(esc "$src_view")" \
+		"$accent" "$(esc "$target_name")" \
+		"$(esc "$dst_view")"
 
 	case "$view" in
 		langs)
-			printf '%s\0info\x1fback\n' "← Retour"
+			printf '%s\0info\x1fback\n' "← $(t "Back")"
 			for code in "${langs[@]}"; do
-				printf '%s\0info\x1f%s\n' "${names[$code]}" "$code"
+				printf '%s\0info\x1f%s\n' "$(lname "$code")" "$code"
 			done ;;
 		read)
-			row back "← Retour"
+			row back "← $(t "Back")"
 			i=0
 			while IFS= read -r n; do
 				printf '%s\0info\x1fcopy\n' "${n:- }"
 			done < <(wrap "$result" 24) ;;   # colonne de gauche, plus étroite
 		*)
-			row translate "󰗊  Traduire"
-			row langs "󰇧  Vers : ${names[$target]}"
-			row read "󰈈  Lire en entier"
-			row web "󰖟  Ouvrir sur DeepL" ;;
+			row translate "󰗊  $(t "Translate")"
+			row langs "󰇧  $(t "To") : $(lname "$target")"
+			row read "󰈈  $(t "Read in full")"
+			row web "󰖟  $(t "Open on DeepL")" ;;
 	esac
 }
 
 copy_result() {	# ne rien afficher ensuite ferme rofi
 	printf '%s' "$result" | wl-copy >/dev/null 2>&1
-	notify "Copié dans le presse-papiers"
+	notify "$(t "Copied to clipboard")"
 	exit 0
 }
 
@@ -180,7 +190,8 @@ if [ -n "${ROFI_RETV:-}" ]; then
 		0)	action="" ;;
 		2)	action=translate typed="$1" ;; # texte libre
 		10)	[ -n "$result" ] && copy_result
-			info="Aucune traduction à copier" action="" ;;
+			tvar info "No translation to copy"
+			action="" ;;
 		11)	code="$(as_target "$detected")"
 			if [ -n "$result" ] && [ -n "${names[$code]:-}" ]; then
 				tmp="$source_text"; source_text="$result"; result="$tmp"
@@ -188,7 +199,7 @@ if [ -n "${ROFI_RETV:-}" ]; then
 				target="$code"
 				printf '%s' "$target" >"$lang_file"
 			else
-				info="Rien à inverser" result=""
+				tvar info "Nothing to swap"; result=""
 			fi
 			action="" view=main ;;
 	esac
@@ -202,9 +213,9 @@ if [ -n "${ROFI_RETV:-}" ]; then
 				source_text="$(wl-paste --no-newline --type text 2>/dev/null)"
 			fi
 			result="" detected=""
-			if [ -z "$source_text" ]; then info="Rien à traduire"; else translate; fi ;;
+			if [ -z "$source_text" ]; then tvar info "Nothing to translate"; else translate; fi ;;
 		langs)	view=langs ;;
-		read)	if [ -n "$result" ]; then view=read; else info="Aucune traduction à lire" selected=2; fi ;;
+		read)	if [ -n "$result" ]; then view=read; else tvar info "No translation to read"; selected=2; fi ;;
 		web)	[ -n "$source_text" ] || source_text="$(wl-paste --no-newline --type text 2>/dev/null)"
 			open_web "$source_text"
 			exit 0 ;;
@@ -229,5 +240,9 @@ trap 'rm -f -- "$TR_STATE"' EXIT
 view=main
 save_state
 
-rofi -show DeepL -modes "DeepL:bash $self" -theme "$theme" \
+ts="entry { placeholder: \"$(t "Translate text")\"; }"$'\n'
+ts+="button-copy { str: \"󰆏 $(t "Copy")\"; }"$'\n'
+ts+="button-swap { str: \"󰯎 $(t "Invert")\"; }"$'\n'
+
+rofi -show DeepL -modes "DeepL:bash $self" -theme "$theme" -theme-str "$ts" \
 	-me-select-entry '' -me-accept-entry MousePrimary -i -no-sort

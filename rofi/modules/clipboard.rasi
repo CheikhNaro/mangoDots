@@ -75,7 +75,7 @@ entry {
     background-color:           @bg;
     text-color:                 @fg;
     cursor:                     text;
-    placeholder:                "󰅍 ClipBoard";
+    placeholder:                "󰅍 Clipboard";
     placeholder-color:          @fg;
     vertical-align:             0.5;
     horizontal-align:           0.0;

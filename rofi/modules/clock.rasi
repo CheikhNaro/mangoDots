@@ -38,14 +38,19 @@ mainbox {
 }
 
 message {
+    padding:                    0px;
+    border-radius:              15px;
+    background-color:           @bg-alt;
+    background-image:           url("~/.config/rofi/assets/powermenu.jpg", width);
+}
+
+/* le textbox couvre tout le bandeau : clock.sh y dessine la jauge du minuteur */
+textbox {
     /* extra bottom room: rofi underestimates the height of the big digits */
     padding:                    14px 18px 48px 18px;
     border-radius:              15px;
-    background-color:           @bg-alt;
-}
-
-textbox {
     background-color:           transparent;
+    text-color:                 white;
     horizontal-align:           0.5;
 }
 
@@ -53,7 +58,7 @@ listview {
     columns:                    3;
     lines:                      4;
     flow:                       horizontal;
-    fixed-height:               false;
+    fixed-height:               true;
     fixed-columns:              true;
     spacing:                    12px;
     scrollbar:                  false;

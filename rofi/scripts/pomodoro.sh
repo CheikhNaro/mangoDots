@@ -23,6 +23,11 @@ sound="/usr/share/sounds/freedesktop/stereo/complete.oga"
 
 notify() { command -v notify-send >/dev/null 2>&1 && notify-send -a pomodoro "$@"; return 0; }
 
+fmt_label() { # stored label ("5 min" / "10 s") -> localized display label
+    local l="$1"
+    if [[ $l == *min ]]; then t "%s min" "${l%% *}"; else t "%s s" "${l% *}"; fi
+}
+
 play_sound() {
     [[ -r $sound ]] || return 0
     if command -v paplay >/dev/null 2>&1; then paplay "$sound"
@@ -38,7 +43,7 @@ if [[ ${1:-} == __wait ]]; then
     echo $$ > "$pidfile"
     sleep "$secs"
     rm -f "$pidfile" "$endfile" "$durfile"
-    notify -u critical "$(t "Pomodoro finished")" "$(t "%s elapsed, take a break!" "$label")"
+    notify -u critical "$(t "Pomodoro finished")" "$(t "%s elapsed, take a break!" "$(fmt_label "$label")")"
     play_sound
     exit 0
 fi
@@ -75,13 +80,13 @@ start_timer() {
     echo "$label" > "$durfile"
     setsid -f bash "$(readlink -f "${BASH_SOURCE[0]}")" __wait "$secs" "$label" >/dev/null 2>&1 </dev/null
     for _ in {1..40}; do [[ -s $pidfile ]] && break; sleep 0.05; done
-    notify -u low -t 3000 "$(t "Pomodoro started")" "$label"
+    notify -u low -t 3000 "$(t "Pomodoro started")" "$(fmt_label "$label")"
 }
 
 remaining_text() {
     local rem=$(( $(<"$endfile") - $(date +%s) ))
     (( rem < 0 )) && rem=0
-    printf '%d min %02d s' $((rem / 60)) $((rem % 60))
+    printf '%d:%02d' $((rem / 60)) $((rem % 60))
 }
 
 # --- Live view (script mode): refreshed every second while a timer runs -------
@@ -135,7 +140,7 @@ print_live() {
     printf '\0keep-selection\x1ftrue\n'
     printf '\0keep-filter\x1f%s\n' "${1:-true}"    # false: clear the typed value
     printf '\0theme\x1fmessage { background-image: %s; }\n' "$(progress_gradient "$pct")"
-    printf '\0prompt\x1f%s\n' "$(t "%s · %s left" "$label" "$left")"
+    printf '\0prompt\x1f%s\n' "$(t "%s · %s left" "$(fmt_label "$label")" "$left")"
     printf '\0message\x1f \n'        # blank text: the message bar only shows the gauge
     for d in "${durations[@]}"; do printf '%s\0info\x1f%s\n' "$(t "%s min" "$d")" "$d"; done
 }
@@ -154,7 +159,7 @@ if [[ ${ROFI_POMODORO_LIVE:-} == 1 && -n ${ROFI_RETV:-} ]]; then
             [[ -n $typed_min ]] && start_timer "$typed_min"
             print_live false ;;
         10|11|12|13|14|15) start_timer "${durations[ROFI_RETV-10]}"; print_live false ;;
-        17) stop_timer; notify -u low -t 2500 "Pomodoro" "$(t "Stopped")"; reopen_menu ;;
+        17) stop_timer; notify -u low -t 2500 "$(t "Pomodoro")" "$(t "Stopped")"; reopen_menu ;;
         *) print_live ;;                                    # first call and tick
     esac
     exit 0
@@ -166,7 +171,7 @@ case ${1:-} in
         ROFI_FROM_CONTROL_CENTER=1
         ;;
     stop)
-        if is_running; then stop_timer; notify -u low -t 2500 "Pomodoro" "$(t "Stopped")"; fi
+        if is_running; then stop_timer; notify -u low -t 2500 "$(t "Pomodoro")" "$(t "Stopped")"; fi
         exit 0
         ;;
     state)
@@ -174,7 +179,7 @@ case ${1:-} in
         exit 0
         ;;
     status)
-        if is_running; then printf '%s\n' "$(t "In progress: %s (of %s)" "$(remaining_text)" "$(<"$durfile")")"
+        if is_running; then printf '%s\n' "$(t "In progress: %s (of %s)" "$(remaining_text)" "$(fmt_label "$(<"$durfile")")")"
         else printf '%s\n' "$(t "No pomodoro running")"; fi
         exit 0
         ;;
@@ -203,7 +208,7 @@ open_live() {
             wtype -k F24
         done ) >/dev/null 2>&1 &
     else
-        notify "Pomodoro" "$(t "Install wtype to animate the progress bar")"
+        notify "$(t "Pomodoro")" "$(t "Install wtype to animate the progress bar")"
     fi
     ROFI_POMODORO_LIVE=1 exec rofi -show pomodoro -modes "pomodoro:$self" -no-config -theme "$THEME" \
         -hover-select -me-select-entry '' -me-accept-entry MousePrimary \
@@ -217,7 +222,7 @@ msg=""
 is_running && open_live
 
 while true; do
-    title="Pomodoro"
+    tvar title "Pomodoro"
     bar='"textbox-prompt-colon", "prompt"'
     mesg="$msg"
 
@@ -228,6 +233,7 @@ while true; do
           -hover-select -me-select-entry '' -me-accept-entry MousePrimary
           -kb-accept-entry 'Control+j,Control+m' -kb-custom-7 'Return,KP_Enter')
     args+=(-theme-str "inputbar { children: [ $bar ]; }")
+    args+=(-theme-str "entry { placeholder: \"$(t "e.g. 50 (min) or 10s")\"; }")
     [[ -n $mesg ]] && args+=(-mesg "$mesg")
 
     # Exit codes: 10..15 = Alt+1..6 (durations), 16 = Enter,

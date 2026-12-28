@@ -86,6 +86,7 @@ if [[ "$MODE" == local ]]; then
  
     ts+="button-local { content: \"$(t "Local")\"; }"$'\n'
     ts+="button-wallhaven { content: \"$(t "Wallhaven")\"; }"$'\n'
+    ts+="entry { placeholder: \"$(t "Type a keyword...")\"; }"$'\n'
  
     exec rofi \
         -show "$(t "Local")" \
@@ -120,6 +121,8 @@ ts+="button-favs { content: \"$(t "Favs")\"; }"$'\n'
 ts+="button-toplist { content: \"$(t "Top list")\"; }"$'\n'
 ts+="button-download { content: \"$(t "Download")\"; }"$'\n'
 ts+="button-apply { content: \"$(t "Apply")\"; }"$'\n'
+ts+="button-search { content: \"$(t "Search")\"; }"$'\n'
+ts+="entry { placeholder: \"$(t "Type a keyword...")\"; }"$'\n'
  
 exec rofi \
     -show "$(t "Wallhaven")" \

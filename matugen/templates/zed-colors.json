@@ -50,7 +50,7 @@
                 "tab_bar.background": "{{colors.surface_container.dark.hex}}",
                 "tab.inactive_background": "{{colors.surface_container_low.dark.hex}}",
                 "tab.active_background": "{{colors.surface_container_high.dark.hex}}",
-                "search.match_background": "{{colors.secondary_container.dark.hex}}80",
+                "search.match_background": "{{colors.primary.dark.hex}}80",
                 "panel.background": "{{colors.surface_container_low.dark.hex}}",
                 "panel.focused_border": "{{colors.primary.dark.hex}}",
                 "pane.focused_border": "{{colors.primary.dark.hex}}",
@@ -72,8 +72,8 @@
                 "editor.invisible": "{{colors.outline_variant.dark.hex}}80",
                 "editor.wrap_guide": "{{colors.outline_variant.dark.hex}}40",
                 "editor.active_wrap_guide": "{{colors.outline.dark.hex}}80",
-                "editor.document_highlight.read_background": "{{colors.secondary_container.dark.hex}}60",
-                "editor.document_highlight.write_background": "{{colors.secondary_container.dark.hex}}80",
+                "editor.document_highlight.read_background": "{{colors.primary.dark.hex}}b3",
+                "editor.document_highlight.write_background": "{{colors.primary.dark.hex}}a6",
                 "terminal.background": "{{colors.surface_container_low.dark.hex}}",
                 "terminal.foreground": "{{colors.on_surface.dark.hex}}",
                 "terminal.bright_foreground": "{{colors.on_surface.dark.hex}}",
@@ -148,12 +148,12 @@
                     {
                         "cursor": "{{colors.primary.dark.hex}}",
                         "background": "{{colors.secondary_container.dark.hex}}80",
-                        "selection": "{{colors.secondary_container.dark.hex}}60"
+                        "selection": "{{colors.primary.dark.hex}}66"
                     },
                     {
                         "cursor": "{{colors.secondary.dark.hex}}",
                         "background": "{{colors.secondary_container.dark.hex}}80",
-                        "selection": "{{colors.secondary_container.dark.hex}}60"
+                        "selection": "{{colors.primary.dark.hex}}66"
                     }
                 ],
                 "syntax": {
@@ -364,8 +364,8 @@
                 "editor.invisible": "{{colors.outline_variant.light.hex}}80",
                 "editor.wrap_guide": "{{colors.outline_variant.light.hex}}40",
                 "editor.active_wrap_guide": "{{colors.outline.light.hex}}80",
-                "editor.document_highlight.read_background": "{{colors.secondary_container.light.hex}}60",
-                "editor.document_highlight.write_background": "{{colors.secondary_container.light.hex}}80",
+                "editor.document_highlight.read_background": "{{colors.secondary_container.light.hex}}b3",
+                "editor.document_highlight.write_background": "{{colors.secondary_container.light.hex}}a6",
                 "terminal.background": "{{colors.surface_container_low.light.hex}}",
                 "terminal.foreground": "{{colors.on_surface.light.hex}}",
                 "terminal.bright_foreground": "{{colors.on_surface.light.hex}}",

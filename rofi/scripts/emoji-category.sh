@@ -83,6 +83,8 @@ if [[ -f "$SEL_FILE" && -s "$SEL_FILE" ]]; then
     echo -en "\0message\x1f$(t "Selected: %s   (Shift+Click to add more • Click without Shift to paste)" "$ACC")\n"
 fi
 
+printf '\0theme\x1fentry { placeholder: "%s"; }\n' "$(t "Search ...")"
+
 # List category emojis
 if [[ -f "$CAT_FILE" ]]; then
     cat "$CAT_FILE"

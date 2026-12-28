@@ -15,14 +15,14 @@
 #   fireflies  the wallpaper at night, lit by a firefly per key
 #   halftone   the wallpaper as a dot screen whose dots swell as you type
 #   slits      the wallpaper cut into strips slid out of line; unlocking slides them back
-theme = "rings"
+theme = "slits"
 
 # The side the clock and the password field sit on: "left" or "right".
 alignment = "right"
 
 # Picture behind the design ("~/" is your home folder). Empty: the background colour only.
 # Most designs are built from the picture and look best with one.
-wallpaper = "~/Images/Wallpaper/wallhaven-ogg3em.png"
+wallpaper = "~/Images/Wallpaper/car_red.jpg"
 
 # Font family of the text.
 font = "The Last Shuriken"

@@ -354,7 +354,8 @@ print_menu() {
 	printf '\0active\x1f%s\n' "$(IFS=,; echo "${active_rows[*]}")"
 	printf '\0keep-selection\x1ftrue\n'
 	printf '\0no-custom\x1ftrue\n'
-	printf '%s\n' "${labels[@]}"
+	printf '\0theme\x1fentry { placeholder: "%s"; }\n' "$(t "Search for devices")"
+printf '%s\n' "${labels[@]}"
 }
 
 if [[ -n ${ROFI_RETV:-} ]]; then
@@ -370,4 +371,5 @@ rm -f -- "$state_file" "$devices_file"
 exec rofi -show bluetooth -modes "bluetooth:$(readlink -f "$0")" \
     -hover-select \
 	-theme "$theme" \
+	-theme-str "entry { placeholder: \"$(t "Search for devices")\"; }" \
 	-me-select-entry '' -me-accept-entry MousePrimary

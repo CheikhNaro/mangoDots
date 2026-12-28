@@ -465,6 +465,52 @@ stop_media() {
 	sleep 0.3
 }
 
+# Prochaine alarme activée -> next_alarm (nom, sinon heure), vide s'il n'y en a pas
+cc_next_alarm() {
+	local file="${XDG_STATE_HOME:-$HOME/.local/state}/rofi-clock/alarms"
+	local time on days last name _ today now_hm dow off d mins best=999999
+	next_alarm=""
+	[ -r "$file" ] || return 0
+	printf -v today '%(%F)T' -1
+	printf -v now_hm '%(%H:%M)T' -1
+	printf -v dow '%(%u)T' -1
+	while IFS='|' read -r time on days last name _; do
+		[[ $on == 1 && $time == [0-2][0-9]:[0-5][0-9] ]] || continue
+		for off in {0..7}; do
+			# aujourd'hui : seulement si l'heure n'est pas passée
+			if (( off == 0 )); then
+				[[ $time > $now_hm && $last != "$today" ]] || continue
+			fi
+			d=$(( (dow - 1 + off) % 7 + 1 ))
+			[[ $days != w* || $days == *$d* ]] || continue
+			mins=$(( off * 1440 + 10#${time%:*} * 60 + 10#${time#*:} ))
+			(( mins < best )) && { best=$mins; next_alarm="${name:-$time}"; }
+			break
+		done
+	done <"$file"
+}
+
+# Durée depuis le démarrage -> up_text : "45 min", "2h 15 min", "2 jours 3h 15 min"
+cc_uptime() {
+	local secs=0 days hours mins
+	read -r secs _ </proc/uptime
+	secs=${secs%.*}
+	days=$(( secs / 86400 ))
+	hours=$(( secs % 86400 / 3600 ))
+	mins=$(( secs % 3600 / 60 ))
+	up_text=""
+	if (( days > 0 )); then
+		if (( days == 1 )); then tvar up_text "%s day" "$days"
+		else tvar up_text "%s days" "$days"; fi
+	fi
+	(( hours > 0 )) && up_text+="${up_text:+ }${hours}h"
+	if (( mins > 0 )) || [ -z "$up_text" ]; then
+		local min_str
+		tvar min_str "%s min" "$mins"
+		up_text+="${up_text:+ }$min_str"
+	fi
+}
+
 print_menu() {
 	local label prompt_text message_text account_name user_name host_name desktop_name os_name dnd_state power_profile profile_icon recording=0 airplane_on=0 volume_muted=0 active_idx=() urgent_idx=() on=() i active="" entry name svg bluetooth_powered status_dir pid wifi_state caffeine_state recorder_state player_state brightness_state clock_state track_data track_line now line
 	[ -d "$cache_icons" ] || mkdir -p "$cache_icons" 2>/dev/null || true
@@ -474,9 +520,21 @@ print_menu() {
 	host_name="$static_host"
 	desktop_name="$static_desktop"
 	os_name="$static_os"
+	local up_text up_label
+	cc_uptime
+	tvar up_label "Up : %s" "$up_text"
 	# line_height (Pango >= 1.50): line spacing of prompt lines (factor, 1.0 = normal).
-	prompt_text="<span line_height='1.3'>${user_name}&#10;<span font_desc='JetBrainsMono Nerd Font Bold 12'>${account_name}@${host_name}</span>&#10;<span font_desc='JetBrainsMono Nerd Font Bold 12'>${desktop_name}</span>&#10;<span font_desc='JetBrainsMono Nerd Font Bold 12'>${os_name}</span></span>"
-	LC_TIME=C printf -v now '%(%I:%M %p ~ %a %d %B)T' -1
+	prompt_text="<span line_height='1.3'>${user_name}&#10;<span font_desc='JetBrainsMono Nerd Font Bold 12'>${desktop_name}</span>&#10;<span font_desc='JetBrainsMono Nerd Font Bold 12'>${os_name}</span>&#10;<span font_desc='JetBrainsMono Nerd Font Bold 12'>${up_label}</span></span>"
+	if [ "$ROFI_LANG" = en ]; then
+		LC_TIME=C printf -v now '%(%I:%M %p ~ %a %d %B)T' -1
+	else
+		local dow day_num mon now_hm
+		LC_TIME=C printf -v now_hm '%(%H:%M)T' -1
+		LC_TIME=C printf -v dow '%(%a)T' -1
+		LC_TIME=C printf -v day_num '%(%d)T' -1
+		LC_TIME=C printf -v mon '%(%B)T' -1
+		printf -v now '%s ~ %s %s %s' "$now_hm" "$(t "$dow")" "$((10#$day_num))" "$(t "$mon")"
+	fi
 	tvar message_text "%s" "$now"
 
 	status_dir="${XDG_RUNTIME_DIR:-/tmp}/rofi-cc-status-$UID"
@@ -646,13 +704,26 @@ print_menu() {
 		tile button-bluetooth 80 80 "$(svg_icon bluetooth 25 25)"
 		tile button-caffeine 80 80 "$(svg_icon coffee 25 25)"
 
-		LC_TIME=C printf -v clock '%(%I : %M %p)T' -1
-		LC_TIME=C printf -v date_text '%(%a %d %B)T' -1
-		# icône d'alarme à gauche de l'heure si au moins une alarme est activée
-		if grep -qE '^[^|]*\|1\|' "${XDG_STATE_HOME:-$HOME/.local/state}/rofi-clock/alarms" 2>/dev/null; then
-		local clock_w=$(( ${#clock} * 34 * 45 / 100 ))
-		local clock_x=$(( (274 - 34 - clock_w) / 2 ))
-		tile button-clock 274 80 "$(svg_text $(( clock_x + clock_w / 2 )) 52 34 "$clock" Anton normal)$(svg_icon alarm $(( clock_x + clock_w + 10 )) 28 24)"
+		if [ "$ROFI_LANG" = en ]; then
+			LC_TIME=C printf -v clock '%(%I : %M %p)T' -1
+			LC_TIME=C printf -v date_text '%(%a %d %B)T' -1
+		else
+			LC_TIME=C printf -v clock '%(%H : %M)T' -1
+			LC_TIME=C printf -v dow '%(%a)T' -1
+			LC_TIME=C printf -v day_num '%(%d)T' -1
+			LC_TIME=C printf -v mon '%(%B)T' -1
+			printf -v date_text '%s %s %s' "$(t "$dow")" "$((10#$day_num))" "$(t "$mon")"
+		fi
+		# Alarme activée : icône à gauche de l'heure et prochaine alarme dessous
+		local next_alarm next_label
+		cc_next_alarm
+		if [ -n "$next_alarm" ]; then
+			local clock_w=$(( ${#clock} * 32 * 45 / 100 ))
+			local clock_x=$(( (274 - 34 - clock_w) / 2 ))
+			(( ${#next_alarm} > 18 )) && next_alarm="${next_alarm:0:17}…"
+			tvar next_label "Next alarm"
+			pango_set "$next_label : $next_alarm"
+			tile button-clock 274 80 "$(svg_text $(( clock_x + clock_w / 2 )) 43 32 "$clock" Anton normal)$(svg_icon alarm $(( clock_x + clock_w + 10 )) 19 24)$(svg_text 137 67 12 "$P")"
 		else
 			tile button-clock 274 80 "$(svg_text 137 52 34 "$clock" Anton normal)"
 		fi
@@ -674,7 +745,6 @@ print_menu() {
 			tile "button-$name_btn" 80 80 "$(svg_icon "$name_svg" 25 25)"
 			printf '\0theme\x1fbutton-%s { background-color: %s; }\n' "$name_btn" "$name_on"
 		done
-		tile button-power 40 40 "$(svg_icon power 9 9 22 '#000000')"
 		for btn in wifi bluetooth caffeine clock:clock; do
 			name_on='@bg-alt'
 			[[ " ${on[*]} " == *" ${btn#*:} "* ]] && name_on='@selected'
@@ -692,6 +762,7 @@ print_menu() {
 			printf '\0theme\x1f%s\n' 'button-stop { background-color: transparent; text-color: transparent; }'
 		fi
 	fi
+	tile button-power 40 40 "$(svg_icon power 9 9 22 '#000000')"
 	printf '\0prompt\x1f%s\n' "$prompt_text"
 	printf '\0message\x1f%s\n' "$message_text"
 	printf '\0active\x1f%s\n' "$active"

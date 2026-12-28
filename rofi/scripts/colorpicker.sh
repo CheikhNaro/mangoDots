@@ -85,7 +85,7 @@ freeze_pid=""
 # Fige l'écran (control center compris) et attend que l'image soit en place.
 freeze_screen() {
 	command -v wayfreeze >/dev/null 2>&1 || {
-		command -v notify-send >/dev/null 2>&1 && notify-send -u low "wayfreeze introuvable : écran non figé"
+		command -v notify-send >/dev/null 2>&1 && notify-send -u low "$(t "Command not found: %s" "wayfreeze")"
 		return 0
 	}
 	local fifo="${XDG_RUNTIME_DIR:-/tmp}/colorpicker-freeze.$$"

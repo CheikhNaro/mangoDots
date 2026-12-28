@@ -57,7 +57,7 @@ entry {
     border-radius:              5px;
     background-color:           @bg-alt;
     text-color:                 @fg;
-    placeholder:                "Texte à traduire…";
+    placeholder:                "Translate text";
     font:                       "JetBrainsMono Nerd Font Bold 12";    
     placeholder-color:          @fg;
     cursor:                     text;
@@ -201,11 +201,11 @@ button-copy, button-swap {
 }
 
 button-copy {
-    str:                        "󰆏 Copier";
+    str:                        "󰆏 Copy";
     action:                     "kb-custom-1";
 }
 
 button-swap {
-    str:                        "󰯎 Inverser";
+    str:                        "󰯎 Invert";
     action:                     "kb-custom-2";
 }

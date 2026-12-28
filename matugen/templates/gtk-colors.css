@@ -20,4 +20,6 @@
 @define-color sidebar_fg_color @window_fg_color;
 @define-color sidebar_border_color @window_bg_color;
 @define-color sidebar_backdrop_color @window_bg_color;
+@define-color selection_bg_color {{colors.primary_container.default.hex}};
+@define-color selection_fg_color {{colors.on_primary_container.default.hex}};
 

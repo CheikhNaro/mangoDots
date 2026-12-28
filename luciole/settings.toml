@@ -32,7 +32,6 @@ show_close_buttons = false
 show_folder_in_title = false
 show_hidden = true
 show_new_folder_button = false
-show_parent_button = true
 show_permanent_deletion = true
 show_preview = false
 show_sidebar = true

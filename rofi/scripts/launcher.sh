@@ -3,7 +3,7 @@
 SCRIPT_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 ROFI_CONFIG_DIR="${ROFI_CONFIG_DIR:-$(dirname "$SCRIPT_DIR")}"
 # shellcheck source=/dev/null
-source "$ROFI_CONFIG_DIR/scripts/lib/rofi-toggle.sh"
+source "$ROFI_CONFIG_DIR/scripts/lib/settings.sh"
 
 # ── 1. Toggle / switch: close this menu or another open rofi ────
 rofi_toggle '-show drun'
@@ -73,12 +73,17 @@ if [ "${ROFI_PREVIEW:-on}" = "off" ]; then
 fi
 
 # (side.jpg is updated by side-image.sh after a wallpaper change)
-LC_COLLATE=fr_FR.UTF-8 rofi -show drun \
+LC_COLLATE_VAL="C.UTF-8"
+if [ "$ROFI_LANG" != en ]; then
+    LC_COLLATE_VAL="$(locale -a 2>/dev/null | grep -i -m1 "^${ROFI_LANG}.*utf" || printf 'C.UTF-8')"
+fi
+LC_COLLATE="$LC_COLLATE_VAL" rofi -show drun \
      -show-icons \
      -drun-use-desktop-cache \
      -drun-reload-desktop-cache \
      -me-select-entry '' \
      -me-accept-entry MousePrimary \
      -theme "$ROFI_CONFIG_DIR/modules/launcher.rasi" \
+     -theme-str "entry { placeholder: \"󰀻  $(t "Apps")\"; }" \
      "${THEME_ARGS[@]}" \
      "${PREVIEW_ARGS[@]}" &

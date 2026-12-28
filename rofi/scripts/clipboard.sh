@@ -20,7 +20,7 @@ if [[ ${1:-} == --store ]]; then
 	exit 0
 fi
 # shellcheck source=/dev/null
-source "$ROFI_CONFIG_DIR/scripts/lib/rofi-toggle.sh"
+source "$ROFI_CONFIG_DIR/scripts/lib/settings.sh"
 cache="${XDG_CACHE_HOME:-$HOME/.cache}/rofi/clipboard"
 max=500 # nombre d'entrées affichées
 
@@ -31,6 +31,8 @@ print_list() {
 	printf '\0no-custom\x1ftrue\n'
 	printf '\0keep-selection\x1ftrue\n' # garde la position
 	printf '\0keep-filter\x1ftrue\n'    # garde la recherche
+	printf '\0theme\x1fentry { placeholder: "󰅍 %s"; }\n' "$(t "Clipboard")"
+	printf '\0theme\x1fbutton-delete { str: "󰆴 %s"; }\n' "$(t "Delete")"
 	while IFS=$'\t' read -r id img label; do
 		box=""
 		if (( CLIP_SELECTING )); then
@@ -99,7 +101,7 @@ if [ -n "${ROFI_RETV:-}" ] && [ -n "${CLIP_STATE:-}" ]; then
 fi
 
 for cmd in rofi cliphist wl-copy wtype pango-view; do
-	command -v "$cmd" >/dev/null || { notify-send "Presse-papiers" "Commande manquante : $cmd"; exit 1; }
+	command -v "$cmd" >/dev/null || { notify-send "$(t "Clipboard")" "$(t "Missing command: %s" "$cmd")"; exit 1; }
 done
 convert_cmd="$(command -v magick || command -v convert)" || exit 1
 
@@ -198,7 +200,7 @@ load_entries() {
 	for line in "${lines[@]}"; do
 		id="${line%%$'\t'*}"
 		if [[ ${line#*$'\t'} =~ $binary ]]; then
-			labels+=("󰋩  Image ${BASH_REMATCH[2]}")
+			labels+=("󰋩  $(t "Image") ${BASH_REMATCH[2]}")
 			img="$cache/$id.${BASH_REMATCH[1]}"
 			if [ ! -s "$img" ]; then
 				todo_kind+=(image) todo_line+=("$line") todo_out+=("$img")
@@ -247,10 +249,11 @@ wait "$list_job" 2>/dev/null || true
 load_entries "$CLIP_STATE/raw"
 wait "$app_job" 2>/dev/null || true
 app="$(<"$CLIP_STATE/app" 2>/dev/null)"
-[ "${#lines[@]}" -gt 0 ] || { notify-send "Presse-papiers" "L'historique est vide"; exit 0; }
+[ "${#lines[@]}" -gt 0 ] || { notify-send "$(t "Clipboard")" "$(t "History empty")"; exit 0; }
 
 common=(-dmenu -i -no-sort -me-select-entry '' -me-accept-entry MousePrimary
 	-theme "$ROFI_CONFIG_DIR/modules/clipboard.rasi" "${theme_args[@]}"
+	-theme-str "entry { placeholder: \"󰅍 $(t "Clipboard")\"; }"$'\n'"button-delete { str: \"󰆴 $(t "Delete")\"; }"
 	# libère Ctrl+Entrée, Ctrl+D et Suppr, pris par défaut par rofi
 	-kb-accept-custom '' -kb-remove-char-forward '')
 
@@ -269,7 +272,7 @@ while true; do
 	read -r action id <"$CLIP_STATE/act"
 	query="$(<"$CLIP_STATE/query" 2>/dev/null)"
 	load_entries # tient compte des suppressions faites dans la fenêtre
-	(( ${#lines[@]} )) || { notify-send "Presse-papiers" "L'historique est vide"; exit 0; }
+	(( ${#lines[@]} )) || { notify-send "$(t "Clipboard")" "$(t "History empty")"; exit 0; }
 	for i in "${!lines[@]}"; do
 		[[ ${lines[i]%%$'\t'*} == "$id" ]] && { row=$i; break; }
 	done

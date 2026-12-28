@@ -274,7 +274,8 @@ theme_color() {
 gauge() {   # $1: percent filled
     local i list="" on off
     on="$(theme_color selected '#7c5cbf')"
-    off="$(theme_color bg-alt '#313244')"
+    [[ $on =~ ^#[0-9a-fA-F]{6}$ ]] && on+="b3"   # translucide : le wallpaper reste visible
+    off="#00000000"
     for (( i = 0; i <= 100; i++ )); do
         if (( i < $1 )); then list+="${list:+, }$on"; else list+="${list:+, }$off"; fi
     done
@@ -447,7 +448,7 @@ render() {   # $1: keep typed text (true/false)
         printf '\0theme\x1fbutton-%s { background-image: url("%s", width); }\n' "$name" "$icon_dir/tab-$name-$state.svg"
     done
     printf '\0theme\x1f%s\n' "$style"
-    printf '\0theme\x1fmessage { background-image: %s; }\n' "$(gauge "$pct")"
+    printf '\0theme\x1ftextbox { background-image: %s; }\n' "$(gauge "$pct")"
 }
 
 set_tab() { stop_sound "$preview_file"; echo "$1" > "$run_dir/tab"; rm -f "$run_dir/edit" "$run_dir/draft"; }

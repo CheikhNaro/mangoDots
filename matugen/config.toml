@@ -33,11 +33,6 @@ post_hook = '''sh -c 'f="$HOME/.cache/matugen/mango-border.conf"; mmsg dispatch 
 input_path = '~/.config/matugen/templates/kitty-colors.conf'
 output_path = '~/.config/kitty/themes/matugen.conf'
 
-[templates.monstar]
-input_path = '~/.config/matugen/templates/monstar-colors.conf'
-output_path = '~/.config/monstar/colors.conf'
-post_hook = 'pkill -USR1 -x monstar || true'
-
 [templates.yazi]
 input_path = '~/.config/matugen/templates/yazi-theme.toml'
 output_path = '~/.config/yazi/flavors/matugen.yazi/flavor.toml'
