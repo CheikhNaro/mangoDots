@@ -109,7 +109,7 @@ _rofi_cmd() { # expand ~ / $HOME in a command, otherwise as-is
 : "${ROFI_LOCK_HIBERNATE_CMD:=$ROFI_LOCK_CMD -f}"
 : "${ROFI_OCR_LANG:=fra+eng}"
 : "${ROFI_OSD_CLIENT:=$HOME/.config/mango/scripts/swayosd-focused.sh}"
-: "${ROFI_QUICKSCREENSHOT_CONFIG:=$HOME/.config/quickshell/quickScreenShot/config.json}"
+: "${ROFI_QUICKSCREENSHOT_CONFIG:=$HOME/.config/quickscreenshot/config.json}"
 
 _rofi_path "$ROFI_WALLPAPER_DIR" ROFI_WALLPAPER_DIR
 _rofi_path "$ROFI_WALLHAVEN_DIR" ROFI_WALLHAVEN_DIR

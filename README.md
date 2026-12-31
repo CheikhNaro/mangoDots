@@ -3,9 +3,9 @@
 Modular configuration for **[MangoWM](https://github.com/cheikhNaro/mangoWM)** — a fast, feature-rich Wayland compositor.
 
 > **Important:**
-> 1. This configuration relies on features from my patched fork of MangoWM: **[CheikhNaro/mangoWM](https://github.com/cheikhNaro/mangoWM)** (branch `main` / `perso-0.19.9`).
+> 1. This configuration relies on features from my patched fork of MangoWM: **[CheikhNaro/mangoWM](https://github.com/cheikhNaro/mangoWM)** (branch `perso-0.19.23`; `main` is upstream). `install.sh` clones, builds and installs this fork automatically (skip with `SKIP_MANGO=1` or `SKIP_SYSTEM=1`).
 > 2. **Theming is handled by [matugen](https://github.com/InioX/matugen)** (colors generated from the wallpaper) and the **wallpaper by [awww](https://codeberg.org/LGFae/awww)** (`awww-daemon`).
-> 3. **Install the requirements beforehand:** `mangoWM` (patched), `matugen` and `awww` (`awww-daemon`). See [Theming & Wallpaper](#theming--wallpaper-matugen--awww).
+> 3. **`install.sh` installs everything else:** distribution packages, quickScreenShot, quickPaper, quickSoundWave, the Gruvbox Plus and Adwaita Colors icon themes, and the SDDM theme. See [Installing `mangoDots`](#installing-mangodots).
 
 ---
 
@@ -37,18 +37,21 @@ The raw patch file is also tracked in [`mango/patches/mangowm.patch`](mango/patc
 
 ### Installing Patched MangoWM
 
-1. **Install build dependencies** (Fedora example — adjust package names for Arch/Debian/etc.):
-   - `meson`, `ninja-build`, `gcc`, `pkgconf`
-   - `wlroots` (0.19/0.20 dev), `scenefx` (dev), `wayland-devel`, `wayland-protocols-devel`
-   - `libinput-devel`, `libxkbcommon-devel`, `pixman-devel`, `libdrm-devel`, `pcre2-devel`
-   - `xorg-x11-server-Xwayland-devel`, `libxcb-devel` (for XWayland support)
+`install.sh` performs these steps automatically on branch `perso-0.19.23`. For a manual build:
 
-2. **Clone, build, and install**:
+1. **Install build dependencies** (names vary by distribution; `install.sh` knows the equivalents for Void, Debian/Ubuntu, Fedora and Arch):
+   - `meson`, `ninja`, `gcc`, `pkg-config`
+   - `wlroots` **0.20** (dev), `scenefx` **0.5** (dev), `wayland` (dev + scanner), `wayland-protocols`
+   - `libinput` >= 1.27.1 (dev), `libxkbcommon` (dev), `pixman` (dev), `libdrm` (dev), `pcre2` (dev), `cJSON` (dev)
+   - `pangocairo` (dev), `GLESv2` (dev), `libjpeg` (dev)
+   - `libxcb`, `xcb-icccm`, `xcb-randr` + `xwayland` (enabled by default in meson for XWayland support)
+
+2. **Clone, build, and install** (branch `perso-0.19.23`):
    ```bash
-   git clone https://github.com/cheikhNaro/mangoWM.git "$HOME/mangoWM"
+   git clone --branch perso-0.19.23 https://github.com/cheikhNaro/mangoWM.git "$HOME/mangoWM"
    cd "$HOME/mangoWM"
 
-   meson setup build --prefix=/usr --sysconfdir=/etc
+   meson setup build --prefix=/usr --sysconfdir=/etc --buildtype=release
    ninja -C build
    sudo ninja -C build install
    ```
@@ -58,6 +61,8 @@ The raw patch file is also tracked in [`mango/patches/mangowm.patch`](mango/patc
    mango -v
    strings /usr/bin/mango | grep scratchpad_animation_type
    ```
+
+> **Version requirements:** MangoWM 0.19.23 needs `wlroots-0.20`, `scenefx-0.5`, `libinput >= 1.27.1`, `wayland-server >= 1.23.1` and XWayland (`xcb`, `xcb-icccm`, `xcb-randr`). If your distribution does not provide these versions (for example Ubuntu 24.04 lacks wlroots 0.20 / scenefx 0.5 dev packages), `install.sh` skips the MangoWM build with a warning; build the dependencies from source or use a newer distribution release.
 
 ---
 
@@ -72,7 +77,7 @@ The configuration is **MangoWM + bash/Python + matugen**. Core requirements:
 
 | Dependency | Used for | Void Linux package |
 |---|---|---|
-| patched **MangoWM** (`mango`, `mmsg`) | Compositor and IPC | built from source (see above) |
+| patched **MangoWM** (`mango`, `mmsg`) | Compositor and IPC | built from source by `install.sh` (branch `perso-0.19.23`) |
 | **matugen** | Color generation from wallpaper | `matugen` |
 | **awww** (`awww`, `awww-daemon`) | Wallpaper daemon; `awwwStart` helper in `~/.local/bin` | `awww` |
 | **jq** | Parsing `mmsg` / `wlr-randr` / matugen JSON | `jq` |
@@ -80,34 +85,36 @@ The configuration is **MangoWM + bash/Python + matugen**. Core requirements:
 | GTK3 + layer-shell + polkit GIR | Polkit agent and monitor GUI | `gtk+3` `gtk-layer-shell` `polkit` |
 | **rofi** (+ `rofiDots`) | Polkit prompt, launcher, menus, screenshot/clipboard applets | `rofi` |
 | **wl-clipboard** (`wl-paste`) | Clipboard watchers in `autostart.toml` | `wl-clipboard` |
-| **clipse** / `clipse-gui` | Clipboard daemon from `autostart.toml` | upstream/source |
+| **clipse** / `clipse-gui` | Clipboard daemon from `autostart.toml` | `clipse` (upstream/source on other distros) |
 | **swayidle** + **wlr-randr** | Idle/lock/suspend and DPMS control | `swayidle` `wlr-randr` |
 | **prism-lock** | Screen locker (`swayidle.sh`) | bundled in `local-bin/` → `~/.local/bin/prism-lock` |
-| **SwayOSD** (`swayosd-server`, `swayosd-client`) + PipeWire (`pw-play`) | Volume/brightness/media OSD | `swayosd` `pipewire` |
+| **SwayOSD** (`swayosd-server`, `swayosd-client`) + PipeWire (`pw-play`) | Volume/brightness/media OSD | `SwayOSD` `pipewire` |
 | **waybar** | Status bar | `waybar` |
-| **snappy-switcher** | Alt+Tab window switcher | external binary |
+| **snappy-switcher** | Alt+Tab window switcher | upstream/source (not packaged) |
 | **libnotify** (`notify-send`) | Layout/monitor notifications | `libnotify` |
-| **grim** + **wtype** + **wayfreeze** | Polkit eye-overlay capture, input forwarding and rofi screenshot freeze | `grim` `wtype` `wayfreeze` |
+| **grim** + **wtype** + **wayfreeze** | Polkit eye-overlay capture, input forwarding and rofi screenshot freeze | `grim` `wtype` `wayfreeze` (upstream/source) |
 | **gnome-keyring** | Secret service / SSH agent | `gnome-keyring` |
 | **dbus** (`dbus-update-activation-environment`) | Session activation environment | `dbus` |
 | **xdg-desktop-portal** (+ GTK backend) | File pickers / portals | `xdg-desktop-portal` `xdg-desktop-portal-gtk` |
-| **xhost** + **xrdb** | XWayland access and DPI sync (`xft-dpi.sh`) | `xorg-xhost` `xorg-xrdb` |
-| **kitty**, **yazi**, **nautilus**, **luciole** | Terminal and file-manager keybindings / autostart service | `kitty` `yazi` `nautilus` |
-| **quickshell** / `quickpaper` / `quickSoundWave` | Wallpaper carousel and desktop sound wave widget | `quickshell` + bundled `quickpaper` (`local-bin/`) |
+| **xhost** + **xrdb** | XWayland access and DPI sync (`xft-dpi.sh`) | `xhost` `xrdb` |
+| **kitty**, **yazi**, **nautilus**, **luciole** | Terminal and file-manager keybindings / autostart service | `kitty` `yazi` `nautilus` `luciole` |
+| **quickScreenShot** / **quickPaper** / **quickSoundWave** | Screenshot tool (`Print`), wallpaper picker (`Super + W`), audio wave visualizer (autostart) | built and installed by `install.sh` |
+| **Gruvbox Plus** / **Adwaita Colors** | Icon themes (`Gruvbox-Plus-{Dark,Light}`, `Adwaita-*`) | installed by `install.sh` (needs `adwaita-icon-theme`) |
 | **ImageMagick** | Optional image conversion (Rofi previews in companion `rofiDots`) | `ImageMagick` |
 | **SDDM** + bundled `pixie` theme | Login screen; theme, fonts (`FlexRounded`, `MaterialDesignIcons`) and cursor (`volantes`) are bundled in this repo | `sddm` |
 
 One-liner for the common session packages on Void Linux:
 
 ```bash
-sudo xbps-install -S matugen awww jq python3 python3-gobject python3-cairo python3-Pillow \
-  gtk+3 gtk-layer-shell polkit rofi wl-clipboard swayidle wlr-randr swayosd \
-  pipewire waybar libnotify grim wtype wayfreeze gnome-keyring dbus \
-  xdg-desktop-portal xdg-desktop-portal-gtk xorg-xhost xorg-xrdb \
-  kitty yazi nautilus quickshell ImageMagick
+sudo xbps-install -S git curl unzip zip ca-certificates meson ninja gcc make pkgconf \
+  matugen awww jq python3 python3-gobject python3-cairo python3-Pillow \
+  gtk+3 gtk-layer-shell polkit rofi wl-clipboard cliphist swayidle wlr-randr SwayOSD \
+  pipewire wireplumber libnotify grim wtype gnome-keyring dbus \
+  xdg-desktop-portal xdg-desktop-portal-gtk xhost xrdb \
+  kitty yazi nautilus luciole ImageMagick sddm adwaita-icon-theme clipse
 ```
 
-Other distributions: install the equivalent packages; `clipse`, `snappy-switcher`, the patched MangoWM and quickWidgets widgets are not packaged everywhere and must be installed from upstream/source. `prism-lock`, `quickpaper`, `iris` and the helper scripts (`awwwStart`, `gtk-theme-reload`, `adwaita-icon-sync`, `wallpaper-set`, `gen-fetes.py`) are bundled in `local-bin/` and installed to `~/.local/bin/`.
+Other distributions: install the equivalent packages; `install.sh` supports Debian/Ubuntu (`apt`), Fedora (`dnf`) and Arch (`pacman`) too and skips packages unavailable in their repositories. `snappy-switcher` and `wayfreeze` are not packaged and must be installed from upstream/source (links below). `prism-lock`, `quickpaper`, `iris` and the helper scripts (`awwwStart`, `gtk-theme-reload`, `adwaita-icon-sync`, `wallpaper-set`, `gen-fetes.py`) are bundled in `local-bin/` and installed to `~/.local/bin/`. `quickshell` is optional — it is only needed by the overlays of companion `rofiDots` (window picker/recording), not by `mangoDots` itself.
 
 ### Applying a wallpaper
 
@@ -222,12 +229,15 @@ local-bin/
 ├── prism-lock               # Screen locker binary (swayidle.sh / rofi)
 └── quickpaper               # Wallpaper picker binary (Super + W)
 
-# Installed separately from their own repositories (required by binds.toml & autostart.toml):
-quickshell/                  # Optional QML runtime used by quickWidgets
-
+# Installed/built by install.sh in addition to the bundled configs:
+~/.config/quickscreenshot/{qss,config.json}        # quickScreenShot (Print key)
+~/.config/quickSoundWave/{quickSoundWave,config.json}  # quickSoundWave (autostart)
+~/.local/bin/quickSoundWave                        # built quickSoundWave binary
+~/.local/share/icons/Gruvbox-Plus-{Dark,Light}/    # Gruvbox Plus icon theme
+~/.local/share/icons/Adwaita-*/                    # Adwaita Colors variants
 ```
 
-> **Required Companion Repositories:** you **must install** **[CheikhNaro/quickWidgets](https://github.com/CheikhNaro/quickWidgets)** (into `$HOME/.config/`) so the wallpaper carousel and sound wave visualizer work. The `rofi/` configuration is bundled in `mangoDots` and also maintained standalone in **[CheikhNaro/rofiDots](https://github.com/CheikhNaro/rofiDots)**.
+> **Companion tools:** `install.sh` builds and installs **[quickScreenShot](https://github.com/CheikhNaro/quickScreenShot)** (`main`), **[quickPaper](https://github.com/CheikhNaro/quickPaper)** (branch `C`), **[quickSoundWave](https://github.com/CheikhNaro/quickSoundWave)** and the icon themes **[Gruvbox Plus](https://github.com/SylEleuth/gruvbox-plus-icon-pack)** (v6.7.0) and **[Adwaita Colors](https://github.com/dpejoh/Adwaita-Colors)** automatically. No external Quickshell widget repository is required. The `rofi/` configuration is bundled in `mangoDots` and also maintained standalone in **[CheikhNaro/rofiDots](https://github.com/CheikhNaro/rofiDots)**; running the `rofiDots` installer additionally provides the full rofi dependency set and the `rofi-blocks` plugin used by the calculator.
 
 ---
 
@@ -235,14 +245,31 @@ quickshell/                  # Optional QML runtime used by quickWidgets
 
 ### Automated Install
 
+One-liner (downloads the repository to a temporary directory, requires `curl` and `tar`):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/CheikhNaro/mangoDots/main/install.sh | bash
+```
+
+Or from a local clone:
+
 ```bash
 git clone https://github.com/CheikhNaro/mangoDots.git
 cd mangoDots
-chmod +x install.sh
 ./install.sh
 ```
 
-The script backs up any existing targeted directories (to `*.bak.<timestamp>`), copies the MangoWM configuration into `$HOME/.config/mango`, installs the matugen `config.toml` (expanding `$HOME`), `templates/` and `scripts/`, installs the bundled app configs (`rofi`, `kitty`, `foot`, `yazi`, `luciole`, `snappy-switcher`, `swaync`, `quickpaper`, `quickSoundWave`, `telegram-desktop`, `spicetify`, `swayosd`, `cava`, `btop`, `fastfetch`, `prism-lock`, `Vencord`) into `$HOME/.config/` installs the avatar images (`faces/` → `$HOME/.faces`), installs the bundled fonts into `${XDG_DATA_HOME:-$HOME/.local/share}/fonts/rofiDots`, installs the cursor themes (`volantes`, `skyrim`) into `${XDG_DATA_HOME:-$HOME/.local/share}/icons`, installs `local-bin/` into `$HOME/.local/bin/`, and copies the theme-only directories (`zapfast/themes`, `zed/themes`) without overwriting the rest of those configs, and makes all scripts executable. With `sudo` available it also installs the SDDM `pixie` theme to `/usr/share/sddm/themes/pixie`, `/etc/sddm.conf`, `/etc/sddm.conf.d/{theme,cursor}.conf`, `/etc/sddm/Xsetup` and the `volantes` cursor to `/usr/share/icons/volantes` (set `SKIP_SYSTEM=1` to skip this system-wide step). Paths stored as `$HOME/...` in `matugen/config.toml`, `spicetify/config-xpui.ini`, `swayosd/config.toml` and `prism-lock/config.toml` are expanded at install time.
+What `install.sh` does:
+- Detects the distribution and package manager (`xbps`, `apt`, `dnf`, `pacman`), installs the core and optional packages available in the repositories, and lists the unavailable ones at the end.
+- Clones, builds and installs the patched **MangoWM** on branch `perso-0.19.23` into `/usr` (existing `/etc/mango/config.*` files are backed up first). Skip with `SKIP_MANGO=1`; `SKIP_SYSTEM=1` skips MangoWM as well as the SDDM/cursor system setup.
+- Backs up existing targeted configs to `*.bak.<timestamp>` (config directories, `~/.faces`, fonts directory, replaced `~/.local/bin` helpers, replaced cursor/icon themes in `${XDG_DATA_HOME:-$HOME/.local/share}/icons.bak.<timestamp>`).
+- Copies `mango/` to `~/.config/mango`, the matugen `config.toml` (expanding `$HOME`), `templates/` and `scripts/`, the bundled app configs (`rofi`, `kitty`, `foot`, `yazi`, `luciole`, `snappy-switcher`, `swaync`, `quickpaper`, `quickSoundWave`, `telegram-desktop`, `spicetify`, `swayosd`, `cava`, `btop`, `fastfetch`, `prism-lock`, `Vencord`), `noctalia/`, the avatar images (`faces/` → `~/.faces`), fonts into `${XDG_DATA_HOME:-$HOME/.local/share}/fonts/rofiDots`, cursor themes (`volantes`, `skyrim`) into `${XDG_DATA_HOME:-$HOME/.local/share}/icons`, `local-bin/` helpers into `~/.local/bin/`, and the theme-only directories (`zapfast/themes`, `zed/themes`) without overwriting the rest of those configs. All scripts are marked executable and paths stored as `$HOME/...` in `matugen/config.toml`, `spicetify/config-xpui.ini`, `swayosd/config.toml` and `prism-lock/config.toml` are expanded at install time.
+- Builds and installs **quickScreenShot** (`main`) into `~/.config/quickscreenshot/` (`qss` + `config.json`), **quickPaper** (branch `C`) into `~/.local/bin/quickpaper` + `~/.config/quickpaper/`, and **quickSoundWave** into `~/.local/bin/quickSoundWave` + `~/.config/quickSoundWave/` (where the autostart expects it); existing configs are backed up beforehand.
+- Downloads and installs **Gruvbox Plus** v6.7.0 (`Gruvbox-Plus-Dark`, `Gruvbox-Plus-Light`) and **[Adwaita Colors](https://github.com/dpejoh/Adwaita-Colors)** (via `setup -i -u -f`) into `${XDG_DATA_HOME:-$HOME/.local/share}/icons`; skip with `SKIP_ICONS=1`. Adwaita Colors requires the base `adwaita-icon-theme` package.
+- With sudo, installs the SDDM `pixie` theme to `/usr/share/sddm/themes/pixie`, `/etc/sddm.conf`, `/etc/sddm.conf.d/{theme,cursor}.conf`, `/etc/sddm/Xsetup` and the `volantes` cursor to `/usr/share/icons/volantes` (existing `/etc/sddm*` files are backed up first), and gives the user ownership of `theme.conf`/`current-wallpaper.jpg` so matugen can refresh them.
+- Prints a summary (status of MangoWM, quick tools and icons, backup locations), the rofi commands, and the optional external tools to install manually.
+
+Environment variables: `SKIP_DEPS=1` (skip distribution packages), `SKIP_SYSTEM=1` (skip MangoWM + SDDM/cursor system setup), `SKIP_MANGO=1` (skip only patched MangoWM), `SKIP_ICONS=1` (skip Gruvbox Plus / Adwaita Colors). `MANGO_BRANCH` and `QUICKPAPER_BRANCH` can override the default branches.
 
 ### Manual Install
 
@@ -302,22 +329,52 @@ sudo chown "$USER:$USER" /usr/share/sddm/themes/pixie/theme.conf \
 mkdir -p "$HOME/.config/zapfast/themes" "$HOME/.config/zed/themes"
 cp -a zapfast/themes/. "$HOME/.config/zapfast/themes/"
 cp -a zed/themes/. "$HOME/.config/zed/themes/"
+
+# Noctalia
+mkdir -p "$HOME/.config/noctalia"
+cp -a noctalia/templates "$HOME/.config/noctalia/"
+cp noctalia/shell.toml "$HOME/.config/noctalia/shell.toml"
+sed "s|\$HOME|$HOME|g" noctalia/theme.toml > "$HOME/.config/noctalia/theme.toml"
+
+# quickScreenShot (main) -> ~/.config/quickscreenshot
+git clone https://github.com/CheikhNaro/quickScreenShot.git /tmp/quickScreenShot
+make -C /tmp/quickScreenShot
+mkdir -p "$HOME/.config/quickscreenshot"
+install -Dm755 /tmp/quickScreenShot/qss "$HOME/.config/quickscreenshot/qss"
+install -Dm644 /tmp/quickScreenShot/config.json "$HOME/.config/quickscreenshot/config.json"
+
+# quickPaper (branch C)
+git clone --branch C https://github.com/CheikhNaro/quickPaper.git /tmp/quickPaper
+make -C /tmp/quickPaper
+make -C /tmp/quickPaper install PREFIX="$HOME/.local" CONFDIR="$HOME/.config/quickpaper"
+
+# quickSoundWave
+git clone https://github.com/CheikhNaro/quickSoundWave.git /tmp/quickSoundWave
+make -C /tmp/quickSoundWave
+install -Dm755 /tmp/quickSoundWave/quickSoundWave "$HOME/.local/bin/quickSoundWave"
+install -Dm755 /tmp/quickSoundWave/quickSoundWave "$HOME/.config/quickSoundWave/quickSoundWave"
+test -f "$HOME/.config/quickSoundWave/config.json" || \
+  install -Dm644 /tmp/quickSoundWave/config.json "$HOME/.config/quickSoundWave/config.json"
+
+# Icônes Gruvbox Plus (v6.7.0)
+curl -fsSL -o /tmp/gruvbox-plus.zip \
+  https://github.com/SylEleuth/gruvbox-plus-icon-pack/releases/download/v6.7.0/gruvbox-plus-icon-pack-6.7.0.zip
+unzip -q /tmp/gruvbox-plus.zip -d /tmp/gruvbox-plus
+mkdir -p "${XDG_DATA_HOME:-$HOME/.local/share}/icons"
+cp -a /tmp/gruvbox-plus/Gruvbox-Plus-Dark /tmp/gruvbox-plus/Gruvbox-Plus-Light \
+  "${XDG_DATA_HOME:-$HOME/.local/share}/icons/"
+
+# Icônes Adwaita Colors (nécessite le paquet adwaita-icon-theme)
+git clone https://github.com/dpejoh/Adwaita-Colors.git /tmp/Adwaita-Colors
+(cd /tmp/Adwaita-Colors && bash setup -i -u -f -p="${XDG_DATA_HOME:-$HOME/.local/share}/icons")
 ```
 
-### Companion Widgets & Rofi (Required)
+### Rofi Suite (bundled)
 
-Install **[quickWidgets](https://github.com/CheikhNaro/quickWidgets)** so all keybindings and autostart services work (the Rofi suite is bundled in `rofi/` and installed by `install.sh`; it can also be installed standalone from **[rofiDots](https://github.com/CheikhNaro/rofiDots)**):
+The Rofi suite is bundled in `rofi/` and installed automatically into `~/.config/rofi`. It is also maintained standalone in **[rofiDots](https://github.com/CheikhNaro/rofiDots)**. For the complete rofi dependency set (including optional applets) and the `rofi-blocks` plugin required by the calculator, run the rofiDots installer:
 
 ```bash
-# 1. Install Quickshell widgets -> $HOME/.config/quickshell/
-git clone https://github.com/CheikhNaro/quickWidgets.git /tmp/quickWidgets
-/tmp/quickWidgets/install.sh
-rm -rf /tmp/quickWidgets
-
-# 2. Install Rofi suite -> $HOME/.config/rofi/
-git clone https://github.com/CheikhNaro/rofiDots.git /tmp/rofiDots
-/tmp/rofiDots/install.sh
-rm -rf /tmp/rofiDots
+curl -fsSL https://raw.githubusercontent.com/CheikhNaro/rofiDots/main/install.sh | bash
 ```
 
 ---
@@ -334,7 +391,7 @@ All bindings are defined in [`mango/modules/binds.toml`](mango/modules/binds.tom
 | `Super + E` | Open the current directory with `xdg-open` |
 | `Super + Shift + E` | Open `yazi` in floating `monstar` |
 | `Super + 2` | Open Zen Browser |
-| `Super + C` | Open rofi calculator (`rofi-calc`, live result) |
+| `Super + C` | Open rofi calculator (`rofi-blocks` + `qalc`, live result) |
 | `Super + G` | Open rofi Google Lens (`google-lens.sh`) |
 | `Super + B` | Open Junction |
 | `Super + S` | Open Spotify |
@@ -348,9 +405,9 @@ All bindings are defined in [`mango/modules/binds.toml`](mango/modules/binds.tom
 | `Super + Alt + Space` | Toggle Rofi transparency + blur (`style-toggle.sh`) |
 | `Super + L` | Toggle `rofiPowerMenu` ([rofiDots](https://github.com/CheikhNaro/rofiDots)) |
 | `Super + .` | Toggle `rofiMojiPicker` ([rofiDots](https://github.com/CheikhNaro/rofiDots)) |
-| `Super + W` | Open `quickpaper` wallpaper picker |
+| `Super + W` | Open `quickpaper` wallpaper picker (`~/.local/bin/quickpaper`) |
 | `Super + Shift + W` | Open `quickpaper wallhaven` |
-| `Print` | Open screenshot tool (`quickScreenShot`, or rofi `screenshot.sh` — see `binds.toml`) |
+| `Print` | Open screenshot tool (`quickScreenShot` : `~/.config/quickscreenshot/qss`) |
 | `Super + V` | Open rofi clipboard history (`clipboard.sh`, [rofiDots](https://github.com/CheikhNaro/rofiDots)) |
 | `Super + ;` | Open rofi QR-code menu (`qrcode.sh`, [rofiDots](https://github.com/CheikhNaro/rofiDots)) |
 
@@ -400,12 +457,14 @@ All bindings are defined in [`mango/modules/binds.toml`](mango/modules/binds.tom
 
 | Project | Repository | Role in this setup |
 |---|---|---|
-| **mangoWM** | [CheikhNaro/mangoWM](https://github.com/cheikhNaro/mangoWM) | Patched MangoWM Wayland compositor (`grow` animations, `overcircle`, scratchpad animations, live border IPC) |
-| **rofiDots** | [CheikhNaro/rofiDots](https://github.com/CheikhNaro/rofiDots) | Rofi Wayland suite: `rofiLauncher`, `rofiPowerMenu`, and `rofiMojiPicker` |
-| **quickWidgets** | [CheikhNaro/quickWidgets](https://github.com/CheikhNaro/quickWidgets) | Hub repository for all Quickshell widgets below |
-| **quickScreenShot** | [CheikhNaro/quickScreenShot](https://github.com/CheikhNaro/quickScreenShot) | Legacy Quickshell screenshot overlay (current `Print` uses rofiDots `screenshot.sh`) |
-| **quickPaper** | [CheikhNaro/quickPaper](https://github.com/CheikhNaro/quickPaper) | Slanted wallpaper carousel bound to `Super + W` |
-| **quickSoundWave** | [CheikhNaro/quickSoundWave](https://github.com/CheikhNaro/quickSoundWave) | Audio-reactive bottom wave visualizer launched in `autostart.toml` |
+| **mangoWM** | [CheikhNaro/mangoWM](https://github.com/cheikhNaro/mangoWM) | Patched MangoWM Wayland compositor (branch `perso-0.19.23`; `grow` animations, `overcircle`, scratchpad animations, live border IPC) |
+| **rofiDots** | [CheikhNaro/rofiDots](https://github.com/CheikhNaro/rofiDots) | Rofi Wayland suite: launcher, control center, power menu, emoji picker, clipboard, calculator (`rofi-blocks`), etc. |
+| **rofi-blocks** | [OmarCastro/rofi-blocks](https://github.com/OmarCastro/rofi-blocks) | Rofi plugin used by the calculator (vendored in `rofiDots/rofi-blocks`, installed by the rofiDots installer) |
+| **quickScreenShot** | [CheikhNaro/quickScreenShot](https://github.com/CheikhNaro/quickScreenShot) | Standalone Wayland screenshot tool bound to `Print` (built from `main`, installed to `~/.config/quickscreenshot/`) |
+| **quickPaper** | [CheikhNaro/quickPaper](https://github.com/CheikhNaro/quickPaper) | Wallpaper picker bound to `Super + W` / `Super + Shift + W` (built from branch `C`, installed to `~/.local/bin/quickpaper`) |
+| **quickSoundWave** | [CheikhNaro/quickSoundWave](https://github.com/CheikhNaro/quickSoundWave) | Audio-reactive bottom wave visualizer launched in `autostart.toml` (built and installed to `~/.local/bin/quickSoundWave` and `~/.config/quickSoundWave/`) |
+| **gruvbox-plus-icon-pack** | [SylEleuth/gruvbox-plus-icon-pack](https://github.com/SylEleuth/gruvbox-plus-icon-pack) | Icon theme (`Gruvbox-Plus-Dark`, `Gruvbox-Plus-Light`) downloaded by `install.sh` |
+| **Adwaita-Colors** | [dpejoh/Adwaita-Colors](https://github.com/dpejoh/Adwaita-Colors) | Colored Adwaita icon variants installed by `install.sh` |
 | **matugen** | [InioX/matugen](https://github.com/InioX/matugen) | Generates every color file from the current wallpaper (config + templates in `matugen/`) |
 | **awww** | [LGFae/awww](https://codeberg.org/LGFae/awww) | Wayland wallpaper daemon (`awww-daemon`), started by `mango/scripts/awww-autostart.sh` |
 | **prism-lock** | [Hellcat5011/prism-lock](https://github.com/Hellcat5011/prism-lock) | Lockscreen using the matugen-generated palette |
