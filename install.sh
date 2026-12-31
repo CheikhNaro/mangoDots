@@ -74,6 +74,71 @@ if [ -d "$here/faces" ]; then
     echo "Installed avatar images to $HOME/.faces"
 fi
 
+# Install bundled fonts (rofi fonts are also maintained in rofiDots)
+if [ -d "$here/rofi/fonts" ]; then
+    font_dest="${XDG_DATA_HOME:-$HOME/.local/share}/fonts/rofiDots"
+    mkdir -p "$font_dest"
+    cp -a "$here/rofi/fonts/." "$font_dest/"
+    command -v fc-cache >/dev/null 2>&1 && fc-cache -f "$font_dest" >/dev/null 2>&1 || true
+    echo "Installed fonts to $font_dest"
+fi
+
+# Install bundled cursor themes (volantes is used by MangoWM and SDDM)
+if [ -d "$here/cursors" ]; then
+    icons_dest="${XDG_DATA_HOME:-$HOME/.local/share}/icons"
+    for theme in "$here/cursors"/*; do
+        [ -d "$theme" ] || continue
+        name="$(basename "$theme")"
+        rm -rf "$icons_dest/$name"
+        mkdir -p "$icons_dest/$name"
+        cp -a "$theme/." "$icons_dest/$name/"
+    done
+    echo "Installed cursor themes (volantes, skyrim) to $icons_dest"
+fi
+
+# Install SDDM Pixie theme, /etc/sddm configs and system cursor theme (needs root)
+run_root() {
+    if [ "$(id -u)" -eq 0 ]; then
+        "$@"
+    elif command -v sudo >/dev/null 2>&1; then
+        sudo "$@"
+    else
+        return 1
+    fi
+}
+
+if [ "${SKIP_SYSTEM:-0}" = "1" ]; then
+    echo "SKIP_SYSTEM=1: skipping SDDM theme and system cursor install"
+elif [ -d "$here/sddm" ]; then
+    echo "Installing SDDM theme and system cursor theme (sudo required)..."
+    if run_root true; then
+        if [ -d "$here/cursors/volantes" ]; then
+            run_root mkdir -p /usr/share/icons
+            run_root rm -rf /usr/share/icons/volantes
+            run_root cp -a "$here/cursors/volantes" /usr/share/icons/volantes
+        fi
+        run_root mkdir -p /usr/share/sddm/themes
+        run_root rm -rf /usr/share/sddm/themes/pixie
+        run_root cp -a "$here/sddm/themes/pixie" /usr/share/sddm/themes/pixie
+        run_root mkdir -p /etc/sddm.conf.d /etc/sddm
+        for conf in /etc/sddm.conf /etc/sddm.conf.d/theme.conf /etc/sddm.conf.d/cursor.conf /etc/sddm/Xsetup; do
+            [ -e "$conf" ] && run_root cp -a "$conf" "${conf}.bak.$(date +%Y%m%d-%H%M%S)"
+        done
+        run_root cp -a "$here/sddm/conf.d/theme.conf" /etc/sddm.conf.d/theme.conf
+        run_root cp -a "$here/sddm/conf.d/cursor.conf" /etc/sddm.conf.d/cursor.conf
+        run_root cp -a "$here/sddm/sddm.conf" /etc/sddm.conf
+        run_root cp -a "$here/sddm/Xsetup" /etc/sddm/Xsetup
+        run_root chmod +x /etc/sddm/Xsetup
+        # Allow the user to update theme.conf and current-wallpaper.jpg from matugen without sudo
+        run_root chown "$(id -un):$(id -gn)" \
+            /usr/share/sddm/themes/pixie/theme.conf \
+            /usr/share/sddm/themes/pixie/assets/current-wallpaper.jpg
+        echo "Installed SDDM pixie theme, /etc/sddm configs and /usr/share/icons/volantes"
+    else
+        echo "WARNING: sudo unavailable; install sddm/ and cursors/volantes manually" >&2
+    fi
+fi
+
 # Install bundled shell layout/templates (theming is handled by matugen)
 cp -a "$here/noctalia/templates" "$noctalia_target/"
 cp "$here/noctalia/shell.toml" "$noctalia_target/shell.toml"

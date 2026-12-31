@@ -95,6 +95,7 @@ The configuration is **MangoWM + bash/Python + matugen**. Core requirements:
 | **kitty**, **yazi**, **nautilus**, **luciole** | Terminal and file-manager keybindings / autostart service | `kitty` `yazi` `nautilus` |
 | **quickshell** / `quickpaper` / `quickSoundWave` | Wallpaper carousel and desktop sound wave widget | `quickshell` + bundled `quickpaper` (`local-bin/`) |
 | **ImageMagick** | Optional image conversion (Rofi previews in companion `rofiDots`) | `ImageMagick` |
+| **SDDM** + bundled `pixie` theme | Login screen; theme, fonts (`FlexRounded`, `MaterialDesignIcons`) and cursor (`volantes`) are bundled in this repo | `sddm` |
 
 One-liner for the common session packages on Void Linux:
 
@@ -176,6 +177,7 @@ faces/                       # Avatar images installed to ~/.faces (control cent
 rofi/                        # Rofi menus, scripts and assets (also available standalone in rofiDots)
 ├── config.rasi              # Main Rofi config (rofiLauncher)
 ├── colors.rasi              # matugen-generated color palette
+├── fonts/                   # Bundled fonts (JetBrainsMono Nerd Font, Noto Color Emoji, Ubuntu, Anton, ...)
 ├── modules/                 # flat theme modules (launcher, control-center, clipboard, powermenu, screenshot, ...)
 ├── locales/                 # Rofi locale catalogues (7 languages, 426 keys each; en built-in fallback)
 ├── assets/                  # Side/powermenu artwork, feather icons & emoji category lists
@@ -198,6 +200,16 @@ prism-lock/                  # Screen locker palette config
 Vencord/                     # Discord mod config (settings + themes)
 zapfast/                     # Zapfast themes only (themes/)
 zed/                         # Zed editor themes only (themes/)
+
+# Cursor themes and SDDM login screen (dependencies of mango/modules + matugen)
+cursors/
+├── volantes/                # Cursor theme used by MangoWM (env.toml/appearance.toml) and SDDM
+└── skyrim/                  # Alternate cursor theme
+sddm/
+├── themes/pixie/            # Pixie SDDM theme (QML + bundled FlexRounded/MaterialDesignIcons fonts)
+├── conf.d/                  # /etc/sddm.conf.d/theme.conf and cursor.conf
+├── sddm.conf                # /etc/sddm.conf (X11 greeter, pixie theme, volantes cursor)
+└── Xsetup                   # /etc/sddm/Xsetup (xrandr monitor layout)
 
 # Helpers and binaries installed to ~/.local/bin (required by binds.toml, autostart.toml, matugen)
 local-bin/
@@ -230,7 +242,7 @@ chmod +x install.sh
 ./install.sh
 ```
 
-The script backs up any existing targeted directories (to `*.bak.<timestamp>`), copies the MangoWM configuration into `$HOME/.config/mango`, installs the matugen `config.toml` (expanding `$HOME`), `templates/` and `scripts/`, installs the bundled app configs (`rofi`, `kitty`, `foot`, `yazi`, `luciole`, `snappy-switcher`, `swaync`, `quickpaper`, `quickSoundWave`, `telegram-desktop`, `spicetify`, `swayosd`, `cava`, `btop`, `fastfetch`, `prism-lock`, `Vencord`) into `$HOME/.config/` installs the avatar images (`faces/` → `$HOME/.faces`), installs `local-bin/` into `$HOME/.local/bin/`, and copies the theme-only directories (`zapfast/themes`, `zed/themes`) without overwriting the rest of those configs, and makes all scripts executable. Paths stored as `$HOME/...` in `matugen/config.toml`, `spicetify/config-xpui.ini`, `swayosd/config.toml` and `prism-lock/config.toml` are expanded at install time.
+The script backs up any existing targeted directories (to `*.bak.<timestamp>`), copies the MangoWM configuration into `$HOME/.config/mango`, installs the matugen `config.toml` (expanding `$HOME`), `templates/` and `scripts/`, installs the bundled app configs (`rofi`, `kitty`, `foot`, `yazi`, `luciole`, `snappy-switcher`, `swaync`, `quickpaper`, `quickSoundWave`, `telegram-desktop`, `spicetify`, `swayosd`, `cava`, `btop`, `fastfetch`, `prism-lock`, `Vencord`) into `$HOME/.config/` installs the avatar images (`faces/` → `$HOME/.faces`), installs the bundled fonts into `${XDG_DATA_HOME:-$HOME/.local/share}/fonts/rofiDots`, installs the cursor themes (`volantes`, `skyrim`) into `${XDG_DATA_HOME:-$HOME/.local/share}/icons`, installs `local-bin/` into `$HOME/.local/bin/`, and copies the theme-only directories (`zapfast/themes`, `zed/themes`) without overwriting the rest of those configs, and makes all scripts executable. With `sudo` available it also installs the SDDM `pixie` theme to `/usr/share/sddm/themes/pixie`, `/etc/sddm.conf`, `/etc/sddm.conf.d/{theme,cursor}.conf`, `/etc/sddm/Xsetup` and the `volantes` cursor to `/usr/share/icons/volantes` (set `SKIP_SYSTEM=1` to skip this system-wide step). Paths stored as `$HOME/...` in `matugen/config.toml`, `spicetify/config-xpui.ini`, `swayosd/config.toml` and `prism-lock/config.toml` are expanded at install time.
 
 ### Manual Install
 
@@ -261,6 +273,30 @@ find "$HOME/.local/bin" -maxdepth 1 -type f -exec chmod +x {} +
 
 # Avatar images for rofi control center (~/.faces)
 cp -a faces "$HOME/.faces"
+
+# Fonts (rofi, waybar; the SDDM pixie theme bundles its own FlexRounded/MaterialDesignIcons fonts)
+mkdir -p "${XDG_DATA_HOME:-$HOME/.local/share}/fonts/rofiDots"
+cp -a rofi/fonts/. "${XDG_DATA_HOME:-$HOME/.local/share}/fonts/rofiDots/"
+fc-cache -f "${XDG_DATA_HOME:-$HOME/.local/share}/fonts/rofiDots"
+
+# Cursor themes (~/.local/share/icons)
+mkdir -p "${XDG_DATA_HOME:-$HOME/.local/share}/icons"
+cp -a cursors/volantes cursors/skyrim "${XDG_DATA_HOME:-$HOME/.local/share}/icons/"
+
+# SDDM pixie theme, configs and system cursor theme (system-wide, sudo)
+sudo mkdir -p /usr/share/icons
+sudo rm -rf /usr/share/icons/volantes
+sudo cp -a cursors/volantes /usr/share/icons/volantes
+sudo mkdir -p /usr/share/sddm/themes
+sudo rm -rf /usr/share/sddm/themes/pixie
+sudo cp -a sddm/themes/pixie /usr/share/sddm/themes/pixie
+sudo mkdir -p /etc/sddm.conf.d /etc/sddm
+sudo cp -a sddm/conf.d/theme.conf sddm/conf.d/cursor.conf /etc/sddm.conf.d/
+sudo cp -a sddm/sddm.conf /etc/sddm.conf
+sudo cp -a sddm/Xsetup /etc/sddm/Xsetup && sudo chmod +x /etc/sddm/Xsetup
+# Keep theme.conf and current-wallpaper.jpg writable so matugen can refresh them
+sudo chown "$USER:$USER" /usr/share/sddm/themes/pixie/theme.conf \
+  /usr/share/sddm/themes/pixie/assets/current-wallpaper.jpg
 
 # Theme-only configs (keep the rest of the app config)
 mkdir -p "$HOME/.config/zapfast/themes" "$HOME/.config/zed/themes"
