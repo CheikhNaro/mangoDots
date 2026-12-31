@@ -5,7 +5,7 @@ Modular configuration for **[MangoWM](https://github.com/cheikhNaro/mangoWM)** â
 > **Important:**
 > 1. This configuration relies on features from my patched fork of MangoWM: **[CheikhNaro/mangoWM](https://github.com/cheikhNaro/mangoWM)** (branch `perso-0.19.23`; `main` is upstream). `install.sh` clones, builds and installs this fork automatically (skip with `SKIP_MANGO=1` or `SKIP_SYSTEM=1`).
 > 2. **Theming is handled by [matugen](https://github.com/InioX/matugen)** (colors generated from the wallpaper) and the **wallpaper by [awww](https://codeberg.org/LGFae/awww)** (`awww-daemon`).
-> 3. **`install.sh` installs everything else:** distribution packages, quickScreenShot, quickPaper, quickSoundWave, the Gruvbox Plus and Adwaita Colors icon themes, and the SDDM theme. See [Installing `mangoDots`](#installing-mangodots).
+> 3. **`install.sh` installs everything else:** distribution packages, quickScreenShot, quickPaper, quickSoundWave, the Gruvbox Plus and Adwaita Colors icon themes, and the SDDM theme. See [Automated Install](#automated-install).
 
 ---
 
@@ -20,6 +20,36 @@ Modular configuration for **[MangoWM](https://github.com/cheikhNaro/mangoWM)** â
 <video src="showcase/video.mp4" controls poster="showcase/images/1.png" width="100%"></video>
 
 [Watch the demo video](https://mangowm.github.io/showcase/CheikhNaro-video-555e07a225.mp4)
+
+---
+
+## Automated Install
+
+One-liner (downloads the repository to a temporary directory, requires `curl` and `tar`):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/CheikhNaro/mangoDots/main/install.sh | bash
+```
+
+Or from a local clone:
+
+```bash
+git clone https://github.com/CheikhNaro/mangoDots.git
+cd mangoDots
+./install.sh
+```
+
+What `install.sh` does:
+- Detects the distribution and package manager (`xbps`, `apt`, `dnf`, `pacman`), installs the core and optional packages available in the repositories, and lists the unavailable ones at the end.
+- Clones, builds and installs the patched **MangoWM** on branch `perso-0.19.23` into `/usr` (existing `/etc/mango/config.*` files are backed up first). Skip with `SKIP_MANGO=1`; `SKIP_SYSTEM=1` skips MangoWM as well as the SDDM/cursor system setup.
+- Backs up existing targeted configs to `*.bak.<timestamp>` (config directories, `~/.faces`, fonts directory, replaced `~/.local/bin` helpers, replaced cursor/icon themes in `${XDG_DATA_HOME:-$HOME/.local/share}/icons.bak.<timestamp>`).
+- Copies `mango/` to `~/.config/mango`, the matugen `config.toml` (expanding `$HOME`), `templates/` and `scripts/`, the bundled app configs (`rofi`, `kitty`, `foot`, `yazi`, `luciole`, `snappy-switcher`, `swaync`, `quickpaper`, `quickSoundWave`, `telegram-desktop`, `spicetify`, `swayosd`, `cava`, `btop`, `fastfetch`, `prism-lock`, `Vencord`), `noctalia/`, the avatar images (`faces/` â†’ `~/.faces`), fonts into `${XDG_DATA_HOME:-$HOME/.local/share}/fonts/rofiDots`, cursor themes (`volantes`, `skyrim`) into `${XDG_DATA_HOME:-$HOME/.local/share}/icons`, `local-bin/` helpers into `~/.local/bin/`, and the theme-only directories (`zapfast/themes`, `zed/themes`) without overwriting the rest of those configs. All scripts are marked executable and paths stored as `$HOME/...` in `matugen/config.toml`, `spicetify/config-xpui.ini`, `swayosd/config.toml` and `prism-lock/config.toml` are expanded at install time.
+- Builds and installs **quickScreenShot** (`main`) into `~/.config/quickscreenshot/` (`qss` + `config.json`), **quickPaper** (branch `C`) into `~/.local/bin/quickpaper` + `~/.config/quickpaper/`, and **quickSoundWave** into `~/.local/bin/quickSoundWave` + `~/.config/quickSoundWave/` (where the autostart expects it); existing configs are backed up beforehand.
+- Downloads and installs **Gruvbox Plus** v6.7.0 (`Gruvbox-Plus-Dark`, `Gruvbox-Plus-Light`) and **[Adwaita Colors](https://github.com/dpejoh/Adwaita-Colors)** (via `setup -i -u -f`) into `${XDG_DATA_HOME:-$HOME/.local/share}/icons`; skip with `SKIP_ICONS=1`. Adwaita Colors requires the base `adwaita-icon-theme` package.
+- With sudo, installs the SDDM `pixie` theme to `/usr/share/sddm/themes/pixie`, `/etc/sddm.conf`, `/etc/sddm.conf.d/{theme,cursor}.conf`, `/etc/sddm/Xsetup` and the `volantes` cursor to `/usr/share/icons/volantes` (existing `/etc/sddm*` files are backed up first), and gives the user ownership of `theme.conf`/`current-wallpaper.jpg` so matugen can refresh them.
+- Prints a summary (status of MangoWM, quick tools and icons, backup locations), the rofi commands, and the optional external tools to install manually.
+
+Environment variables: `SKIP_DEPS=1` (skip distribution packages), `SKIP_SYSTEM=1` (skip MangoWM + SDDM/cursor system setup), `SKIP_MANGO=1` (skip only patched MangoWM), `SKIP_ICONS=1` (skip Gruvbox Plus / Adwaita Colors). `MANGO_BRANCH` and `QUICKPAPER_BRANCH` can override the default branches.
 
 ---
 
@@ -241,37 +271,7 @@ local-bin/
 
 ---
 
-## Installing `mangoDots`
-
-### Automated Install
-
-One-liner (downloads the repository to a temporary directory, requires `curl` and `tar`):
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/CheikhNaro/mangoDots/main/install.sh | bash
-```
-
-Or from a local clone:
-
-```bash
-git clone https://github.com/CheikhNaro/mangoDots.git
-cd mangoDots
-./install.sh
-```
-
-What `install.sh` does:
-- Detects the distribution and package manager (`xbps`, `apt`, `dnf`, `pacman`), installs the core and optional packages available in the repositories, and lists the unavailable ones at the end.
-- Clones, builds and installs the patched **MangoWM** on branch `perso-0.19.23` into `/usr` (existing `/etc/mango/config.*` files are backed up first). Skip with `SKIP_MANGO=1`; `SKIP_SYSTEM=1` skips MangoWM as well as the SDDM/cursor system setup.
-- Backs up existing targeted configs to `*.bak.<timestamp>` (config directories, `~/.faces`, fonts directory, replaced `~/.local/bin` helpers, replaced cursor/icon themes in `${XDG_DATA_HOME:-$HOME/.local/share}/icons.bak.<timestamp>`).
-- Copies `mango/` to `~/.config/mango`, the matugen `config.toml` (expanding `$HOME`), `templates/` and `scripts/`, the bundled app configs (`rofi`, `kitty`, `foot`, `yazi`, `luciole`, `snappy-switcher`, `swaync`, `quickpaper`, `quickSoundWave`, `telegram-desktop`, `spicetify`, `swayosd`, `cava`, `btop`, `fastfetch`, `prism-lock`, `Vencord`), `noctalia/`, the avatar images (`faces/` â†’ `~/.faces`), fonts into `${XDG_DATA_HOME:-$HOME/.local/share}/fonts/rofiDots`, cursor themes (`volantes`, `skyrim`) into `${XDG_DATA_HOME:-$HOME/.local/share}/icons`, `local-bin/` helpers into `~/.local/bin/`, and the theme-only directories (`zapfast/themes`, `zed/themes`) without overwriting the rest of those configs. All scripts are marked executable and paths stored as `$HOME/...` in `matugen/config.toml`, `spicetify/config-xpui.ini`, `swayosd/config.toml` and `prism-lock/config.toml` are expanded at install time.
-- Builds and installs **quickScreenShot** (`main`) into `~/.config/quickscreenshot/` (`qss` + `config.json`), **quickPaper** (branch `C`) into `~/.local/bin/quickpaper` + `~/.config/quickpaper/`, and **quickSoundWave** into `~/.local/bin/quickSoundWave` + `~/.config/quickSoundWave/` (where the autostart expects it); existing configs are backed up beforehand.
-- Downloads and installs **Gruvbox Plus** v6.7.0 (`Gruvbox-Plus-Dark`, `Gruvbox-Plus-Light`) and **[Adwaita Colors](https://github.com/dpejoh/Adwaita-Colors)** (via `setup -i -u -f`) into `${XDG_DATA_HOME:-$HOME/.local/share}/icons`; skip with `SKIP_ICONS=1`. Adwaita Colors requires the base `adwaita-icon-theme` package.
-- With sudo, installs the SDDM `pixie` theme to `/usr/share/sddm/themes/pixie`, `/etc/sddm.conf`, `/etc/sddm.conf.d/{theme,cursor}.conf`, `/etc/sddm/Xsetup` and the `volantes` cursor to `/usr/share/icons/volantes` (existing `/etc/sddm*` files are backed up first), and gives the user ownership of `theme.conf`/`current-wallpaper.jpg` so matugen can refresh them.
-- Prints a summary (status of MangoWM, quick tools and icons, backup locations), the rofi commands, and the optional external tools to install manually.
-
-Environment variables: `SKIP_DEPS=1` (skip distribution packages), `SKIP_SYSTEM=1` (skip MangoWM + SDDM/cursor system setup), `SKIP_MANGO=1` (skip only patched MangoWM), `SKIP_ICONS=1` (skip Gruvbox Plus / Adwaita Colors). `MANGO_BRANCH` and `QUICKPAPER_BRANCH` can override the default branches.
-
-### Manual Install
+## Manual Install
 
 ```bash
 mkdir -p "$HOME/.config/matugen"
@@ -369,7 +369,9 @@ git clone https://github.com/dpejoh/Adwaita-Colors.git /tmp/Adwaita-Colors
 (cd /tmp/Adwaita-Colors && bash setup -i -u -f -p="${XDG_DATA_HOME:-$HOME/.local/share}/icons")
 ```
 
-### Rofi Suite (bundled)
+---
+
+## Rofi Suite (bundled)
 
 The Rofi suite is bundled in `rofi/` and installed automatically into `~/.config/rofi`. It is also maintained standalone in **[rofiDots](https://github.com/CheikhNaro/rofiDots)**. For the complete rofi dependency set (including optional applets) and the `rofi-blocks` plugin required by the calculator, run the rofiDots installer:
 
