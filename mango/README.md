@@ -88,7 +88,7 @@ git diff > ~/.config/mango/patches/mangowm.patch
   `git switch perso-0.18.6 && ninja -C build && sudo ninja -C build install`.
 - Le RPM `mangowm` n'est plus installé : l'installation source est la seule, aucun conflit.
 
-## Contenu du patch actuel (0.19.19)
+## Contenu du patch actuel (0.19.23)
 
 - animations fenêtre open/close avec type `grow` (`animation_type_open` /
   `animation_type_close`, `animation_duration_grow`, `animation_curve_grow`)
