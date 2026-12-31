@@ -15,7 +15,7 @@ exec_once = [
     'waybar', 
     '~/.config/mango/scripts/redistribute-tags.sh', 
     '~/.config/quickSoundWave/quickSoundWave ~/.config/quickSoundWave/config.json', 
-    'sleep 3 && exec kitty -1 --start-as=hidden', 
+    'exec kitty -1 --start-as=hidden', 
     'snappy-switcher --daemon', 
     '/usr/bin/clipse -listen', 
     'wl-paste --type text --watch ~/.config/rofi/scripts/clipboard.sh --store', 
@@ -23,6 +23,7 @@ exec_once = [
     'nautilus --gapplication-service',
     'bash ~/.config/rofi/scripts/clock.sh daemon'
 ]
+
 # exec_once=env LC_TIME=en_US.UTF-8 noctalia
 # exec_once=foot --server
 # exec_once=swaync & disown

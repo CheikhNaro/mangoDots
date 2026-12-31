@@ -22,7 +22,7 @@ alignment = "right"
 
 # Picture behind the design ("~/" is your home folder). Empty: the background colour only.
 # Most designs are built from the picture and look best with one.
-wallpaper = "~/Images/Wallpaper/car_red.jpg"
+wallpaper = "~/Images/Wallpaper/oil_painting1.jpg"
 
 # Font family of the text.
 font = "The Last Shuriken"
@@ -45,7 +45,7 @@ idle_clear_secs = 10
 # a matugen template output. Flat ({"primary": "#8bd0f0", ...}) or matugen's own JSON export.
 # Names used: on_primary_container, primary, error, outline_variant, background,
 # primary_container.
-palette = "$HOME/.cache/quickpaper/prism-lock-palette.json"
+palette = "/home/akhi_yucef/.cache/quickpaper/prism-lock-palette.json"
 
 # Single colours (#rrggbb) override the palette. Uncomment to set.
 # foreground = "#bee9ff"   # text

@@ -1,8 +1,8 @@
 /* Style inspired by luyu-wu/Config — Matugen palette generated inline */
-@define-color nc_accent #ffb4a7;
-@define-color nc_surface rgba(50, 40, 38, 0.96);
-@define-color nc_on_surface #f1dfdb;
-@define-color nc_outline rgba(83, 67, 64, 0.55);
+@define-color nc_accent #f3bd6e;
+@define-color nc_surface rgba(47, 41, 33, 0.96);
+@define-color nc_on_surface #ede0d4;
+@define-color nc_outline rgba(79, 69, 57, 0.55);
 
 /* Fond Matugen rendu totalement opaque */
 @define-color nc_solid alpha(@nc_surface, 1.05);

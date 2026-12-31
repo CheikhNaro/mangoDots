@@ -8,7 +8,7 @@ xkb_rules_variant = 'altgr-intl'
 
 # Alternative « compose » (3 touches) au lieu des touches mortes :
 # xkb_rules_options = compose:ralt
-repeat_rate = 100
+repeat_rate = 200
 repeat_delay = 300
 
 # ── Trackpad (natural_scroll, sensibilité 0.5) ──

@@ -22,12 +22,7 @@
 # KITTY terminal
 'SUPER+Return' = 'spawn,kitty -1'
 'SUPER+K' = 'spawn,kitty -1 --class floatterm -o initial_window_width=860 -o initial_window_height=530'
-'SUPER+SHIFT+E' = 'spawn,monstar --window-size-pixels 860x530 -o app-id=floatyazi -e yazi'
-
-# Monstar terminal
-# 'SUPER+Return' = 'spawn,monstar'
-# 'SUPER+K' = 'spawn,monstar --window-size-pixels 860x530 -o app-id=floatterm'
-# 'SUPER+SHIFT+E' = 'spawn,kitty -1 --class floatyazi -o initial_window_width=860 -o initial_window_height=530 -e yazi'
+'SUPER+SHIFT+E' = 'spawn,kitty -1 --class floatyazi -o initial_window_width=860 -o initial_window_height=530 -e yazi'
 
 # File-Manager
 'SUPER+E' = 'spawn,xdg-open .'
@@ -172,4 +167,3 @@
 'none+up+3' = 'viewtoright'
 'none+down+3' = 'viewtoleft'
 'none+down+4' = 'toggleworkspaceoverview,scroll_all'
-
