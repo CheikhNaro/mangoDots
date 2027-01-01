@@ -735,6 +735,16 @@ install_sddm_system() {
     run_root cp -a "$SOURCE_DIR/sddm/sddm.conf" /etc/sddm.conf || return 1
     run_root cp -a "$SOURCE_DIR/sddm/Xsetup" /etc/sddm/Xsetup || return 1
     run_root chmod +x /etc/sddm/Xsetup || return 1
+    run_root mkdir -p /var/lib/sddm/.config || return 1
+    if [ -e /var/lib/sddm/.config/kwinoutputconfig.json ]; then
+        run_root cp -a /var/lib/sddm/.config/kwinoutputconfig.json \
+            "/var/lib/sddm/.config/kwinoutputconfig.json.bak.${STAMP}" || return 1
+    fi
+    run_root cp -a "$SOURCE_DIR/sddm/kwinoutputconfig.json" \
+        /var/lib/sddm/.config/kwinoutputconfig.json || return 1
+    if getent passwd sddm >/dev/null 2>&1; then
+        run_root chown sddm:sddm /var/lib/sddm/.config/kwinoutputconfig.json || return 1
+    fi
     # Permet au post-hook matugen de mettre à jour ces fichiers sans sudo
     run_root chown "$(id -un):$(id -gn)" \
         /usr/share/sddm/themes/pixie/theme.conf \

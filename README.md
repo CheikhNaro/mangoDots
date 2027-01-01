@@ -246,6 +246,7 @@ sddm/
 ├── themes/pixie/            # Pixie SDDM theme (QML + bundled FlexRounded/MaterialDesignIcons fonts)
 ├── conf.d/                  # /etc/sddm.conf.d/theme.conf and cursor.conf
 ├── sddm.conf                # /etc/sddm.conf (X11 greeter, pixie theme, volantes cursor)
+├── kwinoutputconfig.json    # /var/lib/sddm/.config/kwinoutputconfig.json (KWin monitor layout)
 └── Xsetup                   # /etc/sddm/Xsetup (xrandr monitor layout)
 
 # Helpers and binaries installed to ~/.local/bin (required by binds.toml, autostart.toml, matugen)
@@ -321,6 +322,9 @@ sudo mkdir -p /etc/sddm.conf.d /etc/sddm
 sudo cp -a sddm/conf.d/theme.conf sddm/conf.d/cursor.conf /etc/sddm.conf.d/
 sudo cp -a sddm/sddm.conf /etc/sddm.conf
 sudo cp -a sddm/Xsetup /etc/sddm/Xsetup && sudo chmod +x /etc/sddm/Xsetup
+sudo mkdir -p /var/lib/sddm/.config
+sudo cp -a sddm/kwinoutputconfig.json /var/lib/sddm/.config/kwinoutputconfig.json
+sudo chown sddm:sddm /var/lib/sddm/.config/kwinoutputconfig.json
 # Keep theme.conf and current-wallpaper.jpg writable so matugen can refresh them
 sudo chown "$USER:$USER" /usr/share/sddm/themes/pixie/theme.conf \
   /usr/share/sddm/themes/pixie/assets/current-wallpaper.jpg
